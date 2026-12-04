@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>手前味噌 熟成度・物理化学シミュレーター</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="手前味噌ナビ">
+<meta name="application-name" content="手前味噌ナビ">
+<meta name="theme-color" content="#fbf8f3">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<style>
+  :root {
+    --primary: #8c5327;
+    --primary-light: #a86836;
+    --bg-color: #fbf8f3;
+    --panel-bg: #ffffff;
+    --border: #e6dfd5;
+  }
+  * { box-sizing: border-box; }
+  body {
+    background-color: var(--bg-color);
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif;
+    color: #3d3126;
+    line-height: 1.6;
+    margin: 0;
+    padding-bottom: 40px;
+  }
+
+  /* 和風ナチュラルヘッダー */
+  header.miso-warm-header {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    padding: 20px 16px 18px;
+    color: #3d3126;
+    background-color: #fbf8f3;
+    background-image:
+      radial-gradient(circle at 92% 14%, rgba(226, 198, 166, 0.35) 0%, transparent 45%),
+      url('data:image/svg+xml;utf8,<svg width="48" height="48" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke="%23e8dec8" stroke-width="0.9" fill="none" opacity="0.65"><path d="M24 0v48M0 24h48M0 0l48 48M48 0L0 48"/><path d="M24 0L12 24l12 24 12-24zM0 24l24-12 24 12-24 12z"/></g></svg>');
+    border-bottom: 2px solid #e6dfd5;
+    box-shadow: 0 3px 10px rgba(140, 83, 39, 0.06);
+  }
+  header.miso-warm-header .header-main {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  header.miso-warm-header .header-title {
+    margin: 0;
+    font-size: 1.2rem;
+    line-height: 1.45;
+    font-weight: 800;
+    color: #3d3126;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  header.miso-warm-header .title-badge {
+    display: inline-block;
+    background: #8c5327;
+    color: #ffffff;
+    padding: 3px 14px;
+    border-radius: 99px;
+    font-size: 1.02rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    box-shadow: 0 2px 5px rgba(140, 83, 39, 0.22);
+  }
+  header.miso-warm-header .header-lead {
+    margin: 2px 0 0;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #5c4633;
+  }
+  header.miso-warm-header .header-features {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-top: 2px;
+  }
+  header.miso-warm-header .feature-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #6b533d;
+    background: rgba(255, 255, 255, 0.88);
+    border: 1px solid #e6dfd5;
+    border-radius: 8px;
+    padding: 4px 10px;
+    width: fit-content;
+  }
+  header.miso-warm-header .accordion-global-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: 2px;
+  }
+  header.miso-warm-header .acc-ctrl-btn {
+    flex: 1 1 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 42px;
+    padding: 8px 14px;
+    border-radius: 99px;
+    border: 1.5px solid #8c5327;
+    background: #ffffff;
+    color: #8c5327;
+    font-size: 0.88rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(140, 83, 39, 0.1);
+  }
+  header.miso-warm-header .acc-ctrl-btn:active {
+    transform: scale(0.97);
+    background: #f5ece0;
+  }
+  @media (min-width: 640px) {
+    header.miso-warm-header {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 24px;
+    }
+    header.miso-warm-header .accordion-global-controls {
+      flex-direction: column;
+      min-width: 148px;
+    }
+    header.miso-warm-header .acc-ctrl-btn { width: 100%; }
+  }
+
+  /* メインコンテナ＆アコーディオン */
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  details.accordion-panel {
+    background: var(--panel-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    margin-bottom: 4px;
+    box-shadow: 0 4px 12px rgba(140, 83, 39, 0.06);
+    overflow: hidden;
+  }
+  summary.accordion-header {
+    list-style: none;
+    cursor: pointer;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #fff;
+    user-select: none;
+  }
+  summary.accordion-header::-webkit-details-marker { display: none; }
+  summary.accordion-header h2 {
+    margin: 0;
+    font-size: 1.05rem;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    flex: 1;
+  }
+  summary.accordion-header::after {
+    content: "▼";
+    font-size: 0.8rem;
+    color: var(--primary);
+    background: #faf6f0;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-left: 10px;
+    transition: transform 0.25s ease;
+  }
+  details.accordion-panel[open] > summary.accordion-header {
+    border-bottom: 2px dashed #efe8dd;
+  }
+  details.accordion-panel[open] > summary.accordion-header::after {
+    transform: rotate(180deg);
+  }
+  .accordion-body { padding: 16px; }
+
+  /* スライダー＆入力UI */
+  .control-group {
+    background: #faf6f0;
+    padding: 12px 14px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    border: 1px solid #efe8dd;
+  }
+  .control-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.92rem;
+    font-weight: bold;
+    margin-bottom: 4px;
+  }
+  .control-val {
+    background: #fff;
+    color: var(--primary);
+    font-family: monospace;
+    padding: 2px 10px;
+    border-radius: 99px;
+    border: 1px solid #e0d5c5;
+    font-size: 0.95rem;
+  }
+  input[type="range"] {
+    width: 100%;
+    height: 36px;
+    margin: 6px 0 2px;
+    -webkit-appearance: none;
+    background: transparent;
+    cursor: pointer;
+  }
+  input[type="range"]::-webkit-slider-runnable-track {
+    height: 8px;
+    background: #e2d6c5;
+    border-radius: 99px;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--primary);
+    border: 3px solid #fff;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+    margin-top: -9px;
+  }
+  select, input[type="date"], textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 10px;
+    border: 1px solid #d6cbbd;
+    border-radius: 10px;
+    font-size: 16px;
+    background: #fff;
+    color: #3d3126;
+  }
+
+  /* 理論カード */
+  .theory-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 12px;
+  }
+  .theory-card {
+    background: #faf8f5;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+  }
+  .theory-card h3 {
+    margin: 0 0 8px 0;
+    font-size: 0.88rem;
+    color: var(--primary);
+  }
+  .radio-option {
+    display: block;
+    font-size: 0.82rem;
+    margin-bottom: 8px;
+    cursor: pointer;
+  }
+  .radio-option input {
+    margin-right: 6px;
+    accent-color: var(--primary);
+  }
+
+  /* 結果カード＆アラート */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .kpi-card {
+    background: #faf8f5;
+    border-left: 5px solid var(--primary);
+    padding: 12px;
+    border-radius: 12px;
+  }
+  .kpi-title { font-size: 0.78rem; font-weight: bold; color: #666; }
+  .kpi-value { font-size: 1.35rem; font-weight: bold; margin: 2px 0; color: var(--primary); }
+  .kpi-sub { font-size: 0.75rem; color: #555; }
+  .miso-swatch {
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    vertical-align: middle;
+    border: 1px solid rgba(0,0,0,0.2);
+    margin-left: 4px;
+  }
+  .alert-box {
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    margin-bottom: 14px;
+    font-weight: bold;
+    line-height: 1.5;
+  }
+  .alert-safe { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
+  .alert-warn { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+  .alert-danger { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+
+  /* タブ・グラフ・ボタン */
+  .tabs {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    gap: 8px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    flex: 0 0 auto;
+    padding: 10px 16px;
+    border: 1px solid var(--border);
+    background: #f9f9f9;
+    border-radius: 99px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: bold;
+    color: #555;
+    min-height: 42px;
+  }
+  .tab-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .canvas-wrapper {
+    position: relative;
+    width: 100%;
+    height: 300px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+  canvas { width: 100%; height: 100%; display: block; }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 0.78rem;
+    margin-top: 8px;
+    color: #555;
+  }
+  .btn-small {
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 16px;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  /* 免責事項フッター */
+  footer.miso-disclaimer-footer {
+    max-width: 960px;
+    margin: 24px auto 12px;
+    padding: 0 12px;
+  }
+  footer.miso-disclaimer-footer .disclaimer-inner {
+    background-color: #f5efe6;
+    border: 1px solid #e2d6c5;
+    border-radius: 14px;
+    padding: 16px 18px;
+    color: #5c4633;
+    font-size: 0.78rem;
+    line-height: 1.65;
+  }
+  footer.miso-disclaimer-footer .disclaimer-title {
+    margin: 0 0 8px;
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: #8c5327;
+  }
+  footer.miso-disclaimer-footer .disclaimer-list {
+    margin: 0;
+    padding-left: 1.2em;
+  }
+  footer.miso-disclaimer-footer .disclaimer-list li { margin-bottom: 4px; }
+  footer.miso-disclaimer-footer .disclaimer-meta {
+    margin: 10px 0 0;
+    padding-top: 8px;
+    border-top: 1px dashed #d8cab6;
+    font-size: 0.72rem;
+    color: #7a634e;
+    text-align: center;
+  }
+
+  header.miso-warm-header .acc-ctrl-btn.is-all-open {
+    background: #8c5327 !important;
+    color: #ffffff !important;
+  }
+</style>
+</head>
+<body>
+
+<header class="miso-warm-header">
+  <div class="header-main">
+    <h1 class="header-title">
+      <span class="title-badge">手前味噌</span>
+      <span class="title-text">熟成度・物理化学シミュレーター</span>
+    </h1>
+    <p class="header-lead">お家のお味噌の食べ頃と安心を、科学の力で予測します</p>
+    <div class="header-features">
+      <span class="feature-chip">⛅ 基準地点：お近くの気象台データ連携</span>
+      <span class="feature-chip">📈 グラフ：経過日数と品質・安心チェック</span>
+    </div>
+  </div>
+  <div class="accordion-global-controls" role="group" aria-label="セクション一括開閉">
+    <button type="button" id="btnToggleAll" class="acc-ctrl-btn" aria-pressed="false" title="すべての項目を一括開閉">
+      <svg id="iconToggleAll" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="7 13 12 18 17 13"></polyline>
+        <polyline points="7 6 12 11 17 6"></polyline>
+      </svg>
+      <span id="labelToggleAll">全部開く</span>
+    </button>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- 1. 仕込み日と気温設定 -->
+  <details class="panel accordion-panel">
+    <summary class="accordion-header"><h2>📅 仕込み日と気温設定</h2></summary>
+    <div class="accordion-body">
+      <div class="control-group">
+        <div class="control-label"><span>最寄りの気象台プリセット（平年値）</span></div>
+        <select id="weatherStation">
+          <option value="osaka">大阪管区気象台（温暖・夏場高温）</option>
+          <option value="tokyo">東京管区気象台（関東標準）</option>
+          <option value="nagano">長野地方気象台（信州味噌・冷涼）</option>
+          <option value="sapporo">札幌管区気象台（寒冷・長期熟成型）</option>
+          <option value="fukuoka">福岡管区気象台（九州・高積算温度）</option>
+          <option value="custom">カスタム（下に気象庁CSVデータを貼付）</option>
+        </select>
+      </div>
+      <div class="control-group" style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <div>
+          <div class="control-label"><span>仕込み開始日</span></div>
+          <input type="date" id="startDate" value="2026-02-01">
+        </div>
+        <div>
+          <div class="control-label"><span>熟成期間 (日)</span><span class="control-val" id="val-days">300日</span></div>
+          <input type="range" id="simDays" min="60" max="730" step="10" value="300">
+        </div>
+      </div>
+      <div class="control-group">
+        <div class="control-label">
+          <span>屋内断熱・保管環境オフセット</span>
+          <span class="control-val" id="val-tempOffset">+2.0 ℃</span>
+        </div>
+        <input type="range" id="tempOffset" min="-5" max="20" step="0.5" value="2.0">
+        <div style="font-size:0.75rem; color:#666;">※屋外気温に対する屋内（床下・室内・発酵器等）の温度差</div>
+      </div>
+      <div class="control-group">
+        <div class="control-label">
+          <span>日内変動・局所誤差ノイズ (N)</span>
+          <span class="control-val" id="val-noise">±1.5 ℃</span>
+        </div>
+        <input type="range" id="noiseLevel" min="0" max="5" step="0.5" value="1.5">
+      </div>
+      <details style="font-size:0.8rem; margin-top:6px;">
+        <summary style="cursor:pointer; color:var(--primary); font-weight:bold;">気象庁CSVデータを直接貼り付ける</summary>
+        <p style="margin:4px 0; color:#555;">形式: <code>日付,平均気温,最高気温,最低気温</code>（1行1日・ヘッダー自動スキップ）</p>
+        <textarea id="customCsv" rows="4" placeholder="2026/2/1,6.2,10.5,2.1&#10;2026/2/2,5.8,9.8,1.9"></textarea>
+        <button class="btn-small" id="applyCsvBtn" style="margin-top:6px;">CSVデータを反映</button>
+      </details>
+    </div>
+  </details>
+
+  <!-- 2. 味噌仕込みレシピ -->
+  <details class="panel accordion-panel" open>
+    <summary class="accordion-header"><h2>🥣 味噌仕込みレシピ</h2></summary>
+    <div class="accordion-body">
+      <div class="control-group">
+        <div class="control-label"><span>🌾 麹（こうじ）の量（多いほど甘口に）</span><span class="control-val" id="val-koji">10 割</span></div>
+        <input type="range" id="kojiRatio" min="5" max="25" step="1" value="10">
+      </div>
+      <div class="control-group">
+        <div class="control-label"><span>🧂 お塩の割合（減塩〜しっかり塩分）</span><span class="control-val" id="val-salt">12.0 %</span></div>
+        <input type="range" id="saltPct" min="6.0" max="16.0" step="0.2" value="12.0">
+        <div style="font-size:0.75rem; color:#666;" id="waterSaltDisplay">対水食塩濃度: 約 20.0% / 初期水分活性 Aw: 0.876</div>
+      </div>
+      <div class="control-group">
+        <div class="control-label"><span>💧 水分の多さ（やわらかさ）</span><span class="control-val" id="val-water">48.0 %</span></div>
+        <input type="range" id="waterPct" min="42.0" max="56.0" step="0.5" value="48.0">
+      </div>
+      <div class="control-group">
+        <div class="control-label"><span>🫘 大豆のつぶし具合（なめらかさ）</span><span class="control-val" id="val-crush">中粒 (標準)</span></div>
+        <input type="range" id="crushLevel" min="1" max="5" step="1" value="3">
+        <div style="font-size:0.75rem; color:#666;">1:つぶつぶ食感 〜 5:なめらかペースト</div>
+      </div>
+      <div class="control-group">
+        <div class="control-label"><span>🔄 天地返し（混ぜ直し）をする日</span><span class="control-val" id="val-turn">120 日目</span></div>
+        <input type="range" id="turnDay" min="0" max="365" step="5" value="120">
+        <div style="font-size:0.75rem; color:#666;">※0日で「天地返しなし」</div>
+      </div>
+      <div class="control-group">
+        <div class="control-label"><span>✨ 種味噌（発酵の助け）を入れる？</span><span class="control-val" id="val-starter">あり (種味噌)</span></div>
+        <input type="range" id="starterLevel" min="0" max="2" step="1" value="1">
+        <div style="font-size:0.75rem; color:#666;">0:無添加(野生菌依存) / 1:種味噌添加 / 2:純粋培養酵母</div>
+      </div>
+    </div>
+  </details>
+
+  <!-- 3. 予測適用理論の選択 -->
+  <details class="panel accordion-panel">
+    <summary class="accordion-header"><h2>⚙️ 予測適用理論の選択</h2></summary>
+    <div class="accordion-body">
+      <div class="theory-grid">
+        <div class="theory-card">
+          <h3>① 反応速度論と相転移モデル</h3>
+          <label class="radio-option">
+            <input type="radio" name="kineticsModel" value="arrhenius">
+            <b>単純アレニウス式（理想系）</b><br><span style="color:#666;">温度に比例して指数関数的に反応が進行</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="kineticsModel" value="wlf" checked>
+            <b>非アレニウス＋WLFガラス転移補正</b><br><span style="color:#666;">低温域(10℃以下)での分子凍結と高粘度遅延を考慮</span>
+          </label>
+        </div>
+        <div class="theory-card">
+          <h3>② 酵素触媒の失活・阻害モデル</h3>
+          <label class="radio-option">
+            <input type="radio" name="enzymeModel" value="ideal">
+            <b>触媒活性一定（失活なし）</b><br><span style="color:#666;">プロテアーゼ・アミラーゼが最後まで活性維持</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="enzymeModel" value="deactivation" checked>
+            <b>熱変性＋自己消化＋生成物阻害</b><br><span style="color:#666;">42℃以上で熱失活・経時自己分解・高濃度アミノ酸阻害</span>
+          </label>
+        </div>
+        <div class="theory-card">
+          <h3>③ 空間不均一性と酸化モデル</h3>
+          <label class="radio-option">
+            <input type="radio" name="spaceModel" value="homogeneous">
+            <b>均一単一コンパートメント</b><br><span style="color:#666;">容器内すべてが嫌気的かつ均一に反応</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="spaceModel" value="twoComp" checked>
+            <b>2層分割（表面酸化層 vs 内部嫌気層）</b><br><span style="color:#666;">表面の酸素流入・褐変・産膜酵母リスクと天地返し混合</span>
+          </label>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <!-- 4. 仕上がり・食べ頃予測 -->
+  <details class="panel accordion-panel" open>
+    <summary class="accordion-header">
+      <h2>
+        <span>🍲 仕上がり・食べ頃予測</span>
+        <span id="currentMisoColorText" style="font-size:0.85rem; font-weight:normal;">仕上がりの色: <span class="miso-swatch" id="misoSwatch"></span></span>
+      </h2>
+    </summary>
+    <div class="accordion-body">
+      <div id="safetyAlert" class="alert-box alert-safe">
+        🛡️ カビ・失敗の安心チェック：対水食塩濃度・pH・エタノール生成が安全領域内にあり、腐敗・異常発酵リスクは低く抑えられています。
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-title">😋 おいしさ・食べ頃度</div>
+          <div class="kpi-value" id="kpi-score">-- %</div>
+          <div class="kpi-sub" id="kpi-peakDay">最適食べ頃: -- 日目頃</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-title">🍄 うま味の深さ</div>
+          <div class="kpi-value" id="kpi-amino">-- %</div>
+          <div class="kpi-sub" id="kpi-enzymeState">酵素残存活性: -- %</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-title">🍯 甘みの強さ</div>
+          <div class="kpi-value" id="kpi-sugar">-- %</div>
+          <div class="kpi-sub" id="kpi-pH">最終 pH: -- / 乳酸: --</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-title">🎨 味噌の色あい・香り</div>
+          <div class="kpi-value" id="kpi-lval">L* --</div>
+          <div class="kpi-sub" id="kpi-aroma">熟成香スコア: -- / 100</div>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="taste">① うま味・甘みの変化</button>
+        <button class="tab-btn" data-tab="color">② 色と香りの変化</button>
+        <button class="tab-btn" data-tab="microbe">③ 麹・酵母のはたらき</button>
+        <button class="tab-btn" data-tab="temp">④ お部屋の気温変化</button>
+      </div>
+
+      <div class="canvas-wrapper">
+        <canvas id="simCanvas"></canvas>
+      </div>
+      <div class="legend" id="chartLegend"></div>
+      <div style="text-align:right; margin-top:10px;">
+        <button class="btn-small" id="exportCsvBtn">📥 記録データを保存する (CSV)</button>
+      </div>
+    </div>
+  </details>
+
+</div>
+
+<footer class="miso-disclaimer-footer" role="contentinfo">
+  <div class="disclaimer-inner">
+    <p class="disclaimer-title">⚠️ ご利用上の注意・免責事項</p>
+    <ul class="disclaimer-list">
+      <li>本シミュレーターの予測結果（食べ頃・成分値・安全判定など）は、物理化学および微生物生態学の理論モデルに基づく<strong>目安</strong>であり、実際の食品の安全性や品質を保証するものではありません。</li>
+      <li>ご家庭での味噌作りは保管環境や衛生状態によって雑菌・カビが繁殖する場合があります。実際の喫食可否は、<strong>見た目・匂い・異常な変色やカビの有無</strong>などを必ずご確認のうえ、ご自身の責任でご判断ください。</li>
+      <li>本ツールの利用によって生じたいかなる損害・食中毒等のトラブルについても、開発者は一切の責任を負いかねます。</li>
+    </ul>
+    <p class="disclaimer-meta">
+      気象データ出典：気象庁公開データ（平年値）を参考に作成 ｜ License: MIT License
+    </p>
+  </div>
+</footer>
+
+<script>
+// 気象台月別平年値データ [平均, 最高, 最低] (1月〜12月)
+const STATION_DATA = {
+  osaka: [
+    [6.2, 9.7, 3.0], [6.6, 10.5, 3.2], [9.9, 14.2, 6.0], [15.2, 19.9, 10.9],
+    [20.1, 24.9, 15.8], [23.6, 28.0, 20.1], [27.7, 32.1, 24.4], [29.0, 33.7, 25.4],
+    [25.2, 29.5, 21.7], [19.5, 23.8, 15.8], [13.8, 17.9, 10.1], [8.6, 12.3, 5.2]
+  ],
+  tokyo: [
+    [5.4, 9.8, 1.2], [6.1, 10.7, 1.9], [9.4, 14.1, 4.9], [14.3, 19.1, 9.7],
+    [18.9, 23.6, 14.6], [21.9, 26.1, 18.4], [25.7, 30.1, 22.3], [26.9, 31.3, 23.5],
+    [23.3, 27.3, 19.9], [18.0, 21.9, 14.5], [12.5, 16.7, 8.6], [7.7, 12.0, 3.6]
+  ],
+  nagano: [
+    [-0.6, 3.8, -4.4], [0.1, 5.0, -4.1], [4.1, 9.7, -0.8], [10.5, 16.9, 4.6],
+    [16.3, 22.7, 10.4], [20.1, 25.8, 15.4], [24.1, 29.5, 19.9], [25.2, 31.0, 20.7],
+    [20.7, 25.9, 16.5], [14.1, 19.3, 9.6], [7.7, 12.9, 3.1], [2.1, 6.7, -1.9]
+  ],
+  sapporo: [
+    [-3.2, -0.4, -6.4], [-2.7, 0.4, -6.2], [1.1, 4.5, -2.4], [7.3, 11.7, 3.2],
+    [13.0, 17.9, 8.6], [17.0, 21.7, 13.0], [21.1, 25.4, 17.5], [22.3, 26.6, 18.8],
+    [18.6, 23.1, 14.5], [12.1, 16.6, 7.8], [5.2, 8.9, 1.5], [-0.9, 2.1, -4.1]
+  ],
+  fukuoka: [
+    [6.8, 10.2, 3.7], [7.5, 11.4, 4.1], [10.6, 14.8, 6.8], [15.3, 19.8, 11.1],
+    [19.8, 24.4, 15.7], [23.1, 27.3, 19.8], [27.3, 31.4, 24.1], [28.3, 32.7, 24.9],
+    [24.6, 28.8, 21.1], [19.3, 23.6, 15.4], [14.0, 18.0, 10.2], [9.0, 12.6, 5.6]
+  ]
+};
+
+let customWeatherRows = [];
+let currentTab = 'taste';
+let simResults = null;
+
+function mulberry32(a) {
+  return function() {
+    var t = a += 0x6D2B79F5;
+    t = Math.imul(t ^ t >>> 15, t | 1);
+    t ^= t + Math.imul(t ^ t >>> 7, t | 61);
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+
+function getParams() {
+  const station = document.getElementById('weatherStation').value;
+  const startDate = new Date(document.getElementById('startDate').value || '2026-02-01');
+  const simDays = parseInt(document.getElementById('simDays').value);
+  const tempOffset = parseFloat(document.getElementById('tempOffset').value);
+  const noiseLevel = parseFloat(document.getElementById('noiseLevel').value);
+
+  const kojiRatio = parseFloat(document.getElementById('kojiRatio').value);
+  const saltPct = parseFloat(document.getElementById('saltPct').value);
+  const waterPct = parseFloat(document.getElementById('waterPct').value);
+  const crushLevel = parseInt(document.getElementById('crushLevel').value);
+  const turnDay = parseInt(document.getElementById('turnDay').value);
+  const starterLevel = parseInt(document.getElementById('starterLevel').value);
+
+  const kineticsModel = document.querySelector('input[name="kineticsModel"]:checked').value;
+  const enzymeModel = document.querySelector('input[name="enzymeModel"]:checked').value;
+  const spaceModel = document.querySelector('input[name="spaceModel"]:checked').value;
+
+  document.getElementById('val-days').textContent = `${simDays}日`;
+  document.getElementById('val-tempOffset').textContent = `${tempOffset >= 0 ? '+' : ''}${tempOffset.toFixed(1)} ℃`;
+  document.getElementById('val-noise').textContent = `±${noiseLevel.toFixed(1)} ℃`;
+  document.getElementById('val-koji').textContent = `${kojiRatio} 割`;
+  document.getElementById('val-salt').textContent = `${saltPct.toFixed(1)} %`;
+  document.getElementById('val-water').textContent = `${waterPct.toFixed(1)} %`;
+  const crushLabels = ["1:粗潰し(粒大)", "2:やや粗め", "3:中粒(標準)", "4:細かめ", "5:ペースト状"];
+  document.getElementById('val-crush').textContent = crushLabels[crushLevel - 1];
+  document.getElementById('val-turn').textContent = turnDay === 0 ? "実施なし" : `${turnDay} 日目`;
+  const starterLabels = ["なし(野生菌)", "あり(種味噌)", "純粋培養酵母"];
+  document.getElementById('val-starter').textContent = starterLabels[starterLevel];
+
+  const waterSalt = (saltPct / (waterPct + saltPct)) * 100;
+  const aw = Math.max(0.70, Math.min(0.98, 1.0 - 0.0056 * waterSalt - 0.0012 * kojiRatio));
+  document.getElementById('waterSaltDisplay').textContent = `対水食塩濃度: ${waterSalt.toFixed(1)}% / 初期水分活性 Aw: ${aw.toFixed(3)}`;
+
+  return {
+    station, startDate, simDays, tempOffset, noiseLevel,
+    kojiRatio, saltPct, waterPct, waterSalt, aw, crushLevel, turnDay, starterLevel,
+    kineticsModel, enzymeModel, spaceModel
+  };
+}
+
+function generateDailyWeather(p) {
+  const rand = mulberry32(42);
+  const weather = [];
+  for (let d = 0; d <= p.simDays; d++) {
+    const curDate = new Date(p.startDate.getTime() + d * 86400000);
+    let tAvg, tMax, tMin;
+
+    if (p.station === 'custom' && customWeatherRows.length > 0) {
+      const row = customWeatherRows[d % customWeatherRows.length];
+      tAvg = row.avg + p.tempOffset;
+      tMax = row.max + p.tempOffset;
+      tMin = row.min + p.tempOffset;
+    } else {
+      const table = STATION_DATA[p.station === 'custom' ? 'osaka' : p.station];
+      const m = curDate.getMonth();
+      const nextM = (m + 1) % 12;
+      const dayRatio = (curDate.getDate() - 1) / 30;
+      const baseAvg = table[m][0] * (1 - dayRatio) + table[nextM][0] * dayRatio;
+      const baseMax = table[m][1] * (1 - dayRatio) + table[nextM][1] * dayRatio;
+      const baseMin = table[m][2] * (1 - dayRatio) + table[nextM][2] * dayRatio;
+
+      const noise = (rand() - 0.5) * 2 * p.noiseLevel;
+      tAvg = baseAvg + p.tempOffset + noise;
+      tMax = baseMax + p.tempOffset + noise + (rand() * 1.2);
+      tMin = baseMin + p.tempOffset + noise - (rand() * 1.2);
+    }
+    weather.push({ day: d, date: curDate, tAvg, tMax, tMin });
+  }
+  return weather;
+}
+
+function runSimulation() {
+  const p = getParams();
+  const weather = generateDailyWeather(p);
+
+  let amino = 0.12;
+  let sugar = 1.5;
+  let ethanol = 0.0;
+  let lacticAcid = 0.05;
+  let pH = 6.35;
+  let lValInner = 68.0;
+  let lValSurface = 68.0;
+  let aroma = 2.0;
+  let enzymeActivity = 1.0;
+
+  let labPop = p.starterLevel === 0 ? 0.05 : (p.starterLevel === 1 ? 0.20 : 0.35);
+  let yeastPop = p.starterLevel === 0 ? 0.02 : (p.starterLevel === 1 ? 0.15 : 0.40);
+  let spoilageRisk = 0.0;
+
+  const maxAmino = 0.65 + (p.kojiRatio * 0.035);
+  const maxSugar = 6.0 + (p.kojiRatio * 0.65);
+  const diffusionFactor = 0.55 + (p.crushLevel * 0.11);
+
+  const saltEnzymeInhib = Math.exp(-0.042 * Math.max(0, p.waterSalt - 12));
+  const saltMicrobeInhib = Math.exp(-0.085 * Math.max(0, p.waterSalt - 15));
+
+  const history = [];
+  let cumTemp = 0;
+  let peakDay = null;
+
+  const dt = 0.25;
+  const R = 8.314;
+
+  for (let d = 0; d <= p.simDays; d++) {
+    const w = weather[d];
+    cumTemp += Math.max(0, w.tAvg);
+
+    for (let step = 0; step < 4; step++) {
+      const phase = (step / 4) * 2 * Math.PI - Math.PI / 2;
+      const amp = (w.tMax - w.tMin) / 2;
+      const T_c = w.tAvg + amp * Math.sin(phase);
+      const T_k = T_c + 273.15;
+
+      const Ea_enz = 48000;
+      const Ea_mail = 85000;
+      const T_ref = 298.15;
+
+      let k_enz_T = Math.exp((-Ea_enz / R) * (1 / T_k - 1 / T_ref));
+      let k_mail_T = Math.exp((-Ea_mail / R) * (1 / T_k - 1 / T_ref));
+
+      if (p.kineticsModel === 'wlf') {
+        if (T_c < 10) {
+          const freezeFactor = Math.exp(-0.18 * (10 - T_c));
+          k_enz_T *= freezeFactor;
+          k_mail_T *= freezeFactor;
+        }
+        const viscosityBrake = 1.0 / (1.0 + 0.45 * (amino + sugar * 0.08));
+        k_enz_T *= viscosityBrake;
+      }
+
+      if (p.enzymeModel === 'deactivation') {
+        if (T_c > 42) {
+          const heatDenat = 0.08 * Math.exp(0.35 * (T_c - 42));
+          enzymeActivity -= enzymeActivity * heatDenat * dt;
+        }
+        const autoDigest = 0.0022 * k_enz_T;
+        enzymeActivity -= enzymeActivity * autoDigest * dt;
+        enzymeActivity = Math.max(0.02, enzymeActivity);
+      }
+
+      const prodInhib = p.enzymeModel === 'deactivation'
+        ? 1.0 / (1.0 + 1.2 * amino + 0.04 * sugar)
+        : 1.0;
+
+      const effectiveK_enz = k_enz_T * enzymeActivity * saltEnzymeInhib * diffusionFactor * prodInhib;
+
+      const dAmino = 0.0065 * effectiveK_enz * Math.max(0, 1 - amino / maxAmino) * dt;
+      amino += dAmino;
+
+      const dSugarGen = 0.14 * effectiveK_enz * Math.max(0, 1 - sugar / maxSugar) * dt;
+      sugar += dSugarGen;
+
+      const microTempOpt = T_c > 38
+        ? Math.exp(-0.25 * (T_c - 38))
+        : Math.exp(-0.0045 * Math.pow(T_c - 28, 2));
+
+      const labGrowthRate = 0.12 * microTempOpt * saltMicrobeInhib * (sugar / (sugar + 2.0)) * Math.max(0, (pH - 4.75) / 1.6);
+      const labDeathRate = 0.015 + 0.025 * ethanol + (T_c > 36 ? 0.05 : 0);
+      labPop = Math.max(0.005, Math.min(2.5, labPop + labPop * (labGrowthRate - labDeathRate) * dt));
+
+      const dLactic = 0.014 * labPop * microTempOpt * (sugar / (sugar + 1.5)) * dt;
+      lacticAcid += dLactic;
+      sugar = Math.max(0.5, sugar - dLactic * 1.1);
+
+      const bufferCapacity = 0.45 + 0.55 * amino;
+      pH = Math.max(4.55, 6.35 - (lacticAcid / bufferCapacity) * 1.45);
+
+      const pHTrigger = pH < 5.7 ? 1.0 : 0.25;
+      const yeastGrowthRate = 0.10 * microTempOpt * saltMicrobeInhib * pHTrigger * (sugar / (sugar + 3.0)) * Math.max(0, 1 - ethanol / 3.8);
+      const yeastDeathRate = 0.012 + 0.018 * Math.max(0, ethanol - 2.2) + (T_c > 35 ? 0.06 : 0);
+      yeastPop = Math.max(0.005, Math.min(2.5, yeastPop + yeastPop * (yeastGrowthRate - yeastDeathRate) * dt));
+
+      const dEthanol = 0.018 * yeastPop * microTempOpt * (sugar / (sugar + 2.0)) * dt;
+      ethanol += dEthanol;
+      sugar = Math.max(0.5, sugar - dEthanol * 1.8);
+
+      const maillardDrive = (amino * 1.8) * (sugar * 0.08) * k_mail_T * (p.aw / 0.85);
+      const dL_inner = 0.045 * maillardDrive * Math.max(0, (lValInner - 22) / 46) * dt;
+      lValInner -= dL_inner;
+
+      if (p.spaceModel === 'twoComp') {
+        const dL_surf = 0.082 * maillardDrive * Math.max(0, (lValSurface - 18) / 50) * dt;
+        lValSurface -= dL_surf;
+      } else {
+        lValSurface = lValInner;
+      }
+
+      const dAroma = (0.35 * maillardDrive + 0.25 * yeastPop * ethanol) * Math.max(0, 1 - aroma / 100) * dt;
+      aroma += dAroma;
+
+      if (p.waterSalt < 18.0 && pH > 5.5 && T_c > 20) {
+        spoilageRisk += (18.0 - p.waterSalt) * 0.04 * (T_c / 25) * dt;
+      }
+      if (p.spaceModel === 'twoComp' && p.waterSalt < 20.5 && ethanol < 1.0 && T_c > 22) {
+        spoilageRisk += 0.025 * dt;
+      }
+    }
+
+    if (p.turnDay > 0 && d === p.turnDay && p.spaceModel === 'twoComp') {
+      const mixedL = lValInner * 0.85 + lValSurface * 0.15;
+      lValInner = mixedL;
+      lValSurface = mixedL;
+      yeastPop = Math.min(2.5, yeastPop * 1.35);
+      spoilageRisk = Math.max(0, spoilageRisk * 0.5);
+    }
+
+    const aminoScore = Math.min(100, (amino / 0.85) * 100);
+    const aromaScore = Math.min(100, aroma * 1.15);
+    const colorBalance = Math.max(0, 100 - Math.abs(lValInner - 42) * 1.8);
+    const totalScore = Math.min(100, aminoScore * 0.45 + aromaScore * 0.35 + colorBalance * 0.20);
+
+    if (peakDay === null && totalScore >= 82 && spoilageRisk < 5) {
+      peakDay = d;
+    }
+
+    history.push({
+      day: d,
+      dateStr: `${w.date.getFullYear()}/${w.date.getMonth() + 1}/${w.date.getDate()}`,
+      tAvg: w.tAvg, tMax: w.tMax, tMin: w.tMin, cumTemp,
+      amino, sugar, ethanol, lacticAcid, pH,
+      lValInner, lValSurface, aroma, enzymeActivity: enzymeActivity * 100,
+      labPop, yeastPop, totalScore, spoilageRisk
+    });
+  }
+
+  simResults = { params: p, history, peakDay };
+  updateDashboard();
+  drawChart();
+}
+
+function updateDashboard() {
+  const { params, history, peakDay } = simResults;
+  const last = history[history.length - 1];
+
+  document.getElementById('kpi-score').textContent = `${last.totalScore.toFixed(1)} %`;
+  document.getElementById('kpi-peakDay').textContent = peakDay !== null
+    ? `食べ頃到達予測: ${peakDay} 日目頃`
+    : `最適食べ頃: さらに熟成が必要`;
+
+  document.getElementById('kpi-amino').textContent = `${last.amino.toFixed(2)} %`;
+  document.getElementById('kpi-enzymeState').textContent = `酵素残存活性: ${last.enzymeActivity.toFixed(1)} %`;
+
+  document.getElementById('kpi-sugar').textContent = `${last.sugar.toFixed(1)} %`;
+  document.getElementById('kpi-pH').textContent = `最終 pH: ${last.pH.toFixed(2)} / 乳酸: ${last.lacticAcid.toFixed(2)}%`;
+
+  document.getElementById('kpi-lval').textContent = `L* ${last.lValInner.toFixed(1)}`;
+  document.getElementById('kpi-aroma').textContent = `熟成香スコア: ${last.aroma.toFixed(1)} / 100`;
+
+  const lRatio = Math.max(0, Math.min(1, (last.lValInner - 20) / 50));
+  const r = Math.round(75 + lRatio * 145);
+  const g = Math.round(35 + lRatio * 125);
+  const b = Math.round(15 + lRatio * 65);
+  document.getElementById('misoSwatch').style.backgroundColor = `rgb(${r},${g},${b})`;
+
+  const alertBox = document.getElementById('safetyAlert');
+  if (params.waterSalt < 16.5 || last.spoilageRisk > 8.0) {
+    alertBox.className = 'alert-box alert-danger';
+    alertBox.innerHTML = `危険（腐敗・異常発酵リスク高）：対水食塩濃度（${params.waterSalt.toFixed(1)}%）が低すぎるか、高温期に雑菌抑制ハードルを下回っています。塩分を上げるか低温保管にしてください。`;
+  } else if (last.spoilageRisk > 3.0 || (params.spaceModel === 'twoComp' && params.turnDay === 0 && params.simDays > 180)) {
+    alertBox.className = 'alert-box alert-warn';
+    alertBox.innerHTML = `注意（表面酸化・産膜酵母リスク）：表面層の褐変進行や白カビ（産膜酵母）発生の可能性があります。重石の強化・ラップ密着や「天地返し」の実施を推奨します。`;
+  } else {
+    alertBox.className = 'alert-box alert-safe';
+    alertBox.innerHTML = `🛡️ カビ・失敗の安心チェック：対水食塩濃度（${params.waterSalt.toFixed(1)}%）と乳酸菌によるpH低下（pH ${last.pH.toFixed(2)}）が正常に機能し、安全に熟成が進行しています。`;
+  }
+}
+
+function drawChart() {
+  if (!simResults) return;
+  const canvas = document.getElementById('simCanvas');
+  const dpr = window.devicePixelRatio || 1;
+  const rect = canvas.parentElement.getBoundingClientRect();
+  canvas.width = rect.width * dpr;
+  canvas.height = rect.height * dpr;
+  const ctx = canvas.getContext('2d');
+  ctx.scale(dpr, dpr);
+
+  const W = rect.width;
+  const H = rect.height;
+  const pad = { top: 24, right: 55, bottom: 38, left: 55 };
+  const plotW = W - pad.left - pad.right;
+  const plotH = H - pad.top - pad.bottom;
+
+  ctx.clearRect(0, 0, W, H);
+  const { history, params } = simResults;
+  const maxDay = params.simDays;
+
+  ctx.strokeStyle = '#e5e0d8';
+  ctx.lineWidth = 1;
+  ctx.font = '11px sans-serif';
+  ctx.fillStyle = '#666';
+
+  for (let i = 0; i <= 5; i++) {
+    const y = pad.top + (plotH * i) / 5;
+    ctx.beginPath();
+    ctx.moveTo(pad.left, y);
+    ctx.lineTo(pad.left + plotW, y);
+    ctx.stroke();
+  }
+
+  const xTicks = 6;
+  for (let i = 0; i <= xTicks; i++) {
+    const dayVal = Math.round((maxDay * i) / xTicks);
+    const x = pad.left + (plotW * i) / xTicks;
+    ctx.beginPath();
+    ctx.moveTo(x, pad.top);
+    ctx.lineTo(x, pad.top + plotH);
+    ctx.stroke();
+    ctx.textAlign = 'center';
+    ctx.fillText(`${dayVal}日`, x, H - 14);
+  }
+
+  if (params.turnDay > 0 && params.turnDay <= maxDay) {
+    const tx = pad.left + (plotW * params.turnDay) / maxDay;
+    ctx.save();
+    ctx.strokeStyle = '#d97706';
+    ctx.setLineDash([4, 4]);
+    ctx.beginPath();
+    ctx.moveTo(tx, pad.top);
+    ctx.lineTo(tx, pad.top + plotH);
+    ctx.stroke();
+    ctx.fillStyle = '#d97706';
+    ctx.fillText('天地返し', tx, pad.top - 6);
+    ctx.restore();
+  }
+
+  let series = [];
+  if (currentTab === 'taste') {
+    series = [
+      { name: 'ホルモール窒素 (うま味 %)', key: 'amino', min: 0, max: 1.5, color: '#b91c1c', axis: 'left', width: 2.5 },
+      { name: 'エタノール濃度 (%)', key: 'ethanol', min: 0, max: 4.0, color: '#2563eb', axis: 'left', width: 2 },
+      { name: '直接還元糖 (甘み %)', key: 'sugar', min: 0, max: 20.0, color: '#d97706', axis: 'right', width: 2.5 },
+      { name: '総合食べ頃度 (%)', key: 'totalScore', min: 0, max: 100, color: '#16a34a', axis: 'right', width: 1.8, dash: [5, 3] }
+    ];
+  } else if (currentTab === 'color') {
+    series = [
+      { name: '内部明度 L*値 (低いほど濃色)', key: 'lValInner', min: 20, max: 70, color: '#7c4d2b', axis: 'left', width: 2.8 },
+      { name: '表面明度 L*値 (酸化層)', key: 'lValSurface', min: 20, max: 70, color: '#a8a29e', axis: 'left', width: 1.8, dash: [4, 3] },
+      { name: '熟成香スコア (HEMF・エステル)', key: 'aroma', min: 0, max: 100, color: '#9333ea', axis: 'right', width: 2.2 },
+      { name: '酵素残存活性 (%)', key: 'enzymeActivity', min: 0, max: 100, color: '#0d9488', axis: 'right', width: 2 }
+    ];
+  } else if (currentTab === 'microbe') {
+    series = [
+      { name: '耐塩性乳酸菌 活性', key: 'labPop', min: 0, max: 2.5, color: '#ea580c', axis: 'left', width: 2.5 },
+      { name: '耐塩性酵母 活性', key: 'yeastPop', min: 0, max: 2.5, color: '#2563eb', axis: 'left', width: 2.5 },
+      { name: 'pH推移 (4.5〜6.5)', key: 'pH', min: 4.5, max: 6.5, color: '#16a34a', axis: 'right', width: 2.5 },
+      { name: '滴定乳酸量 (%)', key: 'lacticAcid', min: 0, max: 2.0, color: '#dc2626', axis: 'right', width: 1.8, dash: [4, 3] }
+    ];
+  } else if (currentTab === 'temp') {
+    series = [
+      { name: '日最高気温 (℃)', key: 'tMax', min: -10, max: 45, color: '#ef4444', axis: 'left', width: 1.2 },
+      { name: '日平均気温 (℃)', key: 'tAvg', min: -10, max: 45, color: '#f59e0b', axis: 'left', width: 2.2 },
+      { name: '日最低気温 (℃)', key: 'tMin', min: -10, max: 45, color: '#3b82f6', axis: 'left', width: 1.2 },
+      { name: '積算温度 (℃・日)', key: 'cumTemp', min: 0, max: 12000, color: '#7c4d2b', axis: 'right', width: 2.5 }
+    ];
+  }
+
+  ctx.fillStyle = '#444';
+  ctx.textAlign = 'right';
+  const leftS = series.find(s => s.axis === 'left');
+  if (leftS) {
+    for (let i = 0; i <= 5; i++) {
+      const val = leftS.max - ((leftS.max - leftS.min) * i) / 5;
+      const y = pad.top + (plotH * i) / 5;
+      ctx.fillText(val.toFixed(1), pad.left - 6, y + 4);
+    }
+  }
+  ctx.textAlign = 'left';
+  const rightS = series.find(s => s.axis === 'right');
+  if (rightS) {
+    for (let i = 0; i <= 5; i++) {
+      const val = rightS.max - ((rightS.max - rightS.min) * i) / 5;
+      const y = pad.top + (plotH * i) / 5;
+      ctx.fillText(val.toFixed(1), pad.left + plotW + 6, y + 4);
+    }
+  }
+
+  series.forEach(s => {
+    ctx.save();
+    ctx.strokeStyle = s.color;
+    ctx.lineWidth = s.width;
+    if (s.dash) ctx.setLineDash(s.dash);
+    ctx.beginPath();
+    history.forEach((pt, idx) => {
+      const x = pad.left + (plotW * pt.day) / maxDay;
+      const norm = Math.max(0, Math.min(1, (pt[s.key] - s.min) / (s.max - s.min)));
+      const y = pad.top + plotH * (1 - norm);
+      if (idx === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    });
+    ctx.stroke();
+    ctx.restore();
+  });
+
+  const legendDiv = document.getElementById('chartLegend');
+  legendDiv.innerHTML = series.map(s => `
+    <div class="legend-item
+<span class="legend-color" style="background:${s.color};
+</span>
+      <span>${s.name}</span>
+    </div>
+  `).join('');
+}
+
+document.querySelectorAll('input, select').forEach(el => {
+  if (el.id !== 'customCsv') {
+    el.addEventListener('input', runSimulation);
+    el.addEventListener('change', runSimulation);
+  }
+});
+
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentTab = btn.dataset.tab;
+    drawChart();
+  });
+});
+
+document.getElementById('applyCsvBtn').addEventListener('click', () => {
+  const raw = document.getElementById('customCsv').value.trim();
+  if (!raw) return;
+  const rows = [];
+  raw.split('\n').forEach(line => {
+    const cols = line.split(',');
+    if (cols.length >= 4) {
+      const avg = parseFloat(cols[1]);
+      const max = parseFloat(cols[2]);
+      const min = parseFloat(cols[3]);
+      if (!isNaN(avg) && !isNaN(max) && !isNaN(min)) {
+        rows.push({ date: cols[0], avg, max, min });
+      }
+    }
+  });
+  if (rows.length > 0) {
+    customWeatherRows = rows;
+    document.getElementById('weatherStation').value = 'custom';
+    runSimulation();
+    alert(`${rows.length}日分の気象データを読み込みました。`);
+  } else {
+    alert('有効なCSVデータが見つかりませんでした。「日付,平均気温,最高気温,最低気温」の形式で入力してください。');
+  }
+});
+
+document.getElementById('exportCsvBtn').addEventListener('click', () => {
+  if (!simResults) return;
+  const header = "経過日数,日付,平均気温,最高気温,最低気温,積算温度,ホルモール窒素(%),直接還元糖(%),エタノール(%),乳酸(%),pH,内部明度L*,表面明度L*,熟成香スコア,酵素残存活性(%),乳酸菌活性,酵母活性,総合食べ頃度(%)\n";
+  const body = simResults.history.map(r => [
+    r.day, r.dateStr, r.tAvg.toFixed(1), r.tMax.toFixed(1), r.tMin.toFixed(1), r.cumTemp.toFixed(1),
+    r.amino.toFixed(3), r.sugar.toFixed(2), r.ethanol.toFixed(2), r.lacticAcid.toFixed(3),
+    r.pH.toFixed(2), r.lValInner.toFixed(1), r.lValSurface.toFixed(1), r.aroma.toFixed(1),
+    r.enzymeActivity.toFixed(1), r.labPop.toFixed(3), r.yeastPop.toFixed(3), r.totalScore.toFixed(1)
+  ].join(',')).join('\n');
+
+  const blob = new Blob([new Uint8Array([0xEF, 0xBB, 0xBF]), header + body], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `miso_simulation_${simResults.params.station}.csv`;
+  a.click();
+  URL.revokeObjectURL(url);
+});
+
+window.addEventListener('resize', drawChart);
+runSimulation();
+</script>
+<script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const panels = document.querySelectorAll("details.accordion-panel");
+
+        panels.forEach((detail) => {
+          detail.addEventListener("toggle", () => {
+            if (detail.open) {
+              window.dispatchEvent(new Event("resize"));
+            }
+          });
+        });
+
+        const expandBtn = document.getElementById("btnExpandAll");
+        const collapseBtn = document.getElementById("btnCollapseAll");
+
+        if (expandBtn) {
+          expandBtn.addEventListener("click", () => {
+            panels.forEach((detail) => {
+              detail.open = true;
+            });
+            window.dispatchEvent(new Event("resize"));
+          });
+        }
+
+        if (collapseBtn) {
+          collapseBtn.addEventListener("click", () => {
+            panels.forEach((detail) => {
+              detail.open = false;
+            });
+          });
+        }
+      });
+    </script>
+
+<script id="miso-local-storage-script">
+document.addEventListener("DOMContentLoaded", () => {
+  const panels = document.querySelectorAll("details.accordion-panel");
+  panels.forEach((d) => {
+    d.addEventListener("toggle", () => {
+      if (d.open) window.dispatchEvent(new Event("resize"));
+    });
+  });
+  const expandBtn = document.getElementById("btnExpandAll");
+  const collapseBtn = document.getElementById("btnCollapseAll");
+  if (expandBtn) {
+    expandBtn.addEventListener("click", () => {
+      panels.forEach((d) => (d.open = true));
+      window.dispatchEvent(new Event("resize"));
+    });
+  }
+  if (collapseBtn) {
+    collapseBtn.addEventListener("click", () => {
+      panels.forEach((d) => (d.open = false));
+    });
+  }
+
+  const STORAGE_KEY = "pcc_miso_simulator_v1";
+  const fieldIds = [
+    "weatherStation", "startDate", "simDays", "tempOffset", "noiseLevel",
+    "customCsv", "kojiRatio", "saltPct", "waterPct", "crushLevel", "turnDay", "starterLevel"
+  ];
+  const radioNames = ["kineticsModel", "enzymeModel", "spaceModel"];
+
+  function saveSettings() {
+    try {
+      const data = { fields: {}, radios: {} };
+      fieldIds.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) data.fields[id] = el.value;
+      });
+      radioNames.forEach((name) => {
+        const checked = document.querySelector(`input[name="${name}"]:checked`);
+        if (checked) data.radios[name] = checked.value;
+      });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    } catch (e) {}
+  }
+
+  function restoreSettings() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      const data = JSON.parse(raw);
+      if (data.fields) {
+        fieldIds.forEach((id) => {
+          const el = document.getElementById(id);
+          if (el && data.fields[id] !== undefined) el.value = data.fields[id];
+        });
+      }
+      if (data.radios) {
+        radioNames.forEach((name) => {
+          if (data.radios[name]) {
+            const target = document.querySelector(`input[name="${name}"][value="${data.radios[name]}"]`);
+            if (target) target.checked = true;
+          }
+        });
+      }
+      fieldIds.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.dispatchEvent(new Event("input", { bubbles: true }));
+          el.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+      });
+      radioNames.forEach((name) => {
+        const checked = document.querySelector(`input[name="${name}"]:checked`);
+        if (checked) checked.dispatchEvent(new Event("change", { bubbles: true }));
+      });
+      const st = document.getElementById("weatherStation");
+      const csvBtn = document.getElementById("applyCsvBtn");
+      if (st && st.value === "custom" && csvBtn) csvBtn.click();
+    } catch (e) {}
+  }
+
+  fieldIds.forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.addEventListener("input", saveSettings);
+      el.addEventListener("change", saveSettings);
+    }
+  });
+  radioNames.forEach((name) => {
+    document.querySelectorAll(`input[name="${name}"]`).forEach((r) => {
+      r.addEventListener("change", saveSettings);
+    });
+  });
+
+  const exportBtn = document.getElementById("exportCsvBtn");
+  if (exportBtn && !document.getElementById("resetSettingsBtn")) {
+    const resetBtn = document.createElement("button");
+    resetBtn.type = "button";
+    resetBtn.id = "resetSettingsBtn";
+    resetBtn.className = "btn-small";
+    resetBtn.style.cssText = "background:#fff; color:#8c5327; border:1.5px solid #8c5327; margin-top:8px;";
+    resetBtn.textContent = "🔄 レシピ・設定を初期値に戻す";
+    resetBtn.addEventListener("click", () => {
+      if (confirm("保存されている前回の設定を消去して、初期値に戻しますか？")) {
+        localStorage.removeItem(STORAGE_KEY);
+        location.reload();
+      }
+    });
+    exportBtn.parentNode.appendChild(resetBtn);
+  }
+
+  restoreSettings();
+});
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const panels = document.querySelectorAll('details.accordion-panel');
+  const toggleAllBtn = document.getElementById("btnToggleAll");
+  const labelToggleAll = document.getElementById("labelToggleAll");
+  const iconToggleAll = document.getElementById("iconToggleAll");
+
+  function syncToggleAllState() {
+    if (!toggleAllBtn || panels.length === 0) return;
+    const allOpen = Array.from(panels).every((d) => d.open);
+    toggleAllBtn.setAttribute("aria-pressed", String(allOpen));
+    if (allOpen) {
+      toggleAllBtn.classList.add("is-all-open");
+      if (labelToggleAll) labelToggleAll.textContent = "全部閉じる";
+      if (iconToggleAll) {
+        iconToggleAll.innerHTML =
+          '<polyline points="17 11 12 6 7 11"></polyline><polyline points="17 18 12 13 7 18"></polyline>';
+      }
+    } else {
+      toggleAllBtn.classList.remove("is-all-open");
+      if (labelToggleAll) labelToggleAll.textContent = "全部開く";
+      if (iconToggleAll) {
+        iconToggleAll.innerHTML =
+          '<polyline points="7 13 12 18 17 13"></polyline><polyline points="7 6 12 11 17 6"></polyline>';
+      }
+    }
+  }
+
+  panels.forEach((d) => {
+    d.addEventListener("toggle", syncToggleAllState);
+  });
+
+  if (toggleAllBtn) {
+    toggleAllBtn.addEventListener("click", () => {
+      const allOpen = Array.from(panels).every((d) => d.open);
+      const nextState = !allOpen;
+      panels.forEach((d) => (d.open = nextState));
+      if (nextState) {
+        window.dispatchEvent(new Event("resize"));
+      }
+      syncToggleAllState();
+    });
+  }
+
+  syncToggleAllState();
+
+});
+</script>
+</body>
+</html>
