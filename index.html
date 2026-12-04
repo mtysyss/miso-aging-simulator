@@ -1625,5 +1625,32 @@ window.addEventListener("load", () => {
 </script>
 <!-- ▲ グラフタップで凡例吹き出し表示スクリプトここまで ▲ -->
 
+
+
+<!-- ▼ ホーム画面Webアプリ用 強制アップデートボタン ▼ -->
+<script id="miso-force-reload-script">
+window.addEventListener("load", () => {
+  const exportBtn = document.getElementById("exportCsvBtn");
+  if (!exportBtn || document.getElementById("forceReloadAppBtn")) return;
+
+  const reloadBtn = document.createElement("button");
+  reloadBtn.type = "button";
+  reloadBtn.id = "forceReloadAppBtn";
+  reloadBtn.className = "btn-small";
+  reloadBtn.style.cssText =
+    "background:#faf6f0; color:#5c4633; border:1px solid #d6c7b2; margin-top:8px; font-size:0.85rem;";
+  reloadBtn.textContent = "✨ アプリを最新バージョンに更新";
+  reloadBtn.addEventListener("click", () => {
+    // URLに現在時刻のパラメータを付与してiOSのキャッシュを強制突破する
+    const url = new URL(window.location.href);
+    url.searchParams.set("v", Date.now().toString());
+    window.location.replace(url.toString());
+  });
+
+  exportBtn.parentNode.appendChild(reloadBtn);
+});
+</script>
+<!-- ▲ 強制アップデートボタンここまで ▲ -->
+
 </body>
 </html>
