@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>手前味噌 熟成度・物理化学シミュレーター</title>
+<title>手前味噌 熟成・食べ頃シミュレーター</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -745,6 +745,21 @@
     font-weight: 700;
     color: #6b533d;
   }
+  button.role-legend-chip {
+    font-family: inherit;
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1.4;
+    cursor: pointer;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button.role-legend-chip:hover {
+    box-shadow: 0 2px 6px rgba(61, 49, 38, 0.12);
+  }
+  button.role-legend-chip:active {
+    transform: scale(0.97);
+  }
 </style>
 
 
@@ -832,11 +847,11 @@
   <div class="header-main">
     <h1 class="header-title">
       <span class="title-badge">手前味噌</span>
-      <span class="title-text">熟成度・物理化学シミュレーター</span>
+      <span class="title-text">熟成・食べ頃シミュレーター</span>
     </h1>
     <p class="header-lead">お家のお味噌の食べ頃と安心を、科学の力で予測します</p>
     <div class="header-features">
-      <span class="feature-chip">⛅ 基準地点：お近くの気象台データ連携</span>
+      <span class="feature-chip">⛅ お住まいの地域：お近くの気象台データ連携</span>
       <span class="feature-chip">📈 グラフ：経過日数と品質・安心チェック</span>
     </div>
   </div>
@@ -859,10 +874,10 @@
 </header>
 
 <div class="container">
-  <div class="role-legend-bar" aria-label="セクション色分けガイド">
-    <span class="role-legend-chip basic">🌱 基本設定・仕込み</span>
-    <span class="role-legend-chip theory">🔬 理論・モデル検証</span>
-    <span class="role-legend-chip result">📊 予測結果・マイ記録</span>
+  <div class="role-legend-bar" aria-label="セクション色分けナビゲーション">
+    <button type="button" class="role-legend-chip basic" data-jump-target="basic">🌱 基本設定・仕込み</button>
+    <button type="button" class="role-legend-chip result" data-jump-target="result">📊 予測結果・マイ記録</button>
+    <button type="button" class="role-legend-chip theory" data-jump-target="theory">🔬 理論・モデル検証</button>
   </div>
 
   <!-- 1. 仕込み日と気温設定 -->
@@ -1102,49 +1117,10 @@
 </details>
 
   <!-- 3. 予測適用理論の選択 -->
-  <details class="panel accordion-panel sec-theory">
-    <summary class="accordion-header"><h2><span>⚙️ 予測適用理論の選択</span><span class="sec-role-tag">理論・プロ向け</span></h2></summary>
-    <div class="accordion-body">
-      <div class="theory-grid">
-        <div class="theory-card">
-          <h3>① 反応速度論と相転移モデル</h3>
-          <label class="radio-option">
-            <input type="radio" name="kineticsModel" value="arrhenius">
-            <b>単純アレニウス式（理想系）</b><br><span style="color:#666;">温度に比例して指数関数的に反応が進行</span>
-          </label>
-          <label class="radio-option">
-            <input type="radio" name="kineticsModel" value="wlf" checked>
-            <b>非アレニウス＋WLFガラス転移補正</b><br><span style="color:#666;">低温域(10℃以下)での分子凍結と高粘度遅延を考慮</span>
-          </label>
-        </div>
-        <div class="theory-card">
-          <h3>② 酵素触媒の失活・阻害モデル</h3>
-          <label class="radio-option">
-            <input type="radio" name="enzymeModel" value="ideal">
-            <b>触媒活性一定（失活なし）</b><br><span style="color:#666;">プロテアーゼ・アミラーゼが最後まで活性維持</span>
-          </label>
-          <label class="radio-option">
-            <input type="radio" name="enzymeModel" value="deactivation" checked>
-            <b>熱変性＋自己消化＋生成物阻害</b><br><span style="color:#666;">42℃以上で熱失活・経時自己分解・高濃度アミノ酸阻害</span>
-          </label>
-        </div>
-        <div class="theory-card">
-          <h3>③ 空間不均一性と酸化モデル</h3>
-          <label class="radio-option">
-            <input type="radio" name="spaceModel" value="homogeneous">
-            <b>均一単一コンパートメント</b><br><span style="color:#666;">容器内すべてが嫌気的かつ均一に反応</span>
-          </label>
-          <label class="radio-option">
-            <input type="radio" name="spaceModel" value="twoComp" checked>
-            <b>2層分割（表面酸化層 vs 内部嫌気層）</b><br><span style="color:#666;">表面の酸素流入・褐変・産膜酵母リスクと天地返し混合</span>
-          </label>
-        </div>
-      </div>
-    </div>
-  </details>
+  
 
   <!-- 4. 仕上がり・食べ頃予測 -->
-  <details class="panel accordion-panel sec-result">
+  <details class="panel accordion-panel sec-result" id="forecastPanel">
     <summary class="accordion-header">
       <h2>
         <span>🍲 仕上がり・食べ頃予測</span><span class="sec-role-tag">予測結果</span>
@@ -1199,7 +1175,7 @@
 
     <details class="panel accordion-panel sec-result" id="misoLogPanel">
   <summary class="accordion-header">
-    <h2><span>📒 仕込みノート・マイ美味しい閾値予測</span><span class="sec-role-tag">マイ記録</span></h2>
+    <h2><span>📒 仕込みノート・マイ美味しい基準予測</span><span class="sec-role-tag">マイ記録</span></h2>
   </summary>
   <div class="accordion-body">
     <p style="font-size:0.82rem; color:#6b5a4b; margin:0 0 10px;">
@@ -1239,6 +1215,46 @@
     </div>
   </div>
 </details>
+<details class="panel accordion-panel sec-theory">
+    <summary class="accordion-header"><h2><span>⚙️ 予測適用理論の選択</span><span class="sec-role-tag">理論・プロ向け</span></h2></summary>
+    <div class="accordion-body">
+      <div class="theory-grid">
+        <div class="theory-card">
+          <h3>① 反応速度論と相転移モデル</h3>
+          <label class="radio-option">
+            <input type="radio" name="kineticsModel" value="arrhenius">
+            <b>単純アレニウス式（理想系）</b><br><span style="color:#666;">温度に比例して指数関数的に反応が進行</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="kineticsModel" value="wlf" checked>
+            <b>非アレニウス＋WLFガラス転移補正</b><br><span style="color:#666;">低温域(10℃以下)での分子凍結と高粘度遅延を考慮</span>
+          </label>
+        </div>
+        <div class="theory-card">
+          <h3>② 酵素触媒の失活・阻害モデル</h3>
+          <label class="radio-option">
+            <input type="radio" name="enzymeModel" value="ideal">
+            <b>触媒活性一定（失活なし）</b><br><span style="color:#666;">プロテアーゼ・アミラーゼが最後まで活性維持</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="enzymeModel" value="deactivation" checked>
+            <b>熱変性＋自己消化＋生成物阻害</b><br><span style="color:#666;">42℃以上で熱失活・経時自己分解・高濃度アミノ酸阻害</span>
+          </label>
+        </div>
+        <div class="theory-card">
+          <h3>③ 空間不均一性と酸化モデル</h3>
+          <label class="radio-option">
+            <input type="radio" name="spaceModel" value="homogeneous">
+            <b>均一単一コンパートメント</b><br><span style="color:#666;">容器内すべてが嫌気的かつ均一に反応</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="spaceModel" value="twoComp" checked>
+            <b>2層分割（表面酸化層 vs 内部嫌気層）</b><br><span style="color:#666;">表面の酸素流入・褐変・産膜酵母リスクと天地返し混合</span>
+          </label>
+        </div>
+      </div>
+    </div>
+  </details>
 
 
 </div>
@@ -3077,6 +3093,92 @@ document.addEventListener("click", (e) => {
     adjustTipPosition(wrap);
     wrap.classList.toggle("is-open");
   }
+});
+</script>
+<!-- ▼ セクション色分けボタンのジャンプ＆自動開閉スクリプト ▼ -->
+<script id="miso-section-jump-script">
+document.addEventListener("DOMContentLoaded", () => {
+  const jumpMap = {
+    basic: () => document.querySelector("details.accordion-panel.sec-basic"),
+    result: () => document.getElementById("forecastPanel") || document.querySelector("details.accordion-panel.sec-result"),
+    theory: () => document.querySelector("details.accordion-panel.sec-theory")
+  };
+
+  document.querySelectorAll("button.role-legend-chip[data-jump-target]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const key = btn.getAttribute("data-jump-target");
+      const target = jumpMap[key] ? jumpMap[key]() : null;
+      if (!target) return;
+
+      target.open = true;
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      window.dispatchEvent(new Event("resize"));
+    });
+  });
+});
+</script>
+<!-- ▼ 右下「トップへ戻る」浮動ボタン ▼ -->
+<style id="miso-back-to-top-style">
+  .miso-back-to-top {
+    position: fixed;
+    right: 16px;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    z-index: 90;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 1.5px solid #e6dfd5;
+    background-color: #8c5327;
+    color: #fbf8f3;
+    box-shadow: 0 4px 12px rgba(61, 49, 38, 0.22);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease, background-color 0.15s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .miso-back-to-top.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+  .miso-back-to-top:hover {
+    background-color: #a86836;
+  }
+  .miso-back-to-top:active {
+    transform: scale(0.94);
+  }
+</style>
+
+<button type="button" id="misoBackToTopBtn" class="miso-back-to-top" aria-label="ページの先頭へ戻る" title="トップへ戻る">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <polyline points="18 15 12 9 6 15"></polyline>
+  </svg>
+</button>
+
+<script id="miso-back-to-top-script">
+document.addEventListener("DOMContentLoaded", () => {
+  const btn = document.getElementById("misoBackToTopBtn");
+  if (!btn) return;
+
+  const toggleVisibility = () => {
+    if (window.scrollY > 240) {
+      btn.classList.add("is-visible");
+    } else {
+      btn.classList.remove("is-visible");
+    }
+  };
+
+  window.addEventListener("scroll", toggleVisibility, { passive: true });
+  toggleVisibility();
+
+  btn.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
 });
 </script>
 </body>
