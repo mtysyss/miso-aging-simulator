@@ -422,6 +422,11 @@
     background: #8c5327 !important;
     color: #ffffff !important;
   }
+
+  .panel-body { padding: 16px !important; }
+
+  .miso-tip-bottom-row { margin-top: 6px !important; display: block; }
+  .miso-tip-bottom-row .miso-tip-wrap { margin-left: 0 !important; }
 </style>
 
 <style id="miso-chart-legend-popover-style">
@@ -535,6 +540,290 @@
   }
 </style>
 
+
+<style id="miso-final-ux-style">
+  .slider-step-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 4px;
+  }
+  .step-adj-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1.5px solid #c9b59c;
+    background: #fff;
+    color: #8c5327;
+    font-size: 1.1rem;
+    font-weight: 800;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .step-adj-btn:active {
+    background: #f3e8d8;
+    transform: scale(0.94);
+  }
+  .slider-track-wrap {
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .slider-track-wrap input[type="range"] {
+    width: 100%;
+    margin: 0;
+    position: relative;
+    z-index: 2;
+  }
+  .slider-ticks {
+    position: relative;
+    height: 8px;
+    margin: 2px 9px 0;
+    pointer-events: none;
+  }
+  .slider-tick-mark {
+    position: absolute;
+    top: 0;
+    width: 1.5px;
+    height: 5px;
+    background: #cbb8a2;
+    transform: translateX(-50%);
+  }
+  .slider-tick-mark.major {
+    width: 2px;
+    height: 8px;
+    background: #8c5327;
+  }
+  .control-val.warn-low-salt {
+    background: #fef2f2 !important;
+    color: #b91c1c !important;
+    border: 1px solid #fca5a5;
+    padding: 1px 8px;
+    border-radius: 99px;
+  }
+  body.cooking-locked input[type="range"],
+  body.cooking-locked select,
+  body.cooking-locked .step-adj-btn {
+    pointer-events: none !important;
+    opacity: 0.55;
+  }
+  .log-card {
+    background: #fff;
+    border: 1.5px solid #e2d6c5;
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+  }
+  .log-badge {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 99px;
+  }
+  .log-badge.perfect { background: #dcfce7; color: #166534; }
+  .log-badge.young   { background: #fef9c3; color: #854d0e; }
+  .log-badge.aged    { background: #ffedd5; color: #9a3412; }
+  .eval-btn-group {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+    margin-top: 6px;
+  }
+  .eval-btn {
+    padding: 6px 4px;
+    border-radius: 8px;
+    border: 1px solid #d9b99b;
+    background: #faf6f0;
+    font-size: 0.74rem;
+    font-weight: bold;
+    color: #5c4633;
+    cursor: pointer;
+  }
+  .eval-btn.selected {
+    background: #8c5327;
+    color: #fff;
+    border-color: #8c5327;
+  }
+</style>
+
+
+<style id="miso-hover-tip-style">
+  .miso-tip-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    margin-left: 6px;
+    vertical-align: middle;
+    cursor: pointer;
+    outline: none;
+  }
+  .miso-tip-trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: #8c5327;
+    background: #f5ece0;
+    border: 1.5px solid #cba882;
+    line-height: 1;
+    user-select: none;
+    flex-shrink: 0;
+  }
+  .miso-tip-wrap:hover .miso-tip-trigger,
+  .miso-tip-wrap:focus .miso-tip-trigger,
+  .miso-tip-wrap.is-open .miso-tip-trigger {
+    background: #8c5327;
+    color: #ffffff;
+    border-color: #8c5327;
+  }
+  .miso-tip-bubble {
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 0;
+    width: 270px;
+    max-width: 82vw;
+    z-index: 60;
+    background: #ffffff;
+    color: #3d3126;
+    border: 1.5px solid #8c5327;
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 0.76rem;
+    font-weight: normal;
+    line-height: 1.5;
+    box-shadow: 0 8px 20px rgba(61, 49, 38, 0.18);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(4px);
+    transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s;
+    pointer-events: none;
+    text-align: left;
+  }
+  .miso-tip-heading {
+    display: block;
+    font-weight: 800;
+    font-size: 0.8rem;
+    color: #8c5327;
+    margin-bottom: 0.45em;
+  }
+  .miso-tip-body {
+    display: block;
+    color: #3d3126;
+  }
+  .miso-tip-wrap.align-right .miso-tip-bubble {
+    left: auto;
+    right: 0;
+  }
+  .miso-tip-wrap:hover .miso-tip-bubble,
+  .miso-tip-wrap:focus .miso-tip-bubble,
+  .miso-tip-wrap.is-open .miso-tip-bubble {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+  .crush-end-labels {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 2px 42px 0;
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: #6b533d;
+  }
+</style>
+
+
+<style id="miso-pastel-sections-style">
+  .role-legend-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+    padding: 2px 4px 4px;
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+  .role-legend-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: 99px;
+    border: 1px solid rgba(0,0,0,0.08);
+  }
+  .role-legend-chip.basic  { background: #fdf5ea; color: #8c5327; border-color: #e6c9a8; }
+  .role-legend-chip.theory { background: #eef6f8; color: #2f6673; border-color: #b8d8e0; }
+  .role-legend-chip.result { background: #eff7ee; color: #386634; border-color: #bdd9b8; }
+
+  /* 1. 一般・かんたん基本（パステルアプリコット） */
+  details.accordion-panel.sec-basic {
+    border-color: #e6cfb6;
+    border-left: 6px solid #d48344;
+  }
+  details.accordion-panel.sec-basic > summary.accordion-header {
+    background: #fdf6ed;
+  }
+
+  /* 2. こだわり・理論（パステルあさぎブルー） */
+  details.accordion-panel.sec-theory {
+    border-color: #c2dce3;
+    border-left: 6px solid #4a8999;
+  }
+  details.accordion-panel.sec-theory > summary.accordion-header {
+    background: #f0f7f9;
+  }
+  details.accordion-panel.sec-theory > summary.accordion-header h2 {
+    color: #2c5f6b;
+  }
+  details.accordion-panel.sec-theory > summary.accordion-header::after {
+    color: #2c5f6b;
+    background: #e1eff3;
+  }
+
+  /* 3. 予測結果・マイ記録（パステル若草グリーン） */
+  details.accordion-panel.sec-result {
+    border-color: #c5dec0;
+    border-left: 6px solid #588b52;
+  }
+  details.accordion-panel.sec-result > summary.accordion-header {
+    background: #f1f8f0;
+  }
+  details.accordion-panel.sec-result > summary.accordion-header h2 {
+    color: #34612f;
+  }
+  details.accordion-panel.sec-result > summary.accordion-header::after {
+    color: #34612f;
+    background: #e2f0e0;
+  }
+
+  /* 見出し右側の役割ピルバッジ */
+  .sec-role-tag {
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 99px;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+  .sec-basic .sec-role-tag  { background: #f7e4cd; color: #7d461d; }
+  .sec-theory .sec-role-tag { background: #d7ecf1; color: #265661; }
+  .sec-result .sec-role-tag { background: #daeed7; color: #2d5729; }
+</style>
+
 </head>
 <body>
 
@@ -562,10 +851,15 @@
 </header>
 
 <div class="container">
+  <div class="role-legend-bar" aria-label="セクション色分けガイド">
+    <span class="role-legend-chip basic">🌱 基本設定・仕込み</span>
+    <span class="role-legend-chip theory">🔬 理論・モデル検証</span>
+    <span class="role-legend-chip result">📊 予測結果・マイ記録</span>
+  </div>
 
   <!-- 1. 仕込み日と気温設定 -->
-  <details class="panel accordion-panel">
-    <summary class="accordion-header"><h2>📅 仕込み日と気温設定</h2></summary>
+  <details class="panel accordion-panel sec-basic">
+    <summary class="accordion-header"><h2><span>📅 仕込み日と気温設定</span><span class="sec-role-tag">基本</span></h2></summary>
     <div class="accordion-body">
       <div class="control-group">
         <div class="control-label"><span>最寄りの気象台プリセット（平年値）</span></div>
@@ -590,22 +884,20 @@
       </div>
       <div class="control-group">
         <div class="control-label">
-          <span>屋内断熱・保管環境オフセット</span>
+          <span>屋内断熱・保管環境オフセット<span class="miso-tip-wrap" tabindex="0" aria-label="環境オフセットとは"><span class="miso-tip-trigger">i</span><span class="miso-tip-bubble" role="tooltip"><span class="miso-tip-heading">環境オフセットとは</span><span class="miso-tip-body">屋外気温に対する屋内（床下・室内・発酵器等）の温度差です。一般的な室内保管なら +2〜+5℃ が目安です。</span></span></span></span>
           <span class="control-val" id="val-tempOffset">+2.0 ℃</span>
         </div>
         <input type="range" id="tempOffset" min="-5" max="20" step="0.5" value="2.0">
-        <div style="font-size:0.75rem; color:#666;">※屋外気温に対する屋内（床下・室内・発酵器等）の温度差</div>
       </div>
       <div class="control-group">
         <div class="control-label">
-          <span>日内変動・局所誤差ノイズ (N)</span>
+          <span>🌡️ 温度のゆらぎ（昼夜・場所の差）<span class="miso-tip-wrap" tabindex="0" aria-label="温度のゆらぎとは"><span class="miso-tip-trigger">i</span><span class="miso-tip-bubble" role="tooltip"><span class="miso-tip-heading">温度のゆらぎとは</span><span class="miso-tip-body">昼夜の気温差（日内変動）や、床下・キッチンなど保管場所の局所的な温度ブレ（誤差因子 N）を再現する幅です。</span></span></span></span>
           <span class="control-val" id="val-noise">±1.5 ℃</span>
         </div>
         <input type="range" id="noiseLevel" min="0" max="5" step="0.5" value="1.5">
       </div>
       <details style="font-size:0.8rem; margin-top:6px;">
-        <summary style="cursor:pointer; color:var(--primary); font-weight:bold;">気象庁CSVデータを直接貼り付ける</summary>
-        <p style="margin:4px 0; color:#555;">形式: <code>日付,平均気温,最高気温,最低気温</code>（1行1日・ヘッダー自動スキップ）</p>
+        <summary style="cursor:pointer; color:var(--primary); font-weight:bold;">気象庁CSVデータを直接貼り付ける<span class="miso-tip-wrap" tabindex="0" aria-label="CSVデータの書式"><span class="miso-tip-trigger">i</span><span class="miso-tip-bubble" role="tooltip"><span class="miso-tip-heading">CSVデータの書式</span><span class="miso-tip-body"><code>日付,平均気温,最高気温,最低気温</code> の順で1行1日ずつ貼り付けてください（1行目の見出しは自動スキップされます）。</span></span></span></summary>
         <textarea id="customCsv" rows="4" placeholder="2026/2/1,6.2,10.5,2.1&#10;2026/2/2,5.8,9.8,1.9"></textarea>
         <button class="btn-small" id="applyCsvBtn" style="margin-top:6px;">CSVデータを反映</button>
       </details>
@@ -613,10 +905,48 @@
   </details>
 
   <!-- 2. 味噌仕込みレシピ -->
-  <details class="panel accordion-panel" open>
-    <summary class="accordion-header"><h2>🥣 味噌仕込みレシピ</h2></summary>
+  <details class="panel accordion-panel sec-basic">
+    <summary class="accordion-header"><h2><span>🥣 味噌仕込みレシピ</span><span class="sec-role-tag">基本</span></h2></summary>
     <div class="accordion-body">
-      <div class="control-group">
+      <div class="control-group" style="background:#fdf8f0; border:1.5px solid #d9b99b;">
+          <div class="control-label"><span>🗾 ご当地味噌おまかせセット（かんたん選択）</span></div>
+          <select id="localPresetSelect">
+            <option value="custom">自由調整（スライダーで設定）</option>
+            <option value="shinshu">信州風・定番米味噌（米麹10割・塩分12.0%・バランス型）</option>
+            <option value="sendai">東北・仙台風 辛口赤味噌（米麹7割・塩分13.0%・長期熟成）</option>
+            <option value="saikyo">京風・甘口白味噌（米麹20割・塩分6.4%・短期熟成）</option>
+            <option value="kyushu">九州風・甘口麦味噌（麦麹18割・塩分10.6%・豊かな甘み）</option>
+            <option value="awase">瀬戸内・四国風 合わせ味噌（米＋麦ブレンド14割・塩分11.2%）</option>
+            <option value="hatcho">東海風・長期熟成豆味噌（豆麹100%・低水分・濃厚うま味）</option>
+            <option value="lowsalt">現代家庭向け 減塩・甘口チャレンジ（米麹15割・塩分9.5%）</option>
+          </select>
+          <div id="localPresetDesc" style="font-size:0.75rem; color:#6b533d; margin-top:4px;">※地域を選ぶと麹・塩分・水分が自動でセットされます</div>
+        </div>
+
+        <div class="control-group">
+          <div class="control-label"><span>🌾 麹（こうじ）の種類</span></div>
+          <select id="kojiType">
+            <option value="rice">米麹（米味噌：信州・仙台・白味噌など）</option>
+            <option value="barley">麦麹（麦味噌：九州・四国・瀬戸内など）</option>
+            <option value="soy">豆麹（豆味噌：東海・八丁味噌など大豆100%）</option>
+            <option value="blend">合わせ麹（米麹＋麦麹のブレンド）</option>
+          </select>
+        </div>
+
+        <div class="control-group" id="blendRatioGroup" style="display:none; background:#f7f3ec; border-left:3px solid #8c5327;">
+          <div class="control-label">
+            <span>⚖️ 合わせ麹の組み合わせ・比率<span class="miso-tip-wrap" tabindex="0" aria-label="ブレンド比率の目安"><span class="miso-tip-trigger">i</span><span class="miso-tip-bubble" role="tooltip"><span class="miso-tip-heading">ブレンド比率の目安</span><span class="miso-tip-body">主麹（米麹）の割合を調整します。標準的な合わせ味噌は 50% : 50% が基本です。</span></span></span></span>
+            <span class="control-val" id="val-blendRatio">米50% : 麦50%</span>
+          </div>
+          <select id="blendPair" style="margin-bottom:8px;">
+            <option value="rice_barley">米麹 ＋ 麦麹（九州・瀬戸内風 合わせ味噌）</option>
+            <option value="rice_soy">米麹 ＋ 豆麹（東海・全国風 赤だし合わせ）</option>
+          </select>
+          <input type="range" id="blendRatio" min="10" max="90" step="10" value="50">
+          <div style="font-size:0.75rem; color:#6b533d; margin-top:3px;">※主麹（米麹）の割合を調整します</div>
+        </div>
+
+        <div class="control-group">
         <div class="control-label"><span>🌾 麹（こうじ）の量（多いほど甘口に）</span><span class="control-val" id="val-koji">10 割</span></div>
         <input type="range" id="kojiRatio" min="5" max="25" step="1" value="10">
       </div>
@@ -630,26 +960,142 @@
         <input type="range" id="waterPct" min="42.0" max="56.0" step="0.5" value="48.0">
       </div>
       <div class="control-group">
-        <div class="control-label"><span>🫘 大豆のつぶし具合（なめらかさ）</span><span class="control-val" id="val-crush">中粒 (標準)</span></div>
+        <div class="control-label"><span>🫘 大豆のつぶし具合（なめらかさ）<span class="miso-tip-wrap" tabindex="0" aria-label="つぶし具合と熟成"><span class="miso-tip-trigger">i</span><span class="miso-tip-bubble" role="tooltip"><span class="miso-tip-heading">つぶし具合と熟成</span><span class="miso-tip-body">粒が大きいほどゆっくり熟成して食感が残り、なめらかなほど酵素が均一に働いて早く熟成します。白味噌は5がおすすめです。</span></span></span></span><span class="control-val" id="val-crush">中粒 (標準)</span></div>
         <input type="range" id="crushLevel" min="1" max="5" step="1" value="3">
-        <div style="font-size:0.75rem; color:#666;">1:つぶつぶ食感 〜 5:なめらかペースト</div>
+        <div class="crush-end-labels"><span>1：つぶつぶ食感</span><span>5：なめらかペースト</span></div>
       </div>
       <div class="control-group">
-        <div class="control-label"><span>🔄 天地返し（混ぜ直し）をする日</span><span class="control-val" id="val-turn">120 日目</span></div>
+        <div class="control-label"><span>🔄 天地返し（混ぜ直し）をする日<span class="miso-tip-wrap" tabindex="0" aria-label="天地返しの目安"><span class="miso-tip-trigger">i</span><span class="miso-tip-bubble" role="tooltip"><span class="miso-tip-heading">天地返しの目安</span><span class="miso-tip-body">仕込みから3〜4ヶ月後に上下を混ぜ直す作業です。0日に設定すると「天地返しなし」で計算します。</span></span></span></span><span class="control-val" id="val-turn">120 日目</span></div>
         <input type="range" id="turnDay" min="0" max="365" step="5" value="120">
-        <div style="font-size:0.75rem; color:#666;">※0日で「天地返しなし」</div>
       </div>
       <div class="control-group">
-        <div class="control-label"><span>✨ 種味噌（発酵の助け）を入れる？</span><span class="control-val" id="val-starter">あり (種味噌)</span></div>
+        <div class="control-label"><span>✨ 種味噌・酵母の添加（発酵の助け）<span class="miso-tip-wrap" tabindex="0" aria-label="種味噌・酵母の選び方"><span class="miso-tip-trigger">i</span><span class="miso-tip-bubble" role="tooltip"><span class="miso-tip-heading">種味噌・酵母の選び方</span><span class="miso-tip-body">市販の米麹・麦麹を使う場合は<strong>「なし（麹のみ）」</strong>で十分美味しく仕込めます。発酵を早めたい場合のみ、非加熱の生きている味噌（種味噌）や市販の味噌用酵母（純粋培養酵母）を少量加えます。</span></span></span></span><span class="control-val" id="val-starter">なし（麹のみ）</span></div>
         <input type="range" id="starterLevel" min="0" max="2" step="1" value="1">
-        <div style="font-size:0.75rem; color:#666;">0:無添加(野生菌依存) / 1:種味噌添加 / 2:純粋培養酵母</div>
       </div>
     </div>
   </details>
 
+<details class="panel accordion-panel sec-basic" id="prepHelperPanel">
+  <summary class="accordion-header">
+    <h2><span>⚖️ 仕込みヘルパー（計量・買い物・当日段取り）</span><span class="sec-role-tag">基本</span></h2>
+  </summary>
+  <div class="accordion-body">
+    <div style="display:flex; justify-content:space-between; align-items:center; background:#f5efe6; padding:6px 10px; border-radius:8px; margin-bottom:10px; font-size:0.78rem;">
+      <span style="color:#5c4633; font-weight:bold;">🍳 キッチン作業中のスライダー誤操作防止</span>
+      <button type="button" id="toggleCookingLockBtn" class="btn-small" style="background:#fff; color:#8c5327; border:1px solid #8c5327; padding:4px 10px; border-radius:99px; font-weight:bold; cursor:pointer;">🔓 ロック解除中</button>
+    </div>
+    <p style="font-size:0.82rem; color:#6b5a4b; margin:0 0 10px;">
+      上のレシピ設定（麹の種類・割合・塩分・水分）と連動して、必要な材料と当日の手順を自動計算します。
+    </p>
+
+    <div class="helper-mode-tabs" style="display:grid; grid-template-columns:repeat(2,1fr); gap:6px; margin-bottom:12px;">
+      <button type="button" class="helper-tab-btn active" data-hmode="bowls" style="padding:8px 6px; border-radius:10px; border:1.5px solid #8c5327; background:#8c5327; color:#fff; font-weight:bold; font-size:0.78rem; cursor:pointer;">🥣 ① お味噌汁杯数から</button>
+      <button type="button" class="helper-tab-btn" data-hmode="target" style="padding:8px 6px; border-radius:10px; border:1.5px solid #d9b99b; background:#fff; color:#5c4633; font-weight:bold; font-size:0.78rem; cursor:pointer;">🪣 ② 容器・仕上がり量</button>
+      <button type="button" class="helper-tab-btn" data-hmode="soy" style="padding:8px 6px; border-radius:10px; border:1.5px solid #d9b99b; background:#fff; color:#5c4633; font-weight:bold; font-size:0.78rem; cursor:pointer;">🫘 ③ 乾燥大豆の重さ</button>
+      <button type="button" class="helper-tab-btn" data-hmode="onsite" style="padding:8px 6px; border-radius:10px; border:1.5px solid #d9b99b; background:#fff; color:#5c4633; font-weight:bold; font-size:0.78rem; cursor:pointer;">⚖️ ④ 当日実測(煮大豆+麹)</button>
+    </div>
+
+    <!-- モード1: お味噌汁杯数 -->
+    <div id="hmode-bowls" class="hmode-box" style="background:#faf6f0; padding:10px 12px; border-radius:10px; border:1px solid #e6dfd5; margin-bottom:12px;">
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <div>
+          <label style="font-size:0.76rem; font-weight:bold; color:#5c4633; display:block; margin-bottom:4px;">1週間のお味噌汁杯数</label>
+          <select id="helperWeeklyBowls">
+            <option value="7">週 7杯（1人暮らし・毎日1杯）</option>
+            <option value="14">週 14杯（2人家族・毎日1杯）</option>
+            <option value="21" selected>週 21杯（3人家族・毎日1杯）</option>
+            <option value="28">週 28杯（4人家族・毎日1杯）</option>
+            <option value="42">週 42杯（4人家族・朝晩2杯）</option>
+          </select>
+        </div>
+        <div>
+          <label style="font-size:0.76rem; font-weight:bold; color:#5c4633; display:block; margin-bottom:4px;">仕込む期間目安</label>
+          <select id="helperMonths">
+            <option value="3">お試し 3ヶ月分</option>
+            <option value="6" selected>半年分（6ヶ月）</option>
+            <option value="12">1年分（12ヶ月）</option>
+          </select>
+        </div>
+      </div>
+      <div id="helperBowlsNote" style="font-size:0.76rem; color:#8c5327; margin-top:6px; font-weight:bold;"></div>
+    </div>
+
+    <!-- モード2: 仕上がり総量・容器サイズ -->
+    <div id="hmode-target" class="hmode-box" style="display:none; background:#faf6f0; padding:10px 12px; border-radius:10px; border:1px solid #e6dfd5; margin-bottom:12px;">
+      <label style="font-size:0.76rem; font-weight:bold; color:#5c4633; display:block; margin-bottom:4px;">作りたい仕上がり総量（kg）または容器目安</label>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <input type="number" id="helperTargetKg" min="0.5" max="50" step="0.5" value="4.0" style="width:100px; padding:6px 8px; border-radius:8px; border:1px solid #ccc; font-size:0.95rem; font-weight:bold;">
+        <span style="font-size:0.85rem; font-weight:bold;">kg</span>
+        <select id="helperContainerPreset" style="flex:1;">
+          <option value="2.0">2.5L容器（仕上がり約2kg）</option>
+          <option value="4.0" selected>5L容器（仕上がり約4kg・定番）</option>
+          <option value="8.0">10L容器（仕上がり約8kg）</option>
+          <option value="12.0">15L樽（仕上がり約12kg）</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- モード3: 乾燥大豆の重さから -->
+    <div id="hmode-soy" class="hmode-box" style="display:none; background:#faf6f0; padding:10px 12px; border-radius:10px; border:1px solid #e6dfd5; margin-bottom:12px;">
+      <label style="font-size:0.76rem; font-weight:bold; color:#5c4633; display:block; margin-bottom:4px;">手元にある乾燥大豆の重さ（g）</label>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <input type="number" id="helperDrySoyG" min="100" max="20000" step="100" value="1000" style="width:120px; padding:6px 8px; border-radius:8px; border:1px solid #ccc; font-size:0.95rem; font-weight:bold;">
+        <span style="font-size:0.85rem; font-weight:bold;">g</span>
+        <button type="button" class="btn-small" onclick="document.getElementById('helperDrySoyG').value=500; updatePrepHelper();">500g</button>
+        <button type="button" class="btn-small" onclick="document.getElementById('helperDrySoyG').value=1000; updatePrepHelper();">1kg</button>
+        <button type="button" class="btn-small" onclick="document.getElementById('helperDrySoyG').value=2000; updatePrepHelper();">2kg</button>
+      </div>
+    </div>
+
+    <!-- モード4: 当日現場実測（潰した煮大豆 + 麹の重さから塩・追加種水を算出） -->
+    <div id="hmode-onsite" class="hmode-box" style="display:none; background:#fdf8f0; padding:10px 12px; border-radius:10px; border:1.5px solid #d9b99b; margin-bottom:12px;">
+      <div style="font-size:0.78rem; font-weight:bold; color:#8c5327; margin-bottom:6px;">
+        ⚖️ 当日現場計量：茹でて潰した大豆と麹の実測重量から「塩」と「追加種水」を確定<span class="miso-tip-wrap" tabindex="0" aria-label="計算の前提"><span class="miso-tip-trigger">i</span><span class="miso-tip-bubble" role="tooltip"><span class="miso-tip-heading">計算の前提</span><span class="miso-tip-body">煮大豆（含水率 約62%）と生麹（含水率 約25%）が持つ水分を差し引き、上の<strong>「🥣 味噌仕込みレシピ」内の「💧 水分の多さ」「🧂 お塩の割合」</strong>の設定値に合わせるための追加種水と塩の量を自動計算します。</span></span></span>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <div>
+          <label style="font-size:0.74rem; font-weight:bold; color:#5c4633; display:block; margin-bottom:3px;">潰した煮大豆の重さ (g)</label>
+          <input type="number" id="helperBoiledSoyG" min="100" max="50000" step="50" value="2250" style="width:100%; padding:6px 8px; border-radius:8px; border:1px solid #ccc; font-size:0.95rem; font-weight:bold;">
+        </div>
+        <div>
+          <label style="font-size:0.74rem; font-weight:bold; color:#5c4633; display:block; margin-bottom:3px;">混ぜる麹の重さ (g)</label>
+          <input type="number" id="helperActualKojiG" min="0" max="50000" step="50" value="1000" style="width:100%; padding:6px 8px; border-radius:8px; border:1px solid #ccc; font-size:0.95rem; font-weight:bold;">
+        </div>
+      </div>
+    </div>
+
+    <!-- 計量結果テーブル -->
+    <div style="background:#fff; border:1.5px solid #d9b99b; border-radius:12px; padding:12px; margin-bottom:10px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px dashed #e6dfd5; padding-bottom:6px; margin-bottom:8px;">
+        <span style="font-weight:bold; color:#8c5327; font-size:0.9rem;">🛒 材料・計量リスト</span>
+        <span id="helperTotalOutput" style="font-size:0.82rem; font-weight:bold; color:#3d3126;">出来上がり: 約 -- kg</span>
+      </div>
+      <div id="helperIngredientsList" style="font-size:0.86rem; line-height:1.75; color:#2d241c;"></div>
+      <div id="helperEquipmentInfo" style="margin-top:8px; padding-top:8px; border-top:1px dashed #e6dfd5; font-size:0.78rem; color:#5c4633;"></div>
+      <div style="margin-top:10px; display:flex; gap:8px; align-items:center;">
+        <button type="button" id="copyShoppingListBtn" class="btn-small" style="background:#8c5327; color:#fff; border:none; padding:8px 14px; border-radius:99px; font-weight:bold; cursor:pointer;">📋 買い物メモをコピー</button>
+        <span id="copyShoppingMsg" style="font-size:0.76rem; color:#166534; font-weight:bold;"></span>
+      </div>
+    </div>
+
+    <!-- 当日段取りチェックリスト -->
+    <details style="background:#faf6f0; border:1px solid #e6dfd5; border-radius:10px; padding:8px 12px;">
+      <summary style="cursor:pointer; font-weight:bold; font-size:0.84rem; color:#5c4633;">✅ 前日〜当日の仕込み段取りチェックリスト</summary>
+      <div id="helperScheduleBox" style="font-size:0.78rem; color:#8c5327; font-weight:bold; margin:8px 0 6px;"></div>
+      <div id="helperChecklist" style="font-size:0.82rem; line-height:1.7; color:#3d3126;">
+        <label style="display:block; cursor:pointer;"><input type="checkbox"> 1. 容器・ボウル・重石を食品用アルコール（または焼酎）で消毒する</label>
+        <label style="display:block; cursor:pointer;"><input type="checkbox"> 2. 浸水した大豆を親指と小指で軽く潰れる柔らかさまで煮る（煮汁は取り置く）</label>
+        <label style="display:block; cursor:pointer;"><input type="checkbox"> 3. ボウルで麹をほぐし、「混ぜ込み用の塩」とよくすり合わせる（塩切り麹）</label>
+        <label style="display:block; cursor:pointer;"><input type="checkbox"> 4. 人肌（40℃以下）に冷ました大豆を潰し、塩切り麹・冷ました煮汁と耳たぶの硬さに混ぜる</label>
+        <label style="display:block; cursor:pointer;"><input type="checkbox"> 5. 空気を抜きながら団子状にして容器に詰め、表面に「振り塩」や「酒粕」を薄く敷き詰め、ラップを密着させる。</label>
+      </div>
+    </details>
+  </div>
+</details>
+
   <!-- 3. 予測適用理論の選択 -->
-  <details class="panel accordion-panel">
-    <summary class="accordion-header"><h2>⚙️ 予測適用理論の選択</h2></summary>
+  <details class="panel accordion-panel sec-theory">
+    <summary class="accordion-header"><h2><span>⚙️ 予測適用理論の選択</span><span class="sec-role-tag">理論・プロ向け</span></h2></summary>
     <div class="accordion-body">
       <div class="theory-grid">
         <div class="theory-card">
@@ -690,10 +1136,10 @@
   </details>
 
   <!-- 4. 仕上がり・食べ頃予測 -->
-  <details class="panel accordion-panel" open>
+  <details class="panel accordion-panel sec-result">
     <summary class="accordion-header">
       <h2>
-        <span>🍲 仕上がり・食べ頃予測</span>
+        <span>🍲 仕上がり・食べ頃予測</span><span class="sec-role-tag">予測結果</span>
         <span id="currentMisoColorText" style="font-size:0.85rem; font-weight:normal;">仕上がりの色: <span class="miso-swatch" id="misoSwatch"></span></span>
       </h2>
     </summary>
@@ -707,6 +1153,7 @@
           <div class="kpi-title">😋 おいしさ・食べ頃度</div>
           <div class="kpi-value" id="kpi-score">-- %</div>
           <div class="kpi-sub" id="kpi-peakDay">最適食べ頃: -- 日目頃</div>
+      <div class="kpi-sub" id="kpi-myPeakDay" style="color:#8c5327; font-weight:bold; margin-top:2px;"></div>
         </div>
         <div class="kpi-card">
           <div class="kpi-title">🍄 うま味の深さ</div>
@@ -741,6 +1188,50 @@
       </div>
     </div>
   </details>
+
+    <details class="panel accordion-panel sec-result" id="misoLogPanel">
+  <summary class="accordion-header">
+    <h2><span>📒 仕込みノート・マイ美味しい閾値予測</span><span class="sec-role-tag">マイ記録</span></h2>
+  </summary>
+  <div class="accordion-body">
+    <p style="font-size:0.82rem; color:#6b5a4b; margin:0 0 10px;">
+      仕込んだ記録を残し、「実際に食べて美味しかった日（味噌開き日）」を登録すると、ご家庭の環境に合わせた<strong>自分専用の美味しい基準</strong>を学習して今年の食べ頃日を予測します。
+    </p>
+
+    <!-- マイ美味しい基準ステータス -->
+    <div id="myThresholdBanner" style="background:#fdf8f0; border:1.5px solid #d9b99b; border-radius:12px; padding:10px 12px; margin-bottom:12px;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span style="font-weight:bold; color:#8c5327; font-size:0.86rem;">★ マイ美味しい基準（パーソナル予測）</span>
+        <button type="button" id="clearMyThresholdBtn" style="display:none; width:138px; background:#8c5327; color:#fff; border:none; padding:8px 0; border-radius:8px; font-weight:bold; font-size:0.82rem; cursor:pointer; text-align:center; white-space:nowrap; flex-shrink:0;">基準を解除</button>
+      </div>
+      <div id="myThresholdStatus" style="font-size:0.8rem; color:#5c4633; margin-top:4px;">
+        まだ基準が未登録です。下の記録から「味噌開き日」と味の感想を登録すると自動で設定されます。
+      </div>
+    </div>
+
+    <!-- 新規仕込み登録フォーム -->
+    <div style="background:#faf6f0; border:1px solid #e6dfd5; border-radius:12px; padding:10px 12px; margin-bottom:12px;">
+      <div style="font-size:0.82rem; font-weight:bold; color:#5c4633; margin-bottom:6px;">📝 現在のレシピ・仕込み日をノートに記録</div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <input type="text" id="newLogTitle" placeholder="樽のメモ（例：2026年2月 信州風ホーロー樽）" style="flex:1; min-width:180px; padding:7px 10px; border-radius:8px; border:1px solid #ccc; font-size:0.84rem;">
+        <button type="button" id="addMisoLogBtn" style="width:138px; background:#8c5327; color:#fff; border:none; padding:8px 0; border-radius:8px; font-weight:bold; font-size:0.82rem; cursor:pointer; text-align:center; white-space:nowrap; flex-shrink:0;">＋ 仕込みを登録</button>
+      </div>
+    </div>
+
+    <!-- 過去の仕込み一覧 -->
+    <div id="misoLogsContainer"></div>
+
+    <!-- JSONバックアップ書き出し・読み込み -->
+    <div style="margin-top:12px; padding-top:10px; border-top:1px dashed #e2d6c5; display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+      <button type="button" id="exportLogsJsonBtn" class="btn-small">💾 履歴バックアップ保存 (JSON)</button>
+      <label class="btn-small" style="cursor:pointer; display:flex; align-items:center; justify-content:center; text-align:center;">
+        📂 バックアップ復元
+        <input type="file" id="importLogsJsonInput" accept=".json" style="display:none;">
+      </label>
+    </div>
+  </div>
+</details>
+
 
 </div>
 
@@ -828,11 +1319,13 @@ function getParams() {
   const crushLabels = ["1:粗潰し(粒大)", "2:やや粗め", "3:中粒(標準)", "4:細かめ", "5:ペースト状"];
   document.getElementById('val-crush').textContent = crushLabels[crushLevel - 1];
   document.getElementById('val-turn').textContent = turnDay === 0 ? "実施なし" : `${turnDay} 日目`;
-  const starterLabels = ["なし(野生菌)", "あり(種味噌)", "純粋培養酵母"];
+  const starterLabels = ["なし（麹のみ）", "あり（種味噌）", "あり（味噌用酵母）"];
   document.getElementById('val-starter').textContent = starterLabels[starterLevel];
 
   const waterSalt = (saltPct / (waterPct + saltPct)) * 100;
-  const aw = Math.max(0.70, Math.min(0.98, 1.0 - 0.0056 * waterSalt - 0.0012 * kojiRatio));
+  const kTypeTmp = document.getElementById('kojiType')?.value || 'rice';
+  const awOff = (typeof KOJI_PROFILES !== 'undefined' && KOJI_PROFILES[kTypeTmp]) ? KOJI_PROFILES[kTypeTmp].awOffset : 0;
+  const aw = Math.max(0.70, Math.min(0.98, 1.0 - 0.0056 * waterSalt - 0.0012 * kojiRatio + awOff));
   document.getElementById('waterSaltDisplay').textContent = `対水食塩濃度: ${waterSalt.toFixed(1)}% / 初期水分活性 Aw: ${aw.toFixed(3)}`;
 
   return {
@@ -873,9 +1366,135 @@ function generateDailyWeather(p) {
   return weather;
 }
 
+/* === MODULE: PHASE 1 & 2 DATA SCHEMA & KOJI PROFILES === */
+const LOGS_STORAGE_KEY = "pcc_miso_logs_v1";
+function loadMisoLogStore() {
+  try {
+    const raw = localStorage.getItem(LOGS_STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return {
+    logs: [],
+    myThreshold: { enabled: false, score: null, amino: null, cumTemp: null, sourceLogId: null }
+  };
+}
+function saveMisoLogStore(store) {
+  try {
+    localStorage.setItem(LOGS_STORAGE_KEY, JSON.stringify(store));
+  } catch (e) {
+    console.warn("履歴データの保存に失敗:", e);
+  }
+}
+
+const KOJI_PROFILES = {
+  rice: {
+    name: "米麹",
+    proScale: 1.0, amyScale: 1.0, maxAmino: 1.2, maxSugar: 3.5,
+    awOffset: 0.0, viscFactor: 1.0, browningBias: 0.0,
+    weights: { amino: 0.45, sugar: 0.20, aroma: 0.20, color: 0.15 },
+    colorTone: "rice"
+  },
+  barley: {
+    name: "麦麹",
+    proScale: 1.15, amyScale: 1.20, maxAmino: 1.35, maxSugar: 3.1,
+    awOffset: -0.012, viscFactor: 1.18, browningBias: 0.15,
+    weights: { amino: 0.40, sugar: 0.25, aroma: 0.20, color: 0.15 },
+    colorTone: "barley"
+  },
+  soy: {
+    name: "豆麹",
+    proScale: 1.75, amyScale: 0.30, maxAmino: 2.1, maxSugar: 0.65,
+    awOffset: -0.015, viscFactor: 1.35, browningBias: 0.85,
+    weights: { amino: 0.55, sugar: 0.05, aroma: 0.22, color: 0.18 },
+    colorTone: "soy"
+  },
+  blend: {
+    name: "合わせ麹",
+    proScale: 1.08, amyScale: 1.10, maxAmino: 1.28, maxSugar: 3.3,
+    awOffset: -0.006, viscFactor: 1.09, browningBias: 0.08,
+    weights: { amino: 0.42, sugar: 0.23, aroma: 0.20, color: 0.15 },
+    colorTone: "rice"
+  }
+};
+
+const LOCAL_PRESETS = {
+  shinshu: {
+    kojiType: "rice", kojiRatio: 10, saltPct: 12.0, waterPct: 48.0,
+    crushLevel: 3, turnDay: 120, simDays: 300,
+    desc: "信州風・定番米味噌：最も失敗が少なくバランスの良い基本配合です。1〜3月の寒仕込みに最適。"
+  },
+  sendai: {
+    kojiType: "rice", kojiRatio: 7, saltPct: 13.0, waterPct: 47.0,
+    crushLevel: 3, turnDay: 150, simDays: 365,
+    desc: "東北・仙台風 辛口赤味噌：塩分しっかりめで夏場も安心。1年じっくり寝かせて深いコクを引き出します。"
+  },
+  saikyo: {
+    kojiType: "rice", kojiRatio: 20, saltPct: 6.4, waterPct: 50.0,
+    crushLevel: 5, turnDay: 0, simDays: 90,
+    desc: "京風・甘口白味噌：なめらかペースト＆麹たっぷり。約1〜2ヶ月で食べ頃になり、以降は冷蔵庫保管が必須です。"
+  },
+  kyushu: {
+    kojiType: "barley", kojiRatio: 18, saltPct: 10.6, waterPct: 50.0,
+    crushLevel: 3, turnDay: 90, simDays: 240,
+    desc: "九州風・甘口麦味噌：麦麹の香ばしさと自然な甘みが引き立つ配合です。"
+  },
+  awase: {
+    kojiType: "blend", kojiRatio: 14, saltPct: 11.2, waterPct: 49.0,
+    crushLevel: 3, turnDay: 100, simDays: 270,
+    desc: "瀬戸内・四国風 合わせ味噌：米麹の甘みと麦麹の香りを両立した、毎日の食卓に馴染みやすい配合です。"
+  },
+  hatcho: {
+    kojiType: "soy", kojiRatio: 10, saltPct: 11.4, waterPct: 44.0,
+    crushLevel: 2, turnDay: 0, simDays: 540,
+    desc: "東海風・長期熟成豆味噌：大豆100%の豆麹（全量製麹）を使い、重石をして天地返しなしで1年半以上熟成させます。"
+  },
+  lowsalt: {
+    kojiType: "rice", kojiRatio: 15, saltPct: 9.5, waterPct: 48.0,
+    crushLevel: 4, turnDay: 90, simDays: 210,
+    desc: "現代家庭向け 減塩・甘口チャレンジ：塩分控えめのため、表面のラップ密着と振り塩を丁寧に行い、食べ頃後は冷蔵保管をおすすめします。"
+  }
+};
+
 function runSimulation() {
   const p = getParams();
   const weather = generateDailyWeather(p);
+
+  const kojiTypeEl = document.getElementById("kojiType");
+  const kojiTypeKey = kojiTypeEl ? kojiTypeEl.value : "rice";
+  function resolveKojiProfile(typeKey) {
+    if (typeKey !== "blend") {
+      return KOJI_PROFILES[typeKey] || KOJI_PROFILES.rice;
+    }
+    const pairEl = document.getElementById("blendPair");
+    const ratioEl = document.getElementById("blendRatio");
+    const pair = pairEl ? pairEl.value : "rice_barley";
+    const r1 = ratioEl ? (parseInt(ratioEl.value, 10) / 100.0) : 0.5;
+    const r2 = 1.0 - r1;
+    const p1 = KOJI_PROFILES.rice;
+    const p2 = (pair === "rice_soy") ? KOJI_PROFILES.soy : KOJI_PROFILES.barley;
+    return {
+      name: `${p1.name}${Math.round(r1*100)}%＋${p2.name}${Math.round(r2*100)}%`,
+      proScale: p1.proScale * r1 + p2.proScale * r2,
+      amyScale: p1.amyScale * r1 + p2.amyScale * r2,
+      maxAmino: p1.maxAmino * r1 + p2.maxAmino * r2,
+      maxSugar: p1.maxSugar * r1 + p2.maxSugar * r2,
+      awOffset: p1.awOffset * r1 + p2.awOffset * r2,
+      viscFactor: p1.viscFactor * r1 + p2.viscFactor * r2,
+      browningBias: p1.browningBias * r1 + p2.browningBias * r2,
+      weights: {
+        amino: p1.weights.amino * r1 + p2.weights.amino * r2,
+        sugar: p1.weights.sugar * r1 + p2.weights.sugar * r2,
+        aroma: p1.weights.aroma * r1 + p2.weights.aroma * r2,
+        color: p1.weights.color * r1 + p2.weights.color * r2
+      },
+      colorTone: (pair === "rice_soy" && r2 >= 0.3) ? "soy" : "rice"
+    };
+  }
+  const kProf = resolveKojiProfile(kojiTypeKey);
+  if (kojiTypeKey === "soy" && typeof p === "object") {
+    p.koji = 1.0;
+    if (p.kojiRatio !== undefined) p.kojiRatio = 10;
+  }
 
   let amino = 0.12;
   let sugar = 1.5;
@@ -891,8 +1510,9 @@ function runSimulation() {
   let yeastPop = p.starterLevel === 0 ? 0.02 : (p.starterLevel === 1 ? 0.15 : 0.40);
   let spoilageRisk = 0.0;
 
-  const maxAmino = 0.65 + (p.kojiRatio * 0.035);
-  const maxSugar = 6.0 + (p.kojiRatio * 0.65);
+  const effKojiRatio = (kojiTypeKey === 'soy') ? 10 : p.kojiRatio;
+  const maxAmino = (0.65 + (effKojiRatio * 0.035)) * (kProf.maxAmino / 1.2);
+  const maxSugar = (6.0 + (effKojiRatio * 0.65)) * (kProf.maxSugar / 3.5);
   const diffusionFactor = 0.55 + (p.crushLevel * 0.11);
 
   const saltEnzymeInhib = Math.exp(-0.042 * Math.max(0, p.waterSalt - 12));
@@ -928,7 +1548,7 @@ function runSimulation() {
           k_enz_T *= freezeFactor;
           k_mail_T *= freezeFactor;
         }
-        const viscosityBrake = 1.0 / (1.0 + 0.45 * (amino + sugar * 0.08));
+        const viscosityBrake = 1.0 / (1.0 + 0.45 * (amino + sugar * 0.08) * kProf.viscFactor);
         k_enz_T *= viscosityBrake;
       }
 
@@ -948,10 +1568,10 @@ function runSimulation() {
 
       const effectiveK_enz = k_enz_T * enzymeActivity * saltEnzymeInhib * diffusionFactor * prodInhib;
 
-      const dAmino = 0.0065 * effectiveK_enz * Math.max(0, 1 - amino / maxAmino) * dt;
+      const dAmino = 0.0065 * kProf.proScale * effectiveK_enz * Math.max(0, 1 - amino / maxAmino) * dt;
       amino += dAmino;
 
-      const dSugarGen = 0.14 * effectiveK_enz * Math.max(0, 1 - sugar / maxSugar) * dt;
+      const dSugarGen = 0.14 * kProf.amyScale * effectiveK_enz * Math.max(0, 1 - sugar / maxSugar) * dt;
       sugar += dSugarGen;
 
       const microTempOpt = T_c > 38
@@ -978,7 +1598,8 @@ function runSimulation() {
       ethanol += dEthanol;
       sugar = Math.max(0.5, sugar - dEthanol * 1.8);
 
-      const maillardDrive = (amino * 1.8) * (sugar * 0.08) * k_mail_T * (p.aw / 0.85);
+      const effSugarMail = (sugar * 0.08) + (kProf.browningBias * 0.45);
+      const maillardDrive = (amino * 1.8) * effSugarMail * k_mail_T * (p.aw / 0.85);
       const dL_inner = 0.045 * maillardDrive * Math.max(0, (lValInner - 22) / 46) * dt;
       lValInner -= dL_inner;
 
@@ -1008,10 +1629,12 @@ function runSimulation() {
       spoilageRisk = Math.max(0, spoilageRisk * 0.5);
     }
 
-    const aminoScore = Math.min(100, (amino / 0.85) * 100);
+    const aminoScore = Math.min(100, (amino / (kojiTypeKey === 'soy' ? 1.45 : 0.85)) * 100);
     const aromaScore = Math.min(100, aroma * 1.15);
     const colorBalance = Math.max(0, 100 - Math.abs(lValInner - 42) * 1.8);
-    const totalScore = Math.min(100, aminoScore * 0.45 + aromaScore * 0.35 + colorBalance * 0.20);
+    const sugarTarget = (kojiTypeKey === 'soy') ? 3.5 : 11.0;
+    const sugarScore = Math.min(100, (sugar / sugarTarget) * 100);
+    const totalScore = Math.min(100, aminoScore * kProf.weights.amino + sugarScore * kProf.weights.sugar + aromaScore * (kProf.weights.aroma + 0.1) + colorBalance * kProf.weights.color);
 
     if (peakDay === null && totalScore >= 82 && spoilageRisk < 5) {
       peakDay = d;
@@ -1027,7 +1650,7 @@ function runSimulation() {
     });
   }
 
-  simResults = { params: p, history, peakDay };
+  simResults = { params: p, history, peakDay, kColorTone: kProf.colorTone };
   updateDashboard();
   drawChart();
 }
@@ -1051,9 +1674,10 @@ function updateDashboard() {
   document.getElementById('kpi-aroma').textContent = `熟成香スコア: ${last.aroma.toFixed(1)} / 100`;
 
   const lRatio = Math.max(0, Math.min(1, (last.lValInner - 20) / 50));
-  const r = Math.round(75 + lRatio * 145);
-  const g = Math.round(35 + lRatio * 125);
-  const b = Math.round(15 + lRatio * 65);
+  const isSoyTone = (simResults.kColorTone === 'soy');
+  const r = Math.round((isSoyTone ? 62 : 75) + lRatio * (isSoyTone ? 120 : 145));
+  const g = Math.round((isSoyTone ? 22 : 35) + lRatio * (isSoyTone ? 85 : 125));
+  const b = Math.round((isSoyTone ? 12 : 15) + lRatio * (isSoyTone ? 45 : 65));
   document.getElementById('misoSwatch').style.backgroundColor = `rgb(${r},${g},${b})`;
 
   const alertBox = document.getElementById('safetyAlert');
@@ -1198,9 +1822,8 @@ function drawChart() {
 
   const legendDiv = document.getElementById('chartLegend');
   legendDiv.innerHTML = series.map(s => `
-    <div class="legend-item
-<span class="legend-color" style="background:${s.color};
-</span>
+    <div class="legend-item" style="display:inline-flex; align-items:center; gap:5px;">
+      <span class="legend-color" style="display:inline-block; width:14px; height:4px; border-radius:2px; background:${s.color};"></span>
       <span>${s.name}</span>
     </div>
   `).join('');
@@ -1269,39 +1892,7 @@ document.getElementById('exportCsvBtn').addEventListener('click', () => {
 window.addEventListener('resize', drawChart);
 runSimulation();
 </script>
-<script>
-      document.addEventListener("DOMContentLoaded", () => {
-        const panels = document.querySelectorAll("details.accordion-panel");
 
-        panels.forEach((detail) => {
-          detail.addEventListener("toggle", () => {
-            if (detail.open) {
-              window.dispatchEvent(new Event("resize"));
-            }
-          });
-        });
-
-        const expandBtn = document.getElementById("btnExpandAll");
-        const collapseBtn = document.getElementById("btnCollapseAll");
-
-        if (expandBtn) {
-          expandBtn.addEventListener("click", () => {
-            panels.forEach((detail) => {
-              detail.open = true;
-            });
-            window.dispatchEvent(new Event("resize"));
-          });
-        }
-
-        if (collapseBtn) {
-          collapseBtn.addEventListener("click", () => {
-            panels.forEach((detail) => {
-              detail.open = false;
-            });
-          });
-        }
-      });
-    </script>
 
 <script id="miso-local-storage-script">
 document.addEventListener("DOMContentLoaded", () => {
@@ -1328,7 +1919,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const STORAGE_KEY = "pcc_miso_simulator_v1";
   const fieldIds = [
     "weatherStation", "startDate", "simDays", "tempOffset", "noiseLevel",
-    "customCsv", "kojiRatio", "saltPct", "waterPct", "crushLevel", "turnDay", "starterLevel"
+    "customCsv", "localPresetSelect", "kojiType", "blendPair", "blendRatio", "kojiRatio", "saltPct", "waterPct", "crushLevel", "turnDay", "starterLevel"
   ];
   const radioNames = ["kineticsModel", "enzymeModel", "spaceModel"];
 
@@ -1380,6 +1971,10 @@ document.addEventListener("DOMContentLoaded", () => {
       const st = document.getElementById("weatherStation");
       const csvBtn = document.getElementById("applyCsvBtn");
       if (st && st.value === "custom" && csvBtn) csvBtn.click();
+      if (typeof window.syncBlendUI === "function") window.syncBlendUI();
+      if (typeof runSimulation === "function") runSimulation();
+      if (typeof updatePrepHelper === "function") updatePrepHelper();
+      if (typeof updateMyThresholdPredictionOnKPI === "function") updateMyThresholdPredictionOnKPI();
     } catch (e) {}
   }
 
@@ -1652,5 +2247,829 @@ window.addEventListener("load", () => {
 </script>
 <!-- ▲ 強制アップデートボタンここまで ▲ -->
 
+
+<script id="miso-phase1-2-ui-script">
+document.addEventListener("DOMContentLoaded", () => {
+  const selectLocalPreset = document.getElementById("localPresetSelect");
+  const selectKojiType = document.getElementById("kojiType");
+  const localPresetDesc = document.getElementById("localPresetDesc");
+  const sliderKoji = document.getElementById("kojiRatio");
+  const labelKoji = document.getElementById("val-koji");
+  let isApplyingPreset = false;
+
+  function syncKojiSliderUI() {
+    if (!selectKojiType || !sliderKoji) return;
+    const kojiGroup = sliderKoji.closest(".control-group");
+    if (selectKojiType.value === "soy") {
+      sliderKoji.disabled = true;
+      if (kojiGroup) kojiGroup.style.display = "none";
+    } else {
+      sliderKoji.disabled = false;
+      if (kojiGroup) kojiGroup.style.display = "";
+      if (labelKoji) labelKoji.innerText = `${sliderKoji.value} 割`;
+    }
+  }
+
+  function markAsCustomIfManual() {
+    if (isApplyingPreset || !selectLocalPreset) return;
+    if (selectLocalPreset.value !== "custom") {
+      selectLocalPreset.value = "custom";
+      if (localPresetDesc) {
+        localPresetDesc.innerText = "※自由調整モード（スライダー設定を反映中）";
+      }
+    }
+  }
+
+  if (selectKojiType) {
+    selectKojiType.addEventListener("change", () => {
+      syncKojiSliderUI(); if (typeof window.syncBlendUI === 'function') window.syncBlendUI();
+      markAsCustomIfManual();
+      if (typeof runSimulation === "function") runSimulation();
+    });
+  }
+
+  ["kojiRatio", "saltPct", "waterPct", "crushLevel", "turnDay", "simDays"].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.addEventListener("input", markAsCustomIfManual);
+    }
+  });
+
+  if (selectLocalPreset) {
+    selectLocalPreset.addEventListener("change", () => {
+      const p = LOCAL_PRESETS[selectLocalPreset.value];
+      if (!p) {
+        if (localPresetDesc) localPresetDesc.innerText = "※スライダーでお好みの配合に自由に調整できます";
+        return;
+      }
+      isApplyingPreset = true;
+      try {
+        if (selectKojiType) selectKojiType.value = p.kojiType;
+        const setSlider = (id, val) => {
+          const el = document.getElementById(id);
+          if (el) {
+            el.value = val;
+            el.dispatchEvent(new Event("input", { bubbles: true }));
+            el.dispatchEvent(new Event("change", { bubbles: true }));
+          }
+        };
+        setSlider("kojiRatio", p.kojiRatio);
+        setSlider("saltPct", p.saltPct);
+        setSlider("waterPct", p.waterPct);
+        setSlider("crushLevel", p.crushLevel);
+        setSlider("turnDay", p.turnDay);
+        setSlider("simDays", p.simDays);
+
+        if (localPresetDesc) localPresetDesc.innerText = "✨ " + p.desc;
+        syncKojiSliderUI(); if (typeof window.syncBlendUI === 'function') window.syncBlendUI();
+        if (typeof runSimulation === "function") runSimulation();
+      } finally {
+        isApplyingPreset = false;
+      }
+    });
+  }
+
+  if (selectLocalPreset && LOCAL_PRESETS[selectLocalPreset.value] && localPresetDesc) {
+    localPresetDesc.innerText = "✨ " + LOCAL_PRESETS[selectLocalPreset.value].desc;
+  }
+  syncKojiSliderUI(); if (typeof window.syncBlendUI === 'function') window.syncBlendUI();
+});
+</script>
+
+<script id="miso-blend-and-helper-script">
+let currentHelperMode = "bowls";
+let lastShoppingText = "";
+
+function updatePrepHelper() {
+  const kojiTypeEl = document.getElementById("kojiType");
+  const blendPairEl = document.getElementById("blendPair");
+  const blendRatioEl = document.getElementById("blendRatio");
+  const sliderKoji = document.getElementById("kojiRatio");
+  const sliderSalt = document.getElementById("saltPct");
+  const sliderWater = document.getElementById("waterPct");
+  const startDateEl = document.getElementById("startDate");
+
+  const kojiType = kojiTypeEl ? kojiTypeEl.value : "rice";
+  const kojiWari = (kojiType === "soy") ? 10 : (sliderKoji ? parseFloat(sliderKoji.value) : 10);
+  const saltPct = sliderSalt ? parseFloat(sliderSalt.value) / 100.0 : 0.12;
+  const waterPct = sliderWater ? parseFloat(sliderWater.value) / 100.0 : 0.48;
+
+  // 前日浸水スケジュール表示（全モード共通）
+  const schedEl = document.getElementById("helperScheduleBox");
+  if (schedEl && startDateEl && startDateEl.value) {
+    const d = new Date(startDateEl.value + "T00:00:00");
+    if (!isNaN(d.getTime())) {
+      const prev = new Date(d.getTime() - 86400000);
+      schedEl.innerText = `📅 仕込み前日（${prev.getMonth() + 1}月${prev.getDate()}日）の朝〜昼に大豆を洗い、たっぷりのお水に18時間以上浸水させてください。`;
+    }
+  }
+
+  const weightTipHtml =
+    '<span class="miso-tip-wrap" tabindex="0" aria-label="重石なしの条件">' +
+    '<span class="miso-tip-trigger">i</span>' +
+    '<span class="miso-tip-bubble" role="tooltip">' +
+    '<span class="miso-tip-heading">重石なしの条件</span>' +
+    '<span class="miso-tip-body">空気をしっかり抜いて表面のラップ密着＋振り塩・密閉容器を使う場合は、重石なし（または軽め）でも仕込めます。</span>' +
+    '</span></span>';
+
+  const seedTipHtml =
+    '<span class="miso-tip-wrap" tabindex="0" aria-label="種水調整のコツ">' +
+    '<span class="miso-tip-trigger">i</span>' +
+    '<span class="miso-tip-bubble" role="tooltip">' +
+    '<span class="miso-tip-heading">種水調整のコツ</span>' +
+    '<span class="miso-tip-body">大豆の茹で加減で含水率が変わるため、全量を一度に入れず、耳たぶくらいの硬さになるよう様子を見ながら少しずつ加えてください。</span>' +
+    '</span></span>';
+
+  // モード4: 当日現場実測（潰した煮大豆 + 麹の重さから塩・追加種水を算出）
+  if (currentHelperMode === "onsite") {
+    const boiledSoyG = parseFloat(document.getElementById("helperBoiledSoyG")?.value || "2250");
+    const actualKojiG = (kojiType === "soy") ? 0 : parseFloat(document.getElementById("helperActualKojiG")?.value || "1000");
+    const solidSumG = boiledSoyG + actualKojiG;
+    const currentWaterG = boiledSoyG * 0.62 + actualKojiG * 0.25;
+    const rawAddWater = (waterPct * solidSumG - currentWaterG) / Math.max(0.1, (1.0 - waterPct));
+    const seedWaterMl = Math.max(0, Math.round(rawAddWater));
+    const preSaltG = solidSumG + seedWaterMl;
+    const totalSaltG = Math.round((preSaltG * saltPct) / Math.max(0.5, (1.0 - saltPct)));
+    const finishSaltG = Math.max(10, Math.round(totalSaltG * 0.08));
+    const mixSaltG = Math.max(0, totalSaltG - finishSaltG);
+    const actualTotalKg = ((preSaltG + totalSaltG) / 1000).toFixed(2);
+    const containerL = Math.ceil((parseFloat(actualTotalKg) * 1.25) * 2) / 2;
+    const weightKg = (parseFloat(actualTotalKg) * 0.25).toFixed(1);
+
+    const totalOutEl = document.getElementById("helperTotalOutput");
+    if (totalOutEl) totalOutEl.innerText = `出来上がり: 約 ${actualTotalKg} kg`;
+
+    const waterNote = (rawAddWater <= 0)
+      ? `<span style="color:#b45309; font-weight:bold;">（煮大豆の水分が十分にあるため追加種水は不要です）</span>`
+      : seedTipHtml;
+
+    const ingListEl = document.getElementById("helperIngredientsList");
+    if (ingListEl) {
+      ingListEl.innerHTML = `
+        <div>🫘 <strong>実測・潰し煮大豆</strong>：<b>${boiledSoyG.toLocaleString()} g</b> ＋ 🌾 <strong>麹</strong>：<b>${actualKojiG.toLocaleString()} g</b> <span style="font-size:0.76rem; color:#666;">（計 ${solidSumG.toLocaleString()} g）</span></div>
+        <div>🧂 <strong>お塩（合計）</strong>：<b>${totalSaltG.toLocaleString()} g</b> <span style="font-size:0.76rem; color:#666;">（混ぜ込み用 ${mixSaltG.toLocaleString()}g ／ 表面振り塩 ${finishSaltG.toLocaleString()}g）</span></div>
+        <div>💧 <strong>追加種水（煮汁・湯冷まし）</strong>：<b>${seedWaterMl.toLocaleString()} ml</b> ${waterNote}</div>
+      `;
+    }
+    const equipEl = document.getElementById("helperEquipmentInfo");
+    if (equipEl) {
+      equipEl.innerHTML = `🪣 <strong>必要容器サイズ目安</strong>：<b>${containerL} L 以上</b> ／ 🪨 <strong>重石の目安</strong>：約 <b>${weightKg} kg</b>（総量の20〜30%目安）${weightTipHtml}`;
+    }
+    lastShoppingText = [
+      `【手前味噌 当日実測仕込みメモ（出来上がり約${actualTotalKg}kg）】`,
+      `・潰し煮大豆: ${boiledSoyG}g / 麹: ${actualKojiG}g`,
+      `・粗塩: ${totalSaltG}g（混ぜ込み${mixSaltG}g + 振り塩${finishSaltG}g）`,
+      `・追加種水: ${seedWaterMl}ml`,
+      `・容器目安: ${containerL}L以上 / 重石: 約${weightKg}kg（※空気抜き＋ラップ密着・振り塩・密閉容器なら無重石も可）`
+    ].join("\n");
+    return;
+  }
+
+  // モード1〜3: 乾燥大豆ベース逆算
+  const kRatio = (kojiType === "soy") ? 0.0 : (kojiWari / 10.0);
+  const boiledSoyFactor = 2.25;
+  const baseSolid = boiledSoyFactor + kRatio;
+  const inherentWater = boiledSoyFactor * 0.62 + kRatio * 0.25;
+  const rawTotalBeforeSalt = Math.max(baseSolid, (inherentWater - waterPct * baseSolid) / (waterPct - 1.0) + baseSolid);
+  const addedWaterFactor = Math.max(0.05, rawTotalBeforeSalt - baseSolid);
+  const preSaltFactor = baseSolid + addedWaterFactor;
+  const totalFactor = preSaltFactor / Math.max(0.5, (1.0 - saltPct));
+  const saltFactor = totalFactor * saltPct;
+
+  let targetTotalG = 4000;
+  if (currentHelperMode === "bowls") {
+    const bowls = parseFloat(document.getElementById("helperWeeklyBowls")?.value || "21");
+    const months = parseFloat(document.getElementById("helperMonths")?.value || "6");
+    const weeks = months * 4.33;
+    targetTotalG = Math.max(1000, Math.round((bowls * weeks * 16) / 100) * 100);
+    const noteEl = document.getElementById("helperBowlsNote");
+    if (noteEl) {
+      noteEl.innerText = `💡 週${bowls}杯 × ${months}ヶ月分（1杯16g換算）＝ 約 ${(targetTotalG / 1000).toFixed(1)} kg の仕込みが目安です`;
+    }
+  } else if (currentHelperMode === "target") {
+    const kg = parseFloat(document.getElementById("helperTargetKg")?.value || "4.0");
+    targetTotalG = Math.max(500, kg * 1000);
+  } else if (currentHelperMode === "soy") {
+    const soyG = parseFloat(document.getElementById("helperDrySoyG")?.value || "1000");
+    targetTotalG = soyG * totalFactor;
+  }
+
+  const drySoyG = Math.round(targetTotalG / totalFactor);
+  const totalKojiG = Math.round(drySoyG * kRatio);
+  const totalSaltG = Math.round(drySoyG * saltFactor);
+  const finishSaltG = Math.max(10, Math.round(totalSaltG * 0.08));
+  const mixSaltG = Math.max(0, totalSaltG - finishSaltG);
+  const seedWaterMl = Math.round(drySoyG * addedWaterFactor);
+  const soakWaterMl = drySoyG * 3;
+  const actualTotalKg = ((drySoyG * totalFactor) / 1000).toFixed(2);
+  const containerL = Math.ceil((parseFloat(actualTotalKg) * 1.25) * 2) / 2;
+  const weightKg = (parseFloat(actualTotalKg) * 0.25).toFixed(1);
+
+  const totalOutEl = document.getElementById("helperTotalOutput");
+  if (totalOutEl) totalOutEl.innerText = `出来上がり: 約 ${actualTotalKg} kg`;
+
+  let kojiLinesHtml = "";
+  let kojiTextLines = [];
+  if (kojiType === "soy") {
+    const rawBeanKojiG = Math.round(drySoyG * 1.85);
+    kojiLinesHtml = `<div>🫘 <strong>乾燥大豆（全量を豆麹にする）</strong>：<b>${drySoyG.toLocaleString()} g</b> <span style="font-size:0.76rem; color:#666;">（市販の生豆麹を使う場合は約 ${rawBeanKojiG.toLocaleString()} g）</span></div>`;
+    kojiTextLines.push(`・乾燥大豆（豆麹用）: ${drySoyG}g（市販生豆麹なら約${rawBeanKojiG}g）`);
+  } else if (kojiType === "blend") {
+    const pair = blendPairEl ? blendPairEl.value : "rice_barley";
+    const r1 = blendRatioEl ? parseInt(blendRatioEl.value, 10) : 50;
+    const r2 = 100 - r1;
+    const k1G = Math.round(totalKojiG * (r1 / 100));
+    const k2G = totalKojiG - k1G;
+    const name2 = (pair === "rice_soy") ? "豆麹" : "麦麹";
+    kojiLinesHtml = `
+      <div>🫘 <strong>乾燥大豆</strong>：<b>${drySoyG.toLocaleString()} g</b> <span style="font-size:0.76rem; color:#666;">（浸水用の水：約 ${soakWaterMl.toLocaleString()} ml）</span></div>
+      <div>🌾 <strong>米麹（${r1}%）</strong>：<b>${k1G.toLocaleString()} g</b> ＋ <strong>${name2}（${r2}%）</strong>：<b>${k2G.toLocaleString()} g</b> <span style="font-size:0.76rem; color:#666;">（計 ${totalKojiG.toLocaleString()} g）</span></div>
+    `;
+    kojiTextLines.push(`・乾燥大豆: ${drySoyG}g`);
+    kojiTextLines.push(`・米麹(${r1}%): ${k1G}g`);
+    kojiTextLines.push(`・${name2}(${r2}%): ${k2G}g`);
+  } else {
+    const kName = (kojiType === "barley") ? "麦麹" : "米麹";
+    kojiLinesHtml = `
+      <div>🫘 <strong>乾燥大豆</strong>：<b>${drySoyG.toLocaleString()} g</b> <span style="font-size:0.76rem; color:#666;">（浸水用の水：約 ${soakWaterMl.toLocaleString()} ml）</span></div>
+      <div>🌾 <strong>${kName}（${kojiWari}割）</strong>：<b>${totalKojiG.toLocaleString()} g</b></div>
+    `;
+    kojiTextLines.push(`・乾燥大豆: ${drySoyG}g`);
+    kojiTextLines.push(`・${kName}(${kojiWari}割): ${totalKojiG}g`);
+  }
+
+  const ingListEl = document.getElementById("helperIngredientsList");
+  if (ingListEl) {
+    ingListEl.innerHTML = `
+      ${kojiLinesHtml}
+      <div>🧂 <strong>お塩（合計）</strong>：<b>${totalSaltG.toLocaleString()} g</b> <span style="font-size:0.76rem; color:#666;">（混ぜ込み用 ${mixSaltG.toLocaleString()}g ／ 表面振り塩 ${finishSaltG.toLocaleString()}g）</span></div>
+      <div>💧 <strong>種水（冷ました煮汁・湯冷まし）</strong>：目安 <b>${seedWaterMl.toLocaleString()} ml</b>${seedTipHtml}</div>
+    `;
+  }
+
+  const equipEl = document.getElementById("helperEquipmentInfo");
+  if (equipEl) {
+    equipEl.innerHTML = `🪣 <strong>必要容器サイズ目安</strong>：<b>${containerL} L 以上</b>（8分目収納） ／ 🪨 <strong>重石の目安</strong>：約 <b>${weightKg} kg</b>（総量の20〜30%目安）${weightTipHtml}`;
+  }
+
+  lastShoppingText = [
+    `【手前味噌 買い物・計量メモ（出来上がり約${actualTotalKg}kg）】`,
+    ...kojiTextLines,
+    `・粗塩: ${totalSaltG}g（混ぜ込み${mixSaltG}g + 振り塩${finishSaltG}g）`,
+    `・種水（煮汁）: 目安${seedWaterMl}ml`,
+    `・容器目安: ${containerL}L以上 / 重石: 約${weightKg}kg（※空気抜き＋ラップ密着・振り塩・密閉容器なら無重石も可）`
+  ].join("\n");
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  const selectKojiType = document.getElementById("kojiType");
+  const blendPair = document.getElementById("blendPair");
+  const blendRatio = document.getElementById("blendRatio");
+
+  window.syncBlendUI = function() {
+    const kEl = document.getElementById("kojiType");
+    const bGrp = document.getElementById("blendRatioGroup");
+    const bPair = document.getElementById("blendPair");
+    const bRatio = document.getElementById("blendRatio");
+    const bLbl = document.getElementById("val-blendRatio");
+    if (!kEl || !bGrp) return;
+    if (kEl.value === "blend") {
+      bGrp.style.display = "";
+      const r1 = bRatio ? parseInt(bRatio.value, 10) : 50;
+      const r2 = 100 - r1;
+      const name2 = (bPair && bPair.value === "rice_soy") ? "豆" : "麦";
+      if (bLbl) bLbl.innerText = `米${r1}% : ${name2}${r2}%`;
+    } else {
+      bGrp.style.display = "none";
+    }
+  };
+
+  if (selectKojiType) {
+    selectKojiType.addEventListener("change", () => {
+      syncBlendUI();
+      updatePrepHelper();
+    });
+  }
+  if (blendPair) {
+    blendPair.addEventListener("change", () => {
+      syncBlendUI();
+      if (typeof runSimulation === "function") runSimulation();
+      updatePrepHelper();
+    });
+  }
+  if (blendRatio) {
+    blendRatio.addEventListener("input", () => {
+      syncBlendUI();
+      if (typeof runSimulation === "function") runSimulation();
+      updatePrepHelper();
+    });
+  }
+
+  document.querySelectorAll(".helper-tab-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      currentHelperMode = btn.getAttribute("data-hmode");
+      document.querySelectorAll(".helper-tab-btn").forEach((b) => {
+        const active = (b === btn);
+        b.style.background = active ? "#8c5327" : "#fff";
+        b.style.color = active ? "#fff" : "#5c4633";
+        b.style.borderColor = active ? "#8c5327" : "#d9b99b";
+      });
+      ["bowls", "target", "soy", "onsite"].forEach((m) => {
+        const box = document.getElementById("hmode-" + m);
+        if (box) box.style.display = (m === currentHelperMode) ? "" : "none";
+      });
+      updatePrepHelper();
+    });
+  });
+
+  const containerPreset = document.getElementById("helperContainerPreset");
+  const targetKgInput = document.getElementById("helperTargetKg");
+  if (containerPreset && targetKgInput) {
+    containerPreset.addEventListener("change", () => {
+      targetKgInput.value = containerPreset.value;
+      updatePrepHelper();
+    });
+  }
+
+  ["helperWeeklyBowls", "helperMonths", "helperTargetKg", "helperDrySoyG", "helperBoiledSoyG", "helperActualKojiG",
+   "kojiRatio", "saltPct", "waterPct", "startDate", "localPresetSelect"].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.addEventListener("input", updatePrepHelper);
+      el.addEventListener("change", updatePrepHelper);
+    }
+  });
+
+  const copyBtn = document.getElementById("copyShoppingListBtn");
+  const copyMsg = document.getElementById("copyShoppingMsg");
+  if (copyBtn) {
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(lastShoppingText);
+        if (copyMsg) {
+          copyMsg.innerText = "✓ コピーしました！";
+          setTimeout(() => { copyMsg.innerText = ""; }, 2500);
+        }
+      } catch (e) {
+        alert(lastShoppingText);
+      }
+    });
+  }
+
+  syncBlendUI();
+  updatePrepHelper();
+});
+</script>
+
+<script id="miso-final-ux-and-logs-script">
+/* === 1. スライダーのステップ縦棒目盛り ＆ [-][+] 微調整ボタン自動生成 === */
+function enhanceStepSliders() {
+  const tickConfigs = {
+    kojiRatio:    { showTicks: true, majorEvery: 5 },
+    crushLevel:   { showTicks: true, majorEvery: 1 },
+    starterLevel: { showTicks: true, majorEvery: 1 },
+    blendRatio:   { showTicks: true, majorEvery: 4 },
+    saltPct:      { showTicks: true, majorEvery: 10 },
+    waterPct:     { showTicks: true, majorEvery: 4 },
+    turnDay:      { showTicks: false },
+    simDays:      { showTicks: false },
+    tempOffset:   { showTicks: false },
+    noiseLevel:   { showTicks: false }
+  };
+
+  document.querySelectorAll('input[type="range"]').forEach((slider) => {
+    if (slider.dataset.enhanced === "1") return;
+    slider.dataset.enhanced = "1";
+
+    const row = document.createElement("div");
+    row.className = "slider-step-row";
+
+    const btnMinus = document.createElement("button");
+    btnMinus.type = "button";
+    btnMinus.className = "step-adj-btn";
+    btnMinus.innerText = "−";
+    btnMinus.setAttribute("aria-label", "1ステップ減らす");
+
+    const btnPlus = document.createElement("button");
+    btnPlus.type = "button";
+    btnPlus.className = "step-adj-btn";
+    btnPlus.innerText = "＋";
+    btnPlus.setAttribute("aria-label", "1ステップ増やす");
+
+    const trackWrap = document.createElement("div");
+    trackWrap.className = "slider-track-wrap";
+
+    slider.parentNode.insertBefore(row, slider);
+    trackWrap.appendChild(slider);
+    row.appendChild(btnMinus);
+    row.appendChild(trackWrap);
+    row.appendChild(btnPlus);
+
+    const stepVal = parseFloat(slider.step || "1");
+    const minVal = parseFloat(slider.min || "0");
+    const maxVal = parseFloat(slider.max || "100");
+    const totalSteps = Math.round((maxVal - minVal) / stepVal);
+    const cfg = tickConfigs[slider.id] || { showTicks: (totalSteps <= 25), majorEvery: 5 };
+
+    if (cfg.showTicks && totalSteps > 0 && totalSteps <= 60) {
+      const ticksDiv = document.createElement("div");
+      ticksDiv.className = "slider-ticks";
+      for (let i = 0; i <= totalSteps; i++) {
+        const tick = document.createElement("span");
+        const isMajor = (i === 0 || i === totalSteps || (cfg.majorEvery && i % cfg.majorEvery === 0));
+        tick.className = "slider-tick-mark" + (isMajor ? " major" : "");
+        tick.style.left = ((i / totalSteps) * 100) + "%";
+        ticksDiv.appendChild(tick);
+      }
+      trackWrap.appendChild(ticksDiv);
+    }
+
+    const nudge = (dir) => {
+      if (slider.disabled) return;
+      const cur = parseFloat(slider.value);
+      const next = Math.min(maxVal, Math.max(minVal, Math.round((cur + dir * stepVal) * 1000) / 1000));
+      if (next !== cur) {
+        slider.value = next;
+        slider.dispatchEvent(new Event("input", { bubbles: true }));
+        slider.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+    };
+    btnMinus.addEventListener("click", () => nudge(-1));
+    btnPlus.addEventListener("click", () => nudge(1));
+  });
+}
+
+/* === 2. 低塩分警告バッジ ＆ 仕込み中誤操作ロック === */
+function syncSaltRiskBadge() {
+  const sliderSalt = document.getElementById("saltPct");
+  const valSalt = document.getElementById("val-salt");
+  if (!sliderSalt || !valSalt) return;
+  const s = parseFloat(sliderSalt.value);
+  if (s < 9.0) {
+    valSalt.classList.add("warn-low-salt");
+    valSalt.innerText = `${s.toFixed(1)} % ⚠️低塩・冷蔵推奨`;
+  } else {
+    valSalt.classList.remove("warn-low-salt");
+  }
+}
+
+/* === 3. 仕込みノート ＆ マイ美味しい閾値学習・予測 === */
+function computeSnapshotAtDay(recipe, targetDay) {
+  const MONTHLY_TEMPS = {
+    osaka:   [6.2, 6.8, 10.1, 15.6, 20.5, 24.1, 28.1, 29.3, 25.4, 19.5, 13.7, 8.5],
+    tokyo:   [5.4, 6.1, 9.4, 14.3, 18.8, 21.9, 25.7, 26.9, 23.3, 18.0, 12.5, 7.7],
+    nagano:  [-0.6, 0.2, 4.1, 10.5, 16.0, 19.8, 23.6, 24.7, 20.3, 13.9, 7.6, 2.0],
+    sapporo: [-3.2, -2.7, 1.1, 7.3, 13.0, 17.0, 21.1, 22.3, 18.6, 12.1, 5.2, -0.9],
+    fukuoka: [6.6, 7.4, 10.6, 15.4, 19.9, 23.3, 27.4, 28.4, 24.7, 19.4, 14.0, 8.9],
+    custom:  [5.4, 6.1, 9.4, 14.3, 18.8, 21.9, 25.7, 26.9, 23.3, 18.0, 12.5, 7.7]
+  };
+  const temps = MONTHLY_TEMPS[recipe.station] || MONTHLY_TEMPS.tokyo;
+  const tempOffset = parseFloat(recipe.tempOffset ?? 2.0);
+  const koji = (recipe.kojiType === "soy") ? 1.0 : (parseFloat(recipe.kojiRatio || 10) / 10.0);
+  const crush = parseInt(recipe.crushLevel || 3, 10);
+
+  const kProf = (typeof KOJI_PROFILES !== "undefined" && KOJI_PROFILES[recipe.kojiType])
+    ? KOJI_PROFILES[recipe.kojiType]
+    : { proScale: 1, amyScale: 1, maxAmino: 1.2, maxSugar: 3.5, viscFactor: 1, browningBias: 0, weights: { amino: 0.45, sugar: 0.2, aroma: 0.2, color: 0.15 } };
+
+  const startD = new Date((recipe.startDate || "2026-02-01") + "T00:00:00");
+  const baseMs = isNaN(startD.getTime()) ? new Date("2026-02-01T00:00:00").getTime() : startD.getTime();
+
+  let amino = 0.12, sugar = 1.5, Lstar = 68.0, HEMF = 0, cumTemp = 0;
+  const maxD = Math.max(1, targetDay);
+  for (let d = 0; d <= maxD; d++) {
+    const curD = new Date(baseMs + d * 86400000);
+    const t = temps[curD.getMonth()] + tempOffset;
+    if (t > 5) cumTemp += (t - 5);
+    const kT = Math.exp(0.065 * (t - 20.0));
+    const visc = 1.0 / (1.0 + (0.5 * amino + 0.3 * sugar) * kProf.viscFactor);
+    const crushF = 0.75 + crush * 0.08;
+    amino += crushF * 0.0042 * kT * visc * kProf.proScale * koji * Math.max(0, kProf.maxAmino - amino);
+    sugar += crushF * 0.0095 * kT * visc * kProf.amyScale * koji * Math.max(0, kProf.maxSugar - sugar);
+    Lstar -= 0.012 * kT * amino * (sugar + kProf.browningBias) * Math.max(0, (Lstar - 22.0) / 40.0);
+    HEMF = Math.min(100, HEMF + 0.18 * kT * amino * (sugar + kProf.browningBias * 0.7));
+  }
+  const tAmino = (recipe.kojiType === "soy") ? 1.45 : 0.85;
+  const tSugar = (recipe.kojiType === "soy") ? 0.45 : 1.8;
+  const aSc = Math.min(100, (amino / tAmino) * 100);
+  let sSc = Math.min(100, (sugar / tSugar) * 100);
+  if (recipe.kojiType !== "soy" && sugar > 1.8) sSc = Math.max(0, 100 - (sugar - 1.8) * 40);
+  const cSc = Math.min(100, ((68.0 - Lstar) / 40.0) * 100);
+  const score = aSc * kProf.weights.amino + sSc * kProf.weights.sugar + HEMF * kProf.weights.aroma + cSc * kProf.weights.color;
+
+  return {
+    days: maxD,
+    score: Math.round(score * 10) / 10,
+    amino: Math.round(amino * 100) / 100,
+    sugar: Math.round(sugar * 100) / 100,
+    cumTemp: Math.round(cumTemp)
+  };
+}
+
+function captureCurrentRecipe() {
+  return {
+    station: document.getElementById("weatherStation")?.value || "tokyo",
+    startDate: document.getElementById("startDate")?.value || "2026-02-01",
+    tempOffset: document.getElementById("tempOffset")?.value || "2.0",
+    kojiType: document.getElementById("kojiType")?.value || "rice",
+    kojiRatio: document.getElementById("kojiRatio")?.value || "10",
+    saltPct: document.getElementById("saltPct")?.value || "12.0",
+    waterPct: document.getElementById("waterPct")?.value || "48.0",
+    crushLevel: document.getElementById("crushLevel")?.value || "3",
+    turnDay: document.getElementById("turnDay")?.value || "120",
+    starterLevel: document.getElementById("starterLevel")?.value || "1"
+  };
+}
+
+function updateMyThresholdPredictionOnKPI() {
+  const myPeakEl = document.getElementById("kpi-myPeakDay");
+  if (!myPeakEl || typeof loadMisoLogStore !== "function") return;
+  const store = loadMisoLogStore();
+  if (!store.myThreshold || !store.myThreshold.enabled || !store.myThreshold.score) {
+    myPeakEl.innerText = "";
+    return;
+  }
+  const targetScore = store.myThreshold.score;
+  const startDateStr = document.getElementById("startDate")?.value || "2026-02-01";
+  const startD = new Date(startDateStr + "T00:00:00");
+
+  const curRecipe = captureCurrentRecipe();
+  let foundDay = null;
+  for (let d = 15; d <= 730; d += 3) {
+    const snap = computeSnapshotAtDay(curRecipe, d);
+    if (snap.score >= targetScore) {
+      foundDay = d;
+      break;
+    }
+  }
+  if (foundDay !== null && !isNaN(startD.getTime())) {
+    const openD = new Date(startD.getTime() + foundDay * 86400000);
+    myPeakEl.innerText = `★ マイ基準食べ頃: ${openD.getFullYear()}/${openD.getMonth() + 1}/${openD.getDate()}頃 (${foundDay}日目)`;
+  } else {
+    myPeakEl.innerText = `★ マイ基準(${targetScore}%): 期間内に未到達`;
+  }
+}
+
+function renderMisoLogs() {
+  if (typeof loadMisoLogStore !== "function") return;
+  const store = loadMisoLogStore();
+  const container = document.getElementById("misoLogsContainer");
+  const statusEl = document.getElementById("myThresholdStatus");
+  const clearBtn = document.getElementById("clearMyThresholdBtn");
+  if (!container) return;
+
+  const predTipHtml =
+    '<span class="miso-tip-wrap" tabindex="0" aria-label="予測の表示場所">' +
+    '<span class="miso-tip-trigger">i</span>' +
+    '<span class="miso-tip-bubble" role="tooltip">' +
+    '<span class="miso-tip-heading">予測の表示場所</span>' +
+    '<span class="miso-tip-body">上の「🍲 仕上がり・食べ頃予測」セクション内の「😋 おいしさ・食べ頃度」カードに、あなた好みの味噌開き目安日が自動表示されます。</span>' +
+    '</span></span>';
+
+  if (store.myThreshold && store.myThreshold.enabled) {
+    if (statusEl) {
+      statusEl.innerHTML = `設定中：<strong>達成スコア ${store.myThreshold.score}%</strong>（うま味 ${store.myThreshold.amino}% / 有効積算温度 ${store.myThreshold.cumTemp}℃・日）${predTipHtml}`;
+    }
+    if (clearBtn) clearBtn.style.display = "inline-block";
+  } else {
+    if (statusEl) {
+      statusEl.innerText = "まだ基準が未登録です。下の記録から「味噌開き日」と味の感想を登録すると自動で設定されます。";
+    }
+    if (clearBtn) clearBtn.style.display = "none";
+  }
+
+  if (!store.logs || store.logs.length === 0) {
+    container.innerHTML = '<div style="text-align:center; padding:14px; color:#7a634e; font-size:0.8rem;">まだ仕込み記録がありません。上の「＋ 仕込みを登録」から今年の仕込みを残してみましょう！</div>';
+    updateMyThresholdPredictionOnKPI();
+    return;
+  }
+
+  const kojiNames = { rice: "米麹", barley: "麦麹", soy: "豆麹", blend: "合わせ麹" };
+  container.innerHTML = store.logs.map((log, idx) => {
+    const r = log.recipe;
+    const kLabel = (r.kojiType === "soy") ? "豆麹100%" : `${kojiNames[r.kojiType] || "米麹"}${r.kojiRatio}割`;
+    let evalBadge = "";
+    if (log.evalType === "perfect") evalBadge = '<span class="log-badge perfect">🎯 バッチリ美味しい！</span>';
+    else if (log.evalType === "young") evalBadge = '<span class="log-badge young">🌱 まだ若め</span>';
+    else if (log.evalType === "aged") evalBadge = '<span class="log-badge aged">🕰️ 少し深め</span>';
+
+    const snapInfo = log.snapshot
+      ? `<div style="font-size:0.75rem; color:#8c5327; margin-top:4px; font-weight:bold;">経過 ${log.snapshot.days}日時点：スコア ${log.snapshot.score}% / うま味 ${log.snapshot.amino}% / 積算温度 ${log.snapshot.cumTemp}℃・日</div>`
+      : "";
+
+    return `
+      <div class="log-card">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:6px;">
+          <div>
+            <strong style="font-size:0.88rem; color:#3d3126;">${log.title}</strong> ${evalBadge}
+            <div style="font-size:0.75rem; color:#6b5a4b; margin-top:2px;">仕込み日: ${r.startDate} ｜ ${kLabel}・塩分${r.saltPct}%・水分${r.waterPct}%</div>
+          </div>
+          <button type="button" onclick="deleteMisoLog(${idx})" style="background:none; border:none; color:#999; font-size:0.8rem; cursor:pointer;">🗑️</button>
+        </div>
+        ${snapInfo}
+        <div style="margin-top:8px; padding-top:8px; border-top:1px dashed #eee; display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <span style="font-size:0.76rem; font-weight:bold; color:#5c4633;">📅 味噌開き日:</span>
+          <input type="date" value="${log.openDate || ""}" onchange="updateLogOpenDate(${idx}, this.value)" style="padding:4px 6px; border-radius:6px; border:1px solid #ccc; font-size:0.8rem;">
+        </div>
+        <div class="eval-btn-group">
+          <button type="button" class="eval-btn ${log.evalType === 'young' ? 'selected' : ''}" onclick="evaluateMisoLog(${idx}, 'young')">🌱 まだ若め</button>
+          <button type="button" class="eval-btn ${log.evalType === 'perfect' ? 'selected' : ''}" onclick="evaluateMisoLog(${idx}, 'perfect')">🎯 バッチリ！</button>
+          <button type="button" class="eval-btn ${log.evalType === 'aged' ? 'selected' : ''}" onclick="evaluateMisoLog(${idx}, 'aged')">🕰️ 少し深め</button>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  updateMyThresholdPredictionOnKPI();
+}
+
+window.updateLogOpenDate = function(idx, dateVal) {
+  const store = loadMisoLogStore();
+  if (!store.logs[idx]) return;
+  store.logs[idx].openDate = dateVal;
+  if (store.logs[idx].evalType) {
+    evaluateMisoLog(idx, store.logs[idx].evalType, store);
+  } else {
+    saveMisoLogStore(store);
+    renderMisoLogs();
+  }
+};
+
+window.evaluateMisoLog = function(idx, evalType, existingStore) {
+  const store = existingStore || loadMisoLogStore();
+  const log = store.logs[idx];
+  if (!log) return;
+
+  if (!log.openDate) {
+    log.openDate = new Date().toISOString().slice(0, 10);
+  }
+  const d1 = new Date(log.recipe.startDate + "T00:00:00");
+  const d2 = new Date(log.openDate + "T00:00:00");
+  const diffDays = Math.max(1, Math.round((d2 - d1) / 86400000));
+
+  const snap = computeSnapshotAtDay(log.recipe, diffDays);
+  log.evalType = evalType;
+  log.snapshot = snap;
+
+  const factor = (evalType === "young") ? 1.05 : (evalType === "aged") ? 0.95 : 1.0;
+  const calibratedScore = Math.min(98, Math.round(snap.score * factor * 10) / 10);
+
+  store.myThreshold = {
+    enabled: true,
+    score: calibratedScore,
+    amino: snap.amino,
+    cumTemp: snap.cumTemp,
+    sourceLogId: log.id
+  };
+
+  saveMisoLogStore(store);
+  renderMisoLogs();
+};
+
+window.deleteMisoLog = function(idx) {
+  if (!confirm("この仕込み記録を削除しますか？")) return;
+  const store = loadMisoLogStore();
+  store.logs.splice(idx, 1);
+  saveMisoLogStore(store);
+  renderMisoLogs();
+};
+
+document.addEventListener("DOMContentLoaded", () => {
+  enhanceStepSliders();
+  syncSaltRiskBadge();
+
+  const sliderSalt = document.getElementById("saltPct");
+  if (sliderSalt) {
+    sliderSalt.addEventListener("input", syncSaltRiskBadge);
+  }
+
+  const lockBtn = document.getElementById("toggleCookingLockBtn");
+  if (lockBtn) {
+    lockBtn.addEventListener("click", () => {
+      const locked = document.body.classList.toggle("cooking-locked");
+      lockBtn.innerText = locked ? "🔒 ロック中（タップで解除）" : "🔓 ロック解除中";
+      lockBtn.style.background = locked ? "#8c5327" : "#fff";
+      lockBtn.style.color = locked ? "#fff" : "#8c5327";
+    });
+  }
+
+  const addLogBtn = document.getElementById("addMisoLogBtn");
+  if (addLogBtn) {
+    addLogBtn.addEventListener("click", () => {
+      const store = loadMisoLogStore();
+      const recipe = captureCurrentRecipe();
+      const titleInput = document.getElementById("newLogTitle");
+      const kojiNames = { rice: "米味噌", barley: "麦味噌", soy: "豆味噌", blend: "合わせ味噌" };
+      const defaultTitle = `${recipe.startDate} 仕込み（${kojiNames[recipe.kojiType] || "手前味噌"}）`;
+      const title = (titleInput && titleInput.value.trim()) ? titleInput.value.trim() : defaultTitle;
+
+      store.logs.unshift({
+        id: "log_" + Date.now(),
+        title,
+        recipe,
+        openDate: "",
+        evalType: null,
+        snapshot: null
+      });
+      if (titleInput) titleInput.value = "";
+      saveMisoLogStore(store);
+      renderMisoLogs();
+    });
+  }
+
+  const clearBtn = document.getElementById("clearMyThresholdBtn");
+  if (clearBtn) {
+    clearBtn.addEventListener("click", () => {
+      const store = loadMisoLogStore();
+      store.myThreshold.enabled = false;
+      saveMisoLogStore(store);
+      renderMisoLogs();
+    });
+  }
+
+  const exportBtn = document.getElementById("exportLogsJsonBtn");
+  if (exportBtn) {
+    exportBtn.addEventListener("click", () => {
+      const store = loadMisoLogStore();
+      const blob = new Blob([JSON.stringify(store, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `temaemiso_logs_${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+  }
+
+  const importInput = document.getElementById("importLogsJsonInput");
+  if (importInput) {
+    importInput.addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (parsed && Array.isArray(parsed.logs)) {
+            saveMisoLogStore(parsed);
+            renderMisoLogs();
+            alert("バックアップを復元しました！");
+          }
+        } catch (err) {
+          alert("JSONファイルの読み込みに失敗しました。");
+        }
+      };
+      reader.readAsText(file);
+    });
+  }
+
+  ["startDate", "weatherStation", "tempOffset", "kojiType", "kojiRatio", "saltPct", "waterPct", "localPresetSelect"].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.addEventListener("input", updateMyThresholdPredictionOnKPI);
+      el.addEventListener("change", updateMyThresholdPredictionOnKPI);
+    }
+  });
+
+  renderMisoLogs();
+});
+</script>
+
+<script id="miso-default-collapsed-script">
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll("details.accordion-panel").forEach((panel) => {
+    panel.open = false;
+  });
+});
+</script>
+
+<script id="miso-hover-tip-script">
+function adjustTipPosition(wrap) {
+  const bubble = wrap.querySelector(".miso-tip-bubble");
+  if (!bubble) return;
+  wrap.classList.remove("align-right");
+  const rect = wrap.getBoundingClientRect();
+  if (rect.left + 275 > window.innerWidth) {
+    wrap.classList.add("align-right");
+  }
+}
+
+document.addEventListener("mouseover", (e) => {
+  const wrap = e.target.closest(".miso-tip-wrap");
+  if (wrap) adjustTipPosition(wrap);
+});
+
+document.addEventListener("click", (e) => {
+  const wrap = e.target.closest(".miso-tip-wrap");
+  document.querySelectorAll(".miso-tip-wrap.is-open").forEach((el) => {
+    if (el !== wrap) el.classList.remove("is-open");
+  });
+  if (wrap) {
+    e.stopPropagation();
+    adjustTipPosition(wrap);
+    wrap.classList.toggle("is-open");
+  }
+});
+</script>
 </body>
 </html>
