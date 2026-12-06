@@ -356,6 +356,14 @@
       </div>
 
       <div class="canvas-wrapper">
+        <span class="chart-tap-hint">💡 グラフをタップで線の説明</span>
+        <div class="chart-legend-popover" id="chartLegendPopover" role="dialog" aria-label="グラフ線の凡例">
+          <div class="popover-header">
+            <span class="popover-title" id="chartLegendPopoverTitle">📊 グラフの線の見方</span>
+            <button type="button" class="popover-close" aria-label="凡例を閉じる">× 閉じる</button>
+          </div>
+          <div class="popover-items" id="chartLegendPopoverBody"></div>
+        </div>
         <canvas id="simCanvas"></canvas>
       </div>
       <div class="legend" id="chartLegend"></div>

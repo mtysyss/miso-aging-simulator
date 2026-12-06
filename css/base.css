@@ -2,8 +2,6 @@
 
 /* Build Baseline: 2026-12-06 15:17 JST (baseline: latest261206) */
 
-
-
 :root {
     --primary: #8c5327;
     --primary-light: #a86836;
@@ -387,65 +385,6 @@ header.miso-warm-header .acc-ctrl-btn.is-all-open {
 
 .miso-tip-bottom-row .miso-tip-wrap { margin-left: 0 !important; }
 
-/* グラフ右上の操作ヒントバッジ */
-  .chart-tap-hint {
-    position: absolute;
-    top: 8px;
-    right: 8px;
-    z-index: 15;
-    background: rgba(251, 248, 243, 0.94);
-    color: #8c5327;
-    border: 1px solid #d6c7b2;
-    border-radius: 99px;
-    padding: 3px 10px;
-    font-size: 0.72rem;
-    font-weight: 800;
-    pointer-events: none;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
-    transition: opacity 0.2s ease;
-  }
-
-.popover-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px dashed #e6dfd5;
-    padding-bottom: 6px;
-    margin-bottom: 8px;
-  }
-
-.popover-title {
-    font-size: 0.82rem;
-    font-weight: 800;
-    color: #8c5327;
-  }
-
-.popover-close {
-    background: #faf6f0;
-    border: 1px solid #d6c7b2;
-    color: #6b533d;
-    border-radius: 99px;
-    font-size: 0.72rem;
-    font-weight: bold;
-    padding: 2px 9px;
-    cursor: pointer;
-  }
-
-.popover-items {
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-    font-size: 0.82rem;
-    color: #3d3126;
-  }
-
-.popover-item {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    line-height: 1.35;
-  }
-
 .popover-line-swatch {
     width: 20px;
     height: 5px;
@@ -754,3 +693,61 @@ details.accordion-panel.sec-result > summary.accordion-header::after {
 .miso-back-to-top:active {
     transform: scale(0.94);
   }
+
+/* === MOBILE UNIFIED POPUP & BACKDROP (PHASE 4 P0) === */
+.miso-popup-backdrop {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .miso-popup-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 195;
+    background: rgba(45, 34, 24, 0.36);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.18s ease, visibility 0.18s ease;
+  }
+  .miso-popup-backdrop.is-active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  /* スマホ幅では ⓘ 吹き出しもアイコン位置に依存せず画面中央揃えで表示 */
+  .miso-tip-bubble {
+    position: fixed !important;
+    top: 50% !important;
+    left: 50% !important;
+    right: auto !important;
+    bottom: auto !important;
+    transform: translate(-50%, -48%) scale(0.97) !important;
+    width: calc(100vw - 32px) !important;
+    max-width: 350px !important;
+    max-height: 75vh;
+    overflow-y: auto;
+    z-index: 210 !important;
+    padding: 14px 16px !important;
+    font-size: 0.84rem !important;
+    line-height: 1.6 !important;
+    border-width: 2px !important;
+    border-radius: 14px !important;
+    box-shadow: 0 12px 30px rgba(45, 34, 24, 0.28) !important;
+  }
+  .miso-tip-wrap.is-open .miso-tip-bubble {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    transform: translate(-50%, -50%) scale(1) !important;
+  }
+  /* スマホではホバー疑似状態だけで画面中央モーダルが誤発火しないよう制御 */
+  .miso-tip-wrap:not(.is-open):hover .miso-tip-bubble,
+  .miso-tip-wrap:not(.is-open):focus .miso-tip-bubble {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}

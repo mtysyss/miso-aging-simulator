@@ -1,4 +1,4 @@
-// [F-OUT-03, F-OUT-04, F-OUT-05] 4タブCanvasグラフ・タップ凡例吹き出し（隔離現状維持）・CSV出力
+// [F-OUT-03, F-OUT-04, F-OUT-05] 4タブCanvasグラフ・タップ凡例吹き出し・CSV出力
 import { seriesToCsv } from "../core/aging-engine.js";
 
 let activeTab = "taste";
@@ -6,6 +6,7 @@ let latestSeries = [];
 
 const TAB_CONFIGS = {
   taste: {
+    title: "① うま味・甘み（呈味成分）",
     lines: [
       { key: "score", label: "食べ頃総合スコア (%)", color: "#8c5327", scale: 1 },
       { key: "amino", label: "うま味・アミノ酸 (×50%)", color: "#d97706", scale: 50 },
@@ -13,6 +14,7 @@ const TAB_CONFIGS = {
     ],
   },
   color: {
+    title: "② 色調・香り・乳酸",
     lines: [
       { key: "Lstar", label: "明るさ L* (白→赤褐色)", color: "#7c2d12", scale: 1 },
       { key: "ethanol", label: "香り・アルコール (×35%)", color: "#2563eb", scale: 35 },
@@ -20,18 +22,50 @@ const TAB_CONFIGS = {
     ],
   },
   microbe: {
+    title: "③ 菌叢・pH推移",
     lines: [
       { key: "pH", label: "pH推移 (×12)", color: "#9333ea", scale: 12 },
       { key: "score", label: "熟成進行度 (%)", color: "#8c5327", scale: 1 },
     ],
   },
   temp: {
+    title: "④ 気温・有効積算温度",
     lines: [
       { key: "tAvg", label: "日平均気温 (℃ × 2.5)", color: "#dc2626", scale: 2.5 },
       { key: "cumTemp", label: "有効積算温度 (÷ 50)", color: "#0284c7", scale: 0.02 },
     ],
   },
 };
+
+function syncChartPopoverContent(cfg) {
+  const titleEl = document.getElementById("chartLegendPopoverTitle") || document.getElementById("popoverTabTitle");
+  if (titleEl && cfg.title) {
+    titleEl.textContent = `📊 ${cfg.title}`;
+  }
+
+  const popBody = document.getElementById("chartLegendPopoverBody") || document.getElementById("legendPopoverList");
+  if (popBody) {
+    popBody.innerHTML = cfg.lines
+      .map(
+        (l) =>
+          `<div class="popover-item">` +
+          `<span class="popover-line-swatch" style="background-color:${l.color};" aria-hidden="true"></span>` +
+          `<span>${l.label}</span>` +
+          `</div>`
+      )
+      .join("");
+  }
+
+  const legendEl = document.getElementById("chartLegend");
+  if (legendEl) {
+    legendEl.innerHTML = cfg.lines
+      .map(
+        (l) =>
+          `<span class="legend-item"><span class="legend-color" style="background:${l.color};"></span>${l.label}</span>`
+      )
+      .join("");
+  }
+}
 
 export function renderForecastChart(simResult) {
   if (simResult && Array.isArray(simResult.series)) {
@@ -55,7 +89,6 @@ export function renderForecastChart(simResult) {
   const plotW = w - pad.left - pad.right;
   const plotH = h - pad.top - pad.bottom;
 
-  // 背景グリッド
   ctx.strokeStyle = "#ede6dc";
   ctx.lineWidth = 1;
   ctx.fillStyle = "#7a6855";
@@ -87,7 +120,6 @@ export function renderForecastChart(simResult) {
     ctx.stroke();
   });
 
-  // X軸日数ラベル
   ctx.fillStyle = "#5c4633";
   [0, Math.floor((n - 1) / 2), n - 1].forEach((idx) => {
     const pt = latestSeries[idx];
@@ -96,26 +128,30 @@ export function renderForecastChart(simResult) {
     ctx.fillText(`${pt.day}日`, Math.max(pad.left, Math.min(w - 36, x - 10)), h - 8);
   });
 
-  // --------------------------------------------------------------------------
-  // [ISOLATED / DO NOT MODIFY IN STEP 3] F-OUT-03 & F-OUT-04 凡例・吹き出し描画
-  // ※ latest261206 (15:17) 時点の現状維持（後続タスクで個別修正予定）
-  // --------------------------------------------------------------------------
-  const legendEl = document.getElementById("chartLegend");
-  if (legendEl) {
-    legendEl.innerHTML = cfg.lines
-      .map((l) => `<span class="legend-item"><span class="legend-color" style="background:${l.color};"></span>${l.label}</span>`)
-      .join("");
-  }
-  const popBody = document.getElementById("chartLegendPopoverBody") || document.getElementById("legendPopoverList");
-  if (popBody) {
-    popBody.innerHTML = cfg.lines
-      .map((l) => `<div><span>■</span> ${l.label}</div>`)
-      .join("");
-  }
+  syncChartPopoverContent(cfg);
 }
 
 export function initForecastChart() {
-  // 4タブ切替
+  const wrapper = document.querySelector(".canvas-wrapper") || document.getElementById("simCanvas")?.parentElement;
+  const popover = document.querySelector(".chart-legend-popover") || document.getElementById("chartLegendPopover");
+
+  const setChartPopoverOpen = (open) => {
+    if (!popover) return;
+    if (open) {
+      // 他に開いている ⓘ 吹き出しがあれば先に閉じる
+      document.querySelectorAll(".miso-tip-wrap.is-open").forEach((el) => el.classList.remove("is-open"));
+      // スマホ幅では親の overflow/transform 干渉を避けるため body 直下へ配置
+      // DOM位置は移動せず、CSSの position: fixed で画面中央配置する
+    }
+    popover.classList.toggle("is-visible", open);
+    if (wrapper) wrapper.classList.toggle("legend-open", open);
+    const backdrop = document.getElementById("misoPopupBackdrop");
+    if (backdrop) {
+      const hasAnyTip = document.querySelector(".miso-tip-wrap.is-open") !== null;
+      backdrop.classList.toggle("is-active", open || hasAnyTip);
+    }
+  };
+
   document.querySelectorAll(".tab-btn[data-tab]").forEach((btn) => {
     btn.addEventListener("click", () => {
       activeTab = btn.getAttribute("data-tab") || "taste";
@@ -126,43 +162,32 @@ export function initForecastChart() {
     });
   });
 
-  // [ISOLATED] グラフタップ凡例吹き出し開閉（要素未存在時は自動生成して互換保証）
-  const wrapper = document.querySelector(".canvas-wrapper") || document.getElementById("simCanvas")?.parentElement;
-  let popover = document.querySelector(".chart-legend-popover") || document.getElementById("chartLegendPopover");
-  if (wrapper && !popover) {
-    wrapper.style.position = "relative";
-    popover = document.createElement("div");
-    popover.id = "chartLegendPopover";
-    popover.className = "chart-legend-popover";
-    popover.innerHTML = `
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px; font-weight:bold; color:#683b19;">
-        <span>📊 グラフの線の意味</span>
-        <button type="button" class="popover-close" style="border:none; background:transparent; font-size:1rem; cursor:pointer; color:#683b19;">×</button>
-      </div>
-      <div id="chartLegendPopoverBody"></div>
-    `;
-    wrapper.appendChild(popover);
-  }
   if (wrapper && popover) {
     wrapper.addEventListener("click", (e) => {
       if (e.target.closest(".popover-close")) return;
+      if (e.target.closest(".chart-legend-popover")) {
+        e.stopPropagation();
+        return;
+      }
       e.stopPropagation();
       const isVisible = popover.classList.contains("is-visible");
-      popover.classList.toggle("is-visible", !isVisible);
-      popover.style.display = !isVisible ? "block" : "none";
+      setChartPopoverOpen(!isVisible);
     });
   }
+
   document.querySelectorAll(".popover-close").forEach((closeBtn) => {
     closeBtn.addEventListener("click", (e) => {
       e.stopPropagation();
-      if (popover) {
-        popover.classList.remove("is-visible");
-        popover.style.display = "none";
-      }
+      setChartPopoverOpen(false);
     });
   });
 
-  // CSVエクスポート
+  document.addEventListener("click", (e) => {
+    if (!popover || !popover.classList.contains("is-visible")) return;
+    if (e.target.closest(".chart-legend-popover") || e.target.closest(".canvas-wrapper")) return;
+    setChartPopoverOpen(false);
+  });
+
   const exportCsvBtn = document.getElementById("exportCsvBtn");
   if (exportCsvBtn) {
     exportCsvBtn.addEventListener("click", () => {
