@@ -513,11 +513,32 @@ header.miso-warm-header .acc-ctrl-btn.is-all-open {
     text-align: left;
   }
 
+.miso-tip-close {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 24px;
+    height: 24px;
+    border-radius: 99px;
+    border: 1px solid #d6c7b2;
+    background: #faf6f0;
+    color: #6b533d;
+    font-size: 0.85rem;
+    font-weight: 800;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+  }
+
 .miso-tip-heading {
     display: block;
     font-weight: 800;
     font-size: 0.8rem;
     color: #8c5327;
+    padding-right: 26px;
     margin-bottom: 0.45em;
   }
 

@@ -73,33 +73,56 @@ export function initUiCommon(ctx = {}) {
     }
   };
 
-  document.querySelectorAll(".miso-tip-wrap").forEach((wrap) => {
-    wrap.addEventListener("mouseenter", () => {
-      if ((window.innerWidth || document.documentElement.clientWidth) > MOBILE_BREAKPOINT) {
-        adjustBubble(wrap);
-      }
+  const ensureTipCloseButtons = () => {
+    document.querySelectorAll(".miso-tip-bubble").forEach((bubble) => {
+      if (bubble.querySelector(".miso-tip-close")) return;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "miso-tip-close";
+      btn.setAttribute("aria-label", "吹き出しを閉じる");
+      btn.textContent = "×";
+      bubble.insertBefore(btn, bubble.firstChild);
     });
-    wrap.addEventListener("focusin", () => {
-      if ((window.innerWidth || document.documentElement.clientWidth) > MOBILE_BREAKPOINT) {
-        adjustBubble(wrap);
-      }
-    });
-    wrap.addEventListener("click", (e) => {
+  };
+  ensureTipCloseButtons();
+
+  document.addEventListener("mouseover", (e) => {
+    const wrap = e.target.closest(".miso-tip-wrap");
+    if (!wrap) return;
+    ensureTipCloseButtons();
+    if ((window.innerWidth || document.documentElement.clientWidth) > MOBILE_BREAKPOINT) {
+      adjustBubble(wrap);
+    }
+  });
+
+  document.addEventListener("click", (e) => {
+    const closeBtn = e.target.closest(".miso-tip-close");
+    if (closeBtn) {
       e.stopPropagation();
+      closeAllPopups();
+      return;
+    }
+
+    const wrap = e.target.closest(".miso-tip-wrap");
+    if (wrap) {
+      if (e.target.closest(".miso-tip-bubble")) {
+        e.stopPropagation();
+        return;
+      }
+      e.stopPropagation();
+      ensureTipCloseButtons();
       const isOpen = wrap.classList.contains("is-open");
       closeAllPopups();
-
       if (!isOpen) {
         lastOpenedAt = Date.now();
         wrap.classList.add("is-open");
         adjustBubble(wrap);
       }
       syncPopupBackdrop();
-    });
-  });
+      return;
+    }
 
-  document.addEventListener("click", (e) => {
-    if (e.target.closest(".miso-tip-bubble") || e.target.closest(".miso-tip-wrap")) return;
+    if (e.target.closest(".miso-tip-bubble")) return;
     document.querySelectorAll(".miso-tip-wrap.is-open").forEach((el) => el.classList.remove("is-open"));
     syncPopupBackdrop();
   });
@@ -146,6 +169,21 @@ export function initUiCommon(ctx = {}) {
       const url = new URL(window.location.href);
       url.searchParams.set("v", String(Date.now()));
       window.location.replace(url.toString());
+    });
+  }
+
+  // 5. 右下「トップへ戻る」浮動ボタン制御
+  const backToTopBtn = document.getElementById("misoBackToTopBtn");
+  if (backToTopBtn) {
+    const updateTopBtn = () => {
+      const y = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
+      backToTopBtn.classList.toggle("is-visible", y > 240);
+    };
+    window.addEventListener("scroll", updateTopBtn, { passive: true });
+    window.addEventListener("resize", updateTopBtn, { passive: true });
+    updateTopBtn();
+    backToTopBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
     });
   }
 }

@@ -105,7 +105,8 @@ export function renderPrepHelper(recipe) {
 
   const eqEl = document.getElementById("helperEquipmentInfo");
   if (eqEl) {
-    eqEl.textContent = `📦 容器目安：${Math.max(2, Math.ceil((totalFinishedG / 1000) * 1.35))}L以上 ／ 浸水用の水：約${soakWaterMl.toLocaleString()}ml ／ 重石目安：約${weightStoneKg}kg（※ラップ密着・密閉容器の場合は不要）`;
+    const stoneTip = `<span class="miso-tip-wrap" tabindex="0"><span class="miso-tip-trigger" aria-label="重石なしで作る条件（振り塩・酒粕）">i</span><span class="miso-tip-bubble" role="tooltip"><span class="miso-tip-heading">重石なしで作る条件（振り塩・酒粕）</span><span class="miso-tip-body">空気をしっかり抜いて表面の「振り塩」または「酒粕」を薄く敷き詰め、ラップ密着・密閉容器を使う場合は、重石なし（または軽め）でも仕込めます。</span></span></span>`;
+    eqEl.innerHTML = `📦 容器目安：${Math.max(2, Math.ceil((totalFinishedG / 1000) * 1.35))}L以上 ／ 浸水用の水：約${soakWaterMl.toLocaleString()}ml ／ 重石目安：約${weightStoneKg}kg ${stoneTip}`;
   }
 
   const schedEl = document.getElementById("helperScheduleBox");
