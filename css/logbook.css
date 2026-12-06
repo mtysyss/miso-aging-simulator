@@ -1,0 +1,37 @@
+/* [F-LOG-01..04] 仕込みノート・樽カード・評価ボタン・マイ基準・JSON入出力 */
+
+/* Build Baseline: 2026-12-06 15:17 JST (baseline: latest261206) */
+
+
+
+.log-card {
+    background: #fff;
+    border: 1.5px solid #e2d6c5;
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+  }
+
+.eval-btn-group {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+    margin-top: 6px;
+  }
+
+.eval-btn {
+    padding: 6px 4px;
+    border-radius: 8px;
+    border: 1px solid #d9b99b;
+    background: #faf6f0;
+    font-size: 0.74rem;
+    font-weight: bold;
+    color: #5c4633;
+    cursor: pointer;
+  }
+
+.eval-btn.selected {
+    background: #8c5327;
+    color: #fff;
+    border-color: #8c5327;
+  }

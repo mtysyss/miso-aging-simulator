@@ -1,0 +1,12 @@
+/* [F-HLP-01..04] 仕込みヘルパー・4モードタブ・計量カード・段取りチェック・ロック */
+
+/* Build Baseline: 2026-12-06 15:17 JST (baseline: latest261206) */
+
+
+
+body.cooking-locked input[type="range"],
+  body.cooking-locked select,
+  body.cooking-locked .step-adj-btn {
+    pointer-events: none !important;
+    opacity: 0.55;
+  }
