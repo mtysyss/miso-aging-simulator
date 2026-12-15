@@ -12,26 +12,747 @@
 <meta name="theme-color" content="#fbf8f3">
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<style>
+  :root {
+    --primary: #8c5327;
+    --primary-light: #a86836;
+    --bg-color: #fbf8f3;
+    --panel-bg: #ffffff;
+    --border: #e6dfd5;
+  }
+  * { box-sizing: border-box; }
+  body {
+    background-color: var(--bg-color);
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif;
+    color: #3d3126;
+    line-height: 1.6;
+    margin: 0;
+    padding-bottom: 40px;
+  }
+
+  /* 和風ナチュラルヘッダー */
+  header.miso-warm-header {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    padding: 20px 16px 18px;
+    color: #3d3126;
+    background-color: #fbf8f3;
+    background-image:
+      radial-gradient(circle at 92% 14%, rgba(226, 198, 166, 0.35) 0%, transparent 45%),
+      url('data:image/svg+xml;utf8,<svg width="48" height="48" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke="%23e8dec8" stroke-width="0.9" fill="none" opacity="0.65"><path d="M24 0v48M0 24h48M0 0l48 48M48 0L0 48"/><path d="M24 0L12 24l12 24 12-24zM0 24l24-12 24 12-24 12z"/></g></svg>');
+    border-bottom: 2px solid #e6dfd5;
+    box-shadow: 0 3px 10px rgba(140, 83, 39, 0.06);
+  }
+  header.miso-warm-header .header-main {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  header.miso-warm-header .header-title {
+    margin: 0;
+    font-size: 1.2rem;
+    line-height: 1.45;
+    font-weight: 800;
+    color: #3d3126;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  header.miso-warm-header .title-badge {
+    display: inline-block;
+    background: #8c5327;
+    color: #ffffff;
+    padding: 3px 14px;
+    border-radius: 99px;
+    font-size: 1.02rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    box-shadow: 0 2px 5px rgba(140, 83, 39, 0.22);
+  }
+  header.miso-warm-header .header-lead {
+    margin: 2px 0 0;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #5c4633;
+  }
+  header.miso-warm-header .header-features {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-top: 2px;
+  }
+  header.miso-warm-header .feature-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #6b533d;
+    background: rgba(255, 255, 255, 0.88);
+    border: 1px solid #e6dfd5;
+    border-radius: 8px;
+    padding: 4px 10px;
+    width: fit-content;
+  }
+  header.miso-warm-header .accordion-global-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: 2px;
+  }
+  header.miso-warm-header .acc-ctrl-btn {
+    flex: 1 1 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 42px;
+    padding: 8px 14px;
+    border-radius: 99px;
+    border: 1.5px solid #8c5327;
+    background: #ffffff;
+    color: #8c5327;
+    font-size: 0.88rem;
+    font-weight: 800;
+    cursor: pointer;
+    text-decoration: none;
+    box-shadow: 0 2px 6px rgba(140, 83, 39, 0.1);
+  }
+  header.miso-warm-header .acc-ctrl-btn:active {
+    transform: scale(0.97);
+    background: #f5ece0;
+  }
+  @media (min-width: 640px) {
+    header.miso-warm-header {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 24px;
+    }
+    header.miso-warm-header .accordion-global-controls {
+      flex-direction: column;
+      min-width: 148px;
+    }
+    header.miso-warm-header .acc-ctrl-btn { width: 100%; }
+  }
+
+  /* メインコンテナ＆アコーディオン */
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  details.accordion-panel {
+    background: var(--panel-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    margin-bottom: 4px;
+    box-shadow: 0 4px 12px rgba(140, 83, 39, 0.06);
+    overflow: hidden;
+  }
+  summary.accordion-header {
+    list-style: none;
+    cursor: pointer;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #fff;
+    user-select: none;
+  }
+  summary.accordion-header::-webkit-details-marker { display: none; }
+  summary.accordion-header h2 {
+    margin: 0;
+    font-size: 1.05rem;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    flex: 1;
+  }
+  summary.accordion-header::after {
+    content: "▼";
+    font-size: 0.8rem;
+    color: var(--primary);
+    background: #faf6f0;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-left: 10px;
+    transition: transform 0.25s ease;
+  }
+  details.accordion-panel[open] > summary.accordion-header {
+    border-bottom: 2px dashed #efe8dd;
+  }
+  details.accordion-panel[open] > summary.accordion-header::after {
+    transform: rotate(180deg);
+  }
+  .accordion-body { padding: 16px; }
+
+  /* スライダー＆入力UI */
+  .control-group {
+    background: #faf6f0;
+    padding: 12px 14px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    border: 1px solid #efe8dd;
+  }
+  .control-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.92rem;
+    font-weight: bold;
+    margin-bottom: 4px;
+  }
+  .control-val {
+    background: #fff;
+    color: var(--primary);
+    font-family: monospace;
+    padding: 2px 10px;
+    border-radius: 99px;
+    border: 1px solid #e0d5c5;
+    font-size: 0.95rem;
+  }
+  input[type="range"] {
+    width: 100%;
+    height: 36px;
+    margin: 6px 0 2px;
+    -webkit-appearance: none;
+    background: transparent;
+    cursor: pointer;
+  }
+  input[type="range"]::-webkit-slider-runnable-track {
+    height: 8px;
+    background: #e2d6c5;
+    border-radius: 99px;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--primary);
+    border: 3px solid #fff;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+    margin-top: -9px;
+  }
+  select, input[type="date"], textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 10px;
+    border: 1px solid #d6cbbd;
+    border-radius: 10px;
+    font-size: 16px;
+    background: #fff;
+    color: #3d3126;
+  }
+
+  /* 理論カード */
+  .theory-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 12px;
+  }
+  .theory-card {
+    background: #faf8f5;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+  }
+  .theory-card h3 {
+    margin: 0 0 8px 0;
+    font-size: 0.88rem;
+    color: var(--primary);
+  }
+  .radio-option {
+    display: block;
+    font-size: 0.82rem;
+    margin-bottom: 8px;
+    cursor: pointer;
+  }
+  .radio-option input {
+    margin-right: 6px;
+    accent-color: var(--primary);
+  }
+
+  /* 結果カード＆アラート */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .kpi-card {
+    background: #faf8f5;
+    border-left: 5px solid var(--primary);
+    padding: 12px;
+    border-radius: 12px;
+  }
+  .kpi-title { font-size: 0.78rem; font-weight: bold; color: #666; }
+  .kpi-value { font-size: 1.35rem; font-weight: bold; margin: 2px 0; color: var(--primary); }
+  .kpi-sub { font-size: 0.75rem; color: #555; }
+  .miso-swatch {
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    vertical-align: middle;
+    border: 1px solid rgba(0,0,0,0.2);
+    margin-left: 4px;
+  }
+  .alert-box {
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    margin-bottom: 14px;
+    font-weight: bold;
+    line-height: 1.5;
+  }
+  .alert-safe { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
+  .alert-warn { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+  .alert-danger { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+
+  /* タブ・グラフ・ボタン */
+  .tabs {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    gap: 8px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    flex: 0 0 auto;
+    padding: 10px 16px;
+    border: 1px solid var(--border);
+    background: #f9f9f9;
+    border-radius: 99px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: bold;
+    color: #555;
+    min-height: 42px;
+  }
+  .tab-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .canvas-wrapper {
+    position: relative;
+    width: 100%;
+    height: 300px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+  canvas { width: 100%; height: 100%; display: block; }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 0.78rem;
+    margin-top: 8px;
+    color: #555;
+  }
+  .btn-small {
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 16px;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  /* 免責事項フッター */
+  footer.miso-disclaimer-footer {
+    max-width: 960px;
+    margin: 24px auto 12px;
+    padding: 0 12px;
+  }
+  footer.miso-disclaimer-footer .disclaimer-inner {
+    background-color: #f5efe6;
+    border: 1px solid #e2d6c5;
+    border-radius: 14px;
+    padding: 16px 18px;
+    color: #5c4633;
+    font-size: 0.78rem;
+    line-height: 1.65;
+  }
+  footer.miso-disclaimer-footer .disclaimer-title {
+    margin: 0 0 8px;
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: #8c5327;
+  }
+  footer.miso-disclaimer-footer .disclaimer-list {
+    margin: 0;
+    padding-left: 1.2em;
+  }
+  footer.miso-disclaimer-footer .disclaimer-list li { margin-bottom: 4px; }
+  footer.miso-disclaimer-footer .disclaimer-meta {
+    margin: 10px 0 0;
+    padding-top: 8px;
+    border-top: 1px dashed #d8cab6;
+    font-size: 0.72rem;
+    color: #7a634e;
+    text-align: center;
+  }
+
+  header.miso-warm-header .acc-ctrl-btn.is-all-open {
+    background: #8c5327 !important;
+    color: #ffffff !important;
+  }
+
+  .panel-body { padding: 16px !important; }
+
+/* Zスケール階層: 解説吹き出し(2600+) > モーダル/背景(2350-2400) > 浮動アシスタント(2100-2200) */
+#seq4FloatingVoiceModal,
+#rxLocalVoiceModal {
+  z-index: 2150 !important;
+}
+
+#rxLocalSettingsModal,
+#appSettingsModal {
+  z-index: 2380 !important;
+}
+
+.chart-legend-popover.is-visible {
+  z-index: 2600 !important;
+}
+
+@media (max-width: 640px) {
+  html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+}
+</style>
+
+<style id="miso-chart-legend-popover-style">
+  .canvas-wrapper {
+    position: relative !important;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* グラフ右上の操作ヒントバッジ */
+  .chart-tap-hint {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 15;
+    background: rgba(251, 248, 243, 0.94);
+    color: #8c5327;
+    border: 1px solid #d6c7b2;
+    border-radius: 99px;
+    padding: 3px 10px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    pointer-events: none;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    transition: opacity 0.2s ease;
+  }
+  .canvas-wrapper.legend-open .chart-tap-hint {
+    opacity: 0;
+  }
+
+  /* グラフタップ時に表示される凡例吹き出し */
+  .chart-legend-popover {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-6px);
+    width: calc(100% - 20px);
+    max-width: 360px;
+    z-index: 30;
+    background: rgba(255, 255, 255, 0.98);
+    border: 2px solid #8c5327;
+    border-radius: 14px;
+    padding: 12px 14px;
+    box-shadow: 0 10px 28px rgba(61, 49, 38, 0.25);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
+  }
+  .chart-legend-popover.is-visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateX(-50%) translateY(0);
+  }
+  /* 吹き出しの下向き三角しっぽ */
+  .chart-legend-popover::after {
+    content: "";
+    position: absolute;
+    bottom: -9px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 9px 9px 0;
+    border-style: solid;
+    border-color: #8c5327 transparent transparent transparent;
+  }
+
+  .popover-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px dashed #e6dfd5;
+    padding-bottom: 6px;
+    margin-bottom: 8px;
+  }
+  .popover-title {
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: #8c5327;
+  }
+  .popover-close {
+    background: #faf6f0;
+    border: 1px solid #d6c7b2;
+    color: #6b533d;
+    border-radius: 99px;
+    font-size: 0.72rem;
+    font-weight: bold;
+    padding: 2px 9px;
+    cursor: pointer;
+  }
+
+  .popover-items {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-size: 0.82rem;
+    color: #3d3126;
+  }
+  .popover-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    line-height: 1.35;
+  }
+  .popover-line-swatch {
+    width: 20px;
+    height: 5px;
+    border-radius: 3px;
+    flex-shrink: 0;
+    display: inline-block;
+  }
+</style>
+
+
+<style id="miso-final-ux-style">
+  .slider-step-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 4px;
+  }
+  .step-adj-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1.5px solid #c9b59c;
+    background: #fff;
+    color: #8c5327;
+    font-size: 1.1rem;
+    font-weight: 800;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .step-adj-btn:active {
+    background: #f3e8d8;
+    transform: scale(0.94);
+  }
+  .slider-track-wrap {
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .slider-track-wrap input[type="range"] {
+    width: 100%;
+    margin: 0;
+    position: relative;
+    z-index: 2;
+  }
+  .slider-ticks {
+    position: relative;
+    height: 8px;
+    margin: 2px 9px 0;
+    pointer-events: none;
+  }
+  .slider-tick-mark {
+    position: absolute;
+    top: 0;
+    width: 1.5px;
+    height: 5px;
+    background: #cbb8a2;
+    transform: translateX(-50%);
+  }
+  .slider-tick-mark.major {
+    width: 2px;
+    height: 8px;
+    background: #8c5327;
+  }
+  .control-val.warn-low-salt {
+    background: #fef2f2 !important;
+    color: #b91c1c !important;
+    border: 1px solid #fca5a5;
+    padding: 1px 8px;
+    border-radius: 99px;
+  }
+  body.cooking-locked input[type="range"],
+  body.cooking-locked select,
+  body.cooking-locked .step-adj-btn {
+    pointer-events: none !important;
+    opacity: 0.55;
+  }
+  .log-card {
+    background: #fff;
+    border: 1.5px solid #e2d6c5;
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+  }
+  .log-badge {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 99px;
+  }
+  .log-badge.perfect { background: #dcfce7; color: #166534; }
+  .log-badge.young   { background: #fef9c3; color: #854d0e; }
+  .log-badge.aged    { background: #ffedd5; color: #9a3412; }
+  .eval-btn-group {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+    margin-top: 6px;
+  }
+  .eval-btn {
+    padding: 6px 4px;
+    border-radius: 8px;
+    border: 1px solid #d9b99b;
+    background: #faf6f0;
+    font-size: 0.74rem;
+    font-weight: bold;
+    color: #5c4633;
+    cursor: pointer;
+  }
+  .eval-btn.selected {
+    background: #8c5327;
+    color: #fff;
+    border-color: #8c5327;
+  }
+</style>
 
 
 
 
+<style id="miso-pastel-sections-style">
+  .role-legend-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+    padding: 2px 4px 4px;
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+  .role-legend-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: 99px;
+    border: 1px solid rgba(0,0,0,0.08);
+  }
+  .role-legend-chip.basic  { background: #fdf5ea; color: #8c5327; border-color: #e6c9a8; }
+  .role-legend-chip.theory { background: #eef6f8; color: #2f6673; border-color: #b8d8e0; }
+  .role-legend-chip.result { background: #eff7ee; color: #386634; border-color: #bdd9b8; }
 
+  /* 1. 一般・かんたん基本（パステルアプリコット） */
+  details.accordion-panel.sec-basic {
+    border-color: #e6cfb6;
+    border-left: 6px solid #d48344;
+  }
+  details.accordion-panel.sec-basic > summary.accordion-header {
+    background: #fdf6ed;
+  }
 
+  /* 2. こだわり・理論（パステルあさぎブルー） */
+  details.accordion-panel.sec-theory {
+    border-color: #c2dce3;
+    border-left: 6px solid #4a8999;
+  }
+  details.accordion-panel.sec-theory > summary.accordion-header {
+    background: #f0f7f9;
+  }
+  details.accordion-panel.sec-theory > summary.accordion-header h2 {
+    color: #2c5f6b;
+  }
+  details.accordion-panel.sec-theory > summary.accordion-header::after {
+    color: #2c5f6b;
+    background: #e1eff3;
+  }
 
+  /* 3. 予測結果・マイ記録（パステル若草グリーン） */
+  details.accordion-panel.sec-result {
+    border-color: #c5dec0;
+    border-left: 6px solid #588b52;
+  }
+  details.accordion-panel.sec-result > summary.accordion-header {
+    background: #f1f8f0;
+  }
+  details.accordion-panel.sec-result > summary.accordion-header h2 {
+    color: #34612f;
+  }
+  details.accordion-panel.sec-result > summary.accordion-header::after {
+    color: #34612f;
+    background: #e2f0e0;
+  }
 
+  /* 見出し右側の役割ピルバッジ */
+  .sec-role-tag {
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 99px;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+  .sec-basic .sec-role-tag  { background: #f7e4cd; color: #7d461d; }
+  .sec-theory .sec-role-tag { background: #d7ecf1; color: #265661; }
+  .sec-result .sec-role-tag { background: #daeed7; color: #2d5729; }
+</style>
 
-
-
-
-
-  <meta name="app-build-timestamp" content="2026-12-06 15:17 JST (baseline: latest261206)">
-  <!-- Build Baseline: 2026-12-06 15:17 JST (baseline: latest261206) -->
-  <link rel="stylesheet" href="css/base.css?v=20261206c">
-  <link rel="stylesheet" href="css/controls.css?v=20261206c">
-  <link rel="stylesheet" href="css/helper.css?v=20261206c">
-  <link rel="stylesheet" href="css/forecast.css?v=20261206c">
-  <link rel="stylesheet" href="css/logbook.css?v=20261206c">
 </head>
 <body>
 
@@ -62,6 +783,9 @@
       </svg>
       <span id="labelToggleAll">全部開く</span>
     </button>
+    <span id="currentExpLevelBadge" class="exp-level-badge" style="display:inline-block; background:#f3e8d8; color:#5c3a21; border:1px solid #d4b895; border-radius:999px; padding:4px 10px; font-size:0.78rem; font-weight:700;">Lv.1 初めて</span>
+    <button type="button" id="openAppSettingsBtn" class="acc-ctrl-btn" onclick="window.openAppSettingsModal && window.openAppSettingsModal()"><span>⚙️ アプリ利用設定</span></button>
+    <button type="button" id="floatingVoiceTriggerBtn" class="acc-ctrl-btn" onclick="window.openVoiceHelper && window.openVoiceHelper({ scope: 'logbook', logIdx: 0, phase: 'work' })"><span>🎙️ 音声入力</span></button>
   </div>
 </header>
 
@@ -256,9 +980,9 @@
       <div style="display:flex; gap:8px; align-items:center;">
         <input type="number" id="helperDrySoyG" min="100" max="20000" step="100" value="1000" style="width:120px; padding:6px 8px; border-radius:8px; border:1px solid #ccc; font-size:0.95rem; font-weight:bold;">
         <span style="font-size:0.85rem; font-weight:bold;">g</span>
-        <button type="button" class="btn-small">500g</button>
-        <button type="button" class="btn-small">1kg</button>
-        <button type="button" class="btn-small">2kg</button>
+        <button type="button" class="btn-small" onclick="document.getElementById('helperDrySoyG').value=500; updatePrepHelper();">500g</button>
+        <button type="button" class="btn-small" onclick="document.getElementById('helperDrySoyG').value=1000; updatePrepHelper();">1kg</button>
+        <button type="button" class="btn-small" onclick="document.getElementById('helperDrySoyG').value=2000; updatePrepHelper();">2kg</button>
       </div>
     </div>
 
@@ -356,14 +1080,6 @@
       </div>
 
       <div class="canvas-wrapper">
-        <span class="chart-tap-hint">💡 グラフをタップで線の説明</span>
-        <div class="chart-legend-popover" id="chartLegendPopover" role="dialog" aria-label="グラフ線の凡例">
-          <div class="popover-header">
-            <span class="popover-title" id="chartLegendPopoverTitle">📊 グラフの線の見方</span>
-            <button type="button" class="popover-close" aria-label="凡例を閉じる">× 閉じる</button>
-          </div>
-          <div class="popover-items" id="chartLegendPopoverBody"></div>
-        </div>
         <canvas id="simCanvas"></canvas>
       </div>
       <div class="legend" id="chartLegend"></div>
@@ -398,6 +1114,7 @@
       <div style="font-size:0.82rem; font-weight:bold; color:#5c4633; margin-bottom:6px;">📝 現在のレシピ・仕込み日をノートに記録</div>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
         <input type="text" id="newLogTitle" placeholder="樽のメモ（例：2026年2月 信州風ホーロー樽）" style="flex:1; min-width:180px; padding:7px 10px; border-radius:8px; border:1px solid #ccc; font-size:0.84rem;">
+        <button type="button" id="seq4LogbookVoiceBtn" onclick="window.openVoiceHelper && window.openVoiceHelper({ scope: 'logbook', logIdx: 0, phase: 'work' })" style="background:#2c6674; color:#fff; border:none; border-radius:8px; padding:8px 12px; font-size:0.82rem; font-weight:700; cursor:pointer;">🎙️ 音声で作業記録</button>
         <button type="button" id="addMisoLogBtn" style="width:138px; background:#8c5327; color:#fff; border:none; padding:8px 0; border-radius:8px; font-weight:bold; font-size:0.82rem; cursor:pointer; text-align:center; white-space:nowrap; flex-shrink:0;">＋ 仕込みを登録</button>
       </div>
     </div>
@@ -473,17 +1190,2057 @@
   </div>
 </footer>
 
+<script>
+// 気象台月別平年値データ [平均, 最高, 最低] (1月〜12月)
+const STATION_DATA = {
+  osaka: [
+    [6.2, 9.7, 3.0], [6.6, 10.5, 3.2], [9.9, 14.2, 6.0], [15.2, 19.9, 10.9],
+    [20.1, 24.9, 15.8], [23.6, 28.0, 20.1], [27.7, 32.1, 24.4], [29.0, 33.7, 25.4],
+    [25.2, 29.5, 21.7], [19.5, 23.8, 15.8], [13.8, 17.9, 10.1], [8.6, 12.3, 5.2]
+  ],
+  tokyo: [
+    [5.4, 9.8, 1.2], [6.1, 10.7, 1.9], [9.4, 14.1, 4.9], [14.3, 19.1, 9.7],
+    [18.9, 23.6, 14.6], [21.9, 26.1, 18.4], [25.7, 30.1, 22.3], [26.9, 31.3, 23.5],
+    [23.3, 27.3, 19.9], [18.0, 21.9, 14.5], [12.5, 16.7, 8.6], [7.7, 12.0, 3.6]
+  ],
+  nagano: [
+    [-0.6, 3.8, -4.4], [0.1, 5.0, -4.1], [4.1, 9.7, -0.8], [10.5, 16.9, 4.6],
+    [16.3, 22.7, 10.4], [20.1, 25.8, 15.4], [24.1, 29.5, 19.9], [25.2, 31.0, 20.7],
+    [20.7, 25.9, 16.5], [14.1, 19.3, 9.6], [7.7, 12.9, 3.1], [2.1, 6.7, -1.9]
+  ],
+  sapporo: [
+    [-3.2, -0.4, -6.4], [-2.7, 0.4, -6.2], [1.1, 4.5, -2.4], [7.3, 11.7, 3.2],
+    [13.0, 17.9, 8.6], [17.0, 21.7, 13.0], [21.1, 25.4, 17.5], [22.3, 26.6, 18.8],
+    [18.6, 23.1, 14.5], [12.1, 16.6, 7.8], [5.2, 8.9, 1.5], [-0.9, 2.1, -4.1]
+  ],
+  fukuoka: [
+    [6.8, 10.2, 3.7], [7.5, 11.4, 4.1], [10.6, 14.8, 6.8], [15.3, 19.8, 11.1],
+    [19.8, 24.4, 15.7], [23.1, 27.3, 19.8], [27.3, 31.4, 24.1], [28.3, 32.7, 24.9],
+    [24.6, 28.8, 21.1], [19.3, 23.6, 15.4], [14.0, 18.0, 10.2], [9.0, 12.6, 5.6]
+  ]
+};
+
+let customWeatherRows = [];
+let currentTab = 'taste';
+let simResults = null;
+
+function mulberry32(a) {
+  return function() {
+    var t = a += 0x6D2B79F5;
+    t = Math.imul(t ^ t >>> 15, t | 1);
+    t ^= t + Math.imul(t ^ t >>> 7, t | 61);
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+
+function getParams() {
+  const station = document.getElementById('weatherStation').value;
+  const startDate = new Date(document.getElementById('startDate').value || '2026-02-01');
+  const simDays = parseInt(document.getElementById('simDays').value);
+  const tempOffset = parseFloat(document.getElementById('tempOffset').value);
+  const noiseLevel = parseFloat(document.getElementById('noiseLevel').value);
+
+  const kojiRatio = parseFloat(document.getElementById('kojiRatio').value);
+  const saltPct = parseFloat(document.getElementById('saltPct').value);
+  const waterPct = parseFloat(document.getElementById('waterPct').value);
+  const crushLevel = parseInt(document.getElementById('crushLevel').value);
+  const turnDay = parseInt(document.getElementById('turnDay').value);
+  const starterLevel = parseInt(document.getElementById('starterLevel').value);
+
+  const kineticsModel = document.querySelector('input[name="kineticsModel"]:checked').value;
+  const enzymeModel = document.querySelector('input[name="enzymeModel"]:checked').value;
+  const spaceModel = document.querySelector('input[name="spaceModel"]:checked').value;
+
+  document.getElementById('val-days').textContent = `${simDays}日`;
+  document.getElementById('val-tempOffset').textContent = `${tempOffset >= 0 ? '+' : ''}${tempOffset.toFixed(1)} ℃`;
+  document.getElementById('val-noise').textContent = `±${noiseLevel.toFixed(1)} ℃`;
+  document.getElementById('val-koji').textContent = `${kojiRatio} 割`;
+  document.getElementById('val-salt').textContent = `${saltPct.toFixed(1)} %`;
+  document.getElementById('val-water').textContent = `${waterPct.toFixed(1)} %`;
+  const crushLabels = ["1:粗潰し(粒大)", "2:やや粗め", "3:中粒(標準)", "4:細かめ", "5:ペースト状"];
+  document.getElementById('val-crush').textContent = crushLabels[crushLevel - 1];
+  document.getElementById('val-turn').textContent = turnDay === 0 ? "実施なし" : `${turnDay} 日目`;
+  const starterLabels = ["なし（麹のみ）", "あり（種味噌）", "あり（味噌用酵母）"];
+  document.getElementById('val-starter').textContent = starterLabels[starterLevel];
+
+  const waterSalt = (saltPct / (waterPct + saltPct)) * 100;
+  const kTypeTmp = document.getElementById('kojiType')?.value || 'rice';
+  const awOff = (typeof KOJI_PROFILES !== 'undefined' && KOJI_PROFILES[kTypeTmp]) ? KOJI_PROFILES[kTypeTmp].awOffset : 0;
+  const aw = Math.max(0.70, Math.min(0.98, 1.0 - 0.0056 * waterSalt - 0.0012 * kojiRatio + awOff));
+  document.getElementById('waterSaltDisplay').textContent = `対水食塩濃度: ${waterSalt.toFixed(1)}% / 初期水分活性 Aw: ${aw.toFixed(3)}`;
+
+  return {
+    station, startDate, simDays, tempOffset, noiseLevel,
+    kojiRatio, saltPct, waterPct, waterSalt, aw, crushLevel, turnDay, starterLevel,
+    kineticsModel, enzymeModel, spaceModel
+  };
+}
+
+function generateDailyWeather(p) {
+  const rand = mulberry32(42);
+  const weather = [];
+  for (let d = 0; d <= p.simDays; d++) {
+    const curDate = new Date(p.startDate.getTime() + d * 86400000);
+    let tAvg, tMax, tMin;
+
+    if (p.station === 'custom' && customWeatherRows.length > 0) {
+      const row = customWeatherRows[d % customWeatherRows.length];
+      tAvg = row.avg + p.tempOffset;
+      tMax = row.max + p.tempOffset;
+      tMin = row.min + p.tempOffset;
+    } else {
+      const table = STATION_DATA[p.station === 'custom' ? 'osaka' : p.station];
+      const m = curDate.getMonth();
+      const nextM = (m + 1) % 12;
+      const dayRatio = (curDate.getDate() - 1) / 30;
+      const baseAvg = table[m][0] * (1 - dayRatio) + table[nextM][0] * dayRatio;
+      const baseMax = table[m][1] * (1 - dayRatio) + table[nextM][1] * dayRatio;
+      const baseMin = table[m][2] * (1 - dayRatio) + table[nextM][2] * dayRatio;
+
+      const noise = (rand() - 0.5) * 2 * p.noiseLevel;
+      tAvg = baseAvg + p.tempOffset + noise;
+      tMax = baseMax + p.tempOffset + noise + (rand() * 1.2);
+      tMin = baseMin + p.tempOffset + noise - (rand() * 1.2);
+    }
+    weather.push({ day: d, date: curDate, tAvg, tMax, tMin });
+  }
+  return weather;
+}
+
+/* === MODULE: PHASE 1 & 2 DATA SCHEMA & KOJI PROFILES === */
+const LOGS_STORAGE_KEY = "pcc_miso_logs_v1";
+function loadMisoLogStore() {
+  try {
+    const raw = localStorage.getItem(LOGS_STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return {
+    logs: [],
+    myThreshold: { enabled: false, score: null, amino: null, cumTemp: null, sourceLogId: null }
+  };
+}
+function saveMisoLogStore(store) {
+  try {
+    localStorage.setItem(LOGS_STORAGE_KEY, JSON.stringify(store));
+  } catch (e) {
+    console.warn("履歴データの保存に失敗:", e);
+  }
+}
+
+const KOJI_PROFILES = {
+  rice: {
+    name: "米麹",
+    proScale: 1.0, amyScale: 1.0, maxAmino: 1.2, maxSugar: 3.5,
+    awOffset: 0.0, viscFactor: 1.0, browningBias: 0.0,
+    weights: { amino: 0.45, sugar: 0.20, aroma: 0.20, color: 0.15 },
+    colorTone: "rice"
+  },
+  barley: {
+    name: "麦麹",
+    proScale: 1.15, amyScale: 1.20, maxAmino: 1.35, maxSugar: 3.1,
+    awOffset: -0.012, viscFactor: 1.18, browningBias: 0.15,
+    weights: { amino: 0.40, sugar: 0.25, aroma: 0.20, color: 0.15 },
+    colorTone: "barley"
+  },
+  soy: {
+    name: "豆麹",
+    proScale: 1.75, amyScale: 0.30, maxAmino: 2.1, maxSugar: 0.65,
+    awOffset: -0.015, viscFactor: 1.35, browningBias: 0.85,
+    weights: { amino: 0.55, sugar: 0.05, aroma: 0.22, color: 0.18 },
+    colorTone: "soy"
+  },
+  blend: {
+    name: "合わせ麹",
+    proScale: 1.08, amyScale: 1.10, maxAmino: 1.28, maxSugar: 3.3,
+    awOffset: -0.006, viscFactor: 1.09, browningBias: 0.08,
+    weights: { amino: 0.42, sugar: 0.23, aroma: 0.20, color: 0.15 },
+    colorTone: "rice"
+  }
+};
+
+const LOCAL_PRESETS = {
+  shinshu: {
+    kojiType: "rice", kojiRatio: 10, saltPct: 12.0, waterPct: 48.0,
+    crushLevel: 3, turnDay: 120, simDays: 300,
+    desc: "信州風・定番米味噌：最も失敗が少なくバランスの良い基本配合です。1〜3月の寒仕込みに最適。"
+  },
+  sendai: {
+    kojiType: "rice", kojiRatio: 7, saltPct: 13.0, waterPct: 47.0,
+    crushLevel: 3, turnDay: 150, simDays: 365,
+    desc: "東北・仙台風 辛口赤味噌：塩分しっかりめで夏場も安心。1年じっくり寝かせて深いコクを引き出します。"
+  },
+  saikyo: {
+    kojiType: "rice", kojiRatio: 20, saltPct: 6.4, waterPct: 50.0,
+    crushLevel: 5, turnDay: 0, simDays: 90,
+    desc: "京風・甘口白味噌：なめらかペースト＆麹たっぷり。約1〜2ヶ月で食べ頃になり、以降は冷蔵庫保管が必須です。"
+  },
+  kyushu: {
+    kojiType: "barley", kojiRatio: 18, saltPct: 10.6, waterPct: 50.0,
+    crushLevel: 3, turnDay: 90, simDays: 240,
+    desc: "九州風・甘口麦味噌：麦麹の香ばしさと自然な甘みが引き立つ配合です。"
+  },
+  awase: {
+    kojiType: "blend", kojiRatio: 14, saltPct: 11.2, waterPct: 49.0,
+    crushLevel: 3, turnDay: 100, simDays: 270,
+    desc: "瀬戸内・四国風 合わせ味噌：米麹の甘みと麦麹の香りを両立した、毎日の食卓に馴染みやすい配合です。"
+  },
+  hatcho: {
+    kojiType: "soy", kojiRatio: 10, saltPct: 11.4, waterPct: 44.0,
+    crushLevel: 2, turnDay: 0, simDays: 540,
+    desc: "東海風・長期熟成豆味噌：大豆100%の豆麹（全量製麹）を使い、重石をして天地返しなしで1年半以上熟成させます。"
+  },
+  lowsalt: {
+    kojiType: "rice", kojiRatio: 15, saltPct: 9.5, waterPct: 48.0,
+    crushLevel: 4, turnDay: 90, simDays: 210,
+    desc: "現代家庭向け 減塩・甘口チャレンジ：塩分控えめのため、表面のラップ密着と振り塩を丁寧に行い、食べ頃後は冷蔵保管をおすすめします。"
+  }
+};
+
+function runSimulation() {
+  const p = getParams();
+  const weather = generateDailyWeather(p);
+
+  const kojiTypeEl = document.getElementById("kojiType");
+  const kojiTypeKey = kojiTypeEl ? kojiTypeEl.value : "rice";
+  function resolveKojiProfile(typeKey) {
+    if (typeKey !== "blend") {
+      return KOJI_PROFILES[typeKey] || KOJI_PROFILES.rice;
+    }
+    const pairEl = document.getElementById("blendPair");
+    const ratioEl = document.getElementById("blendRatio");
+    const pair = pairEl ? pairEl.value : "rice_barley";
+    const r1 = ratioEl ? (parseInt(ratioEl.value, 10) / 100.0) : 0.5;
+    const r2 = 1.0 - r1;
+    const p1 = KOJI_PROFILES.rice;
+    const p2 = (pair === "rice_soy") ? KOJI_PROFILES.soy : KOJI_PROFILES.barley;
+    return {
+      name: `${p1.name}${Math.round(r1*100)}%＋${p2.name}${Math.round(r2*100)}%`,
+      proScale: p1.proScale * r1 + p2.proScale * r2,
+      amyScale: p1.amyScale * r1 + p2.amyScale * r2,
+      maxAmino: p1.maxAmino * r1 + p2.maxAmino * r2,
+      maxSugar: p1.maxSugar * r1 + p2.maxSugar * r2,
+      awOffset: p1.awOffset * r1 + p2.awOffset * r2,
+      viscFactor: p1.viscFactor * r1 + p2.viscFactor * r2,
+      browningBias: p1.browningBias * r1 + p2.browningBias * r2,
+      weights: {
+        amino: p1.weights.amino * r1 + p2.weights.amino * r2,
+        sugar: p1.weights.sugar * r1 + p2.weights.sugar * r2,
+        aroma: p1.weights.aroma * r1 + p2.weights.aroma * r2,
+        color: p1.weights.color * r1 + p2.weights.color * r2
+      },
+      colorTone: (pair === "rice_soy" && r2 >= 0.3) ? "soy" : "rice"
+    };
+  }
+  const kProf = resolveKojiProfile(kojiTypeKey);
+  if (kojiTypeKey === "soy" && typeof p === "object") {
+    p.koji = 1.0;
+    if (p.kojiRatio !== undefined) p.kojiRatio = 10;
+  }
+
+  let amino = 0.12;
+  let sugar = 1.5;
+  let ethanol = 0.0;
+  let lacticAcid = 0.05;
+  let pH = 6.35;
+  let lValInner = 68.0;
+  let lValSurface = 68.0;
+  let aroma = 2.0;
+  let enzymeActivity = 1.0;
+
+  let labPop = p.starterLevel === 0 ? 0.05 : (p.starterLevel === 1 ? 0.20 : 0.35);
+  let yeastPop = p.starterLevel === 0 ? 0.02 : (p.starterLevel === 1 ? 0.15 : 0.40);
+  let spoilageRisk = 0.0;
+
+  const effKojiRatio = (kojiTypeKey === 'soy') ? 10 : p.kojiRatio;
+  const maxAmino = (0.65 + (effKojiRatio * 0.035)) * (kProf.maxAmino / 1.2);
+  const maxSugar = (6.0 + (effKojiRatio * 0.65)) * (kProf.maxSugar / 3.5);
+  const diffusionFactor = 0.55 + (p.crushLevel * 0.11);
+
+  const saltEnzymeInhib = Math.exp(-0.042 * Math.max(0, p.waterSalt - 12));
+  const saltMicrobeInhib = Math.exp(-0.085 * Math.max(0, p.waterSalt - 15));
+
+  const history = [];
+  let cumTemp = 0;
+  let peakDay = null;
+
+  const dt = 0.25;
+  const R = 8.314;
+
+  for (let d = 0; d <= p.simDays; d++) {
+    const w = weather[d];
+    cumTemp += Math.max(0, w.tAvg);
+
+    for (let step = 0; step < 4; step++) {
+      const phase = (step / 4) * 2 * Math.PI - Math.PI / 2;
+      const amp = (w.tMax - w.tMin) / 2;
+      const T_c = w.tAvg + amp * Math.sin(phase);
+      const T_k = T_c + 273.15;
+
+      const Ea_enz = 48000;
+      const Ea_mail = 85000;
+      const T_ref = 298.15;
+
+      let k_enz_T = Math.exp((-Ea_enz / R) * (1 / T_k - 1 / T_ref));
+      let k_mail_T = Math.exp((-Ea_mail / R) * (1 / T_k - 1 / T_ref));
+
+      if (p.kineticsModel === 'wlf') {
+        if (T_c < 10) {
+          const freezeFactor = Math.exp(-0.18 * (10 - T_c));
+          k_enz_T *= freezeFactor;
+          k_mail_T *= freezeFactor;
+        }
+        const viscosityBrake = 1.0 / (1.0 + 0.45 * (amino + sugar * 0.08) * kProf.viscFactor);
+        k_enz_T *= viscosityBrake;
+      }
+
+      if (p.enzymeModel === 'deactivation') {
+        if (T_c > 42) {
+          const heatDenat = 0.08 * Math.exp(0.35 * (T_c - 42));
+          enzymeActivity -= enzymeActivity * heatDenat * dt;
+        }
+        const autoDigest = 0.0022 * k_enz_T;
+        enzymeActivity -= enzymeActivity * autoDigest * dt;
+        enzymeActivity = Math.max(0.02, enzymeActivity);
+      }
+
+      const prodInhib = p.enzymeModel === 'deactivation'
+        ? 1.0 / (1.0 + 1.2 * amino + 0.04 * sugar)
+        : 1.0;
+
+      const effectiveK_enz = k_enz_T * enzymeActivity * saltEnzymeInhib * diffusionFactor * prodInhib;
+
+      const dAmino = 0.0065 * kProf.proScale * effectiveK_enz * Math.max(0, 1 - amino / maxAmino) * dt;
+      amino += dAmino;
+
+      const dSugarGen = 0.14 * kProf.amyScale * effectiveK_enz * Math.max(0, 1 - sugar / maxSugar) * dt;
+      sugar += dSugarGen;
+
+      const microTempOpt = T_c > 38
+        ? Math.exp(-0.25 * (T_c - 38))
+        : Math.exp(-0.0045 * Math.pow(T_c - 28, 2));
+
+      const labGrowthRate = 0.12 * microTempOpt * saltMicrobeInhib * (sugar / (sugar + 2.0)) * Math.max(0, (pH - 4.75) / 1.6);
+      const labDeathRate = 0.015 + 0.025 * ethanol + (T_c > 36 ? 0.05 : 0);
+      labPop = Math.max(0.005, Math.min(2.5, labPop + labPop * (labGrowthRate - labDeathRate) * dt));
+
+      const dLactic = 0.014 * labPop * microTempOpt * (sugar / (sugar + 1.5)) * dt;
+      lacticAcid += dLactic;
+      sugar = Math.max(0.5, sugar - dLactic * 1.1);
+
+      const bufferCapacity = 0.45 + 0.55 * amino;
+      pH = Math.max(4.55, 6.35 - (lacticAcid / bufferCapacity) * 1.45);
+
+      const pHTrigger = pH < 5.7 ? 1.0 : 0.25;
+      const yeastGrowthRate = 0.10 * microTempOpt * saltMicrobeInhib * pHTrigger * (sugar / (sugar + 3.0)) * Math.max(0, 1 - ethanol / 3.8);
+      const yeastDeathRate = 0.012 + 0.018 * Math.max(0, ethanol - 2.2) + (T_c > 35 ? 0.06 : 0);
+      yeastPop = Math.max(0.005, Math.min(2.5, yeastPop + yeastPop * (yeastGrowthRate - yeastDeathRate) * dt));
+
+      const dEthanol = 0.018 * yeastPop * microTempOpt * (sugar / (sugar + 2.0)) * dt;
+      ethanol += dEthanol;
+      sugar = Math.max(0.5, sugar - dEthanol * 1.8);
+
+      const effSugarMail = (sugar * 0.08) + (kProf.browningBias * 0.45);
+      const maillardDrive = (amino * 1.8) * effSugarMail * k_mail_T * (p.aw / 0.85);
+      const dL_inner = 0.045 * maillardDrive * Math.max(0, (lValInner - 22) / 46) * dt;
+      lValInner -= dL_inner;
+
+      if (p.spaceModel === 'twoComp') {
+        const dL_surf = 0.082 * maillardDrive * Math.max(0, (lValSurface - 18) / 50) * dt;
+        lValSurface -= dL_surf;
+      } else {
+        lValSurface = lValInner;
+      }
+
+      const dAroma = (0.35 * maillardDrive + 0.25 * yeastPop * ethanol) * Math.max(0, 1 - aroma / 100) * dt;
+      aroma += dAroma;
+
+      if (p.waterSalt < 18.0 && pH > 5.5 && T_c > 20) {
+        spoilageRisk += (18.0 - p.waterSalt) * 0.04 * (T_c / 25) * dt;
+      }
+      if (p.spaceModel === 'twoComp' && p.waterSalt < 20.5 && ethanol < 1.0 && T_c > 22) {
+        spoilageRisk += 0.025 * dt;
+      }
+    }
+
+    if (p.turnDay > 0 && d === p.turnDay && p.spaceModel === 'twoComp') {
+      const mixedL = lValInner * 0.85 + lValSurface * 0.15;
+      lValInner = mixedL;
+      lValSurface = mixedL;
+      yeastPop = Math.min(2.5, yeastPop * 1.35);
+      spoilageRisk = Math.max(0, spoilageRisk * 0.5);
+    }
+
+    const aminoScore = Math.min(100, (amino / (kojiTypeKey === 'soy' ? 1.45 : 0.85)) * 100);
+    const aromaScore = Math.min(100, aroma * 1.15);
+    const colorBalance = Math.max(0, 100 - Math.abs(lValInner - 42) * 1.8);
+    const sugarTarget = (kojiTypeKey === 'soy') ? 3.5 : 11.0;
+    const sugarScore = Math.min(100, (sugar / sugarTarget) * 100);
+    const totalScore = Math.min(100, aminoScore * kProf.weights.amino + sugarScore * kProf.weights.sugar + aromaScore * (kProf.weights.aroma + 0.1) + colorBalance * kProf.weights.color);
+
+    if (peakDay === null && totalScore >= 82 && spoilageRisk < 5) {
+      peakDay = d;
+    }
+
+    history.push({
+      day: d,
+      dateStr: `${w.date.getFullYear()}/${w.date.getMonth() + 1}/${w.date.getDate()}`,
+      tAvg: w.tAvg, tMax: w.tMax, tMin: w.tMin, cumTemp,
+      amino, sugar, ethanol, lacticAcid, pH,
+      lValInner, lValSurface, aroma, enzymeActivity: enzymeActivity * 100,
+      labPop, yeastPop, totalScore, spoilageRisk
+    });
+  }
+
+  simResults = { params: p, history, peakDay, kColorTone: kProf.colorTone };
+  updateDashboard();
+  drawChart();
+}
+
+function updateDashboard() {
+  const { params, history, peakDay } = simResults;
+  const last = history[history.length - 1];
+
+  document.getElementById('kpi-score').textContent = `${last.totalScore.toFixed(1)} %`;
+  document.getElementById('kpi-peakDay').textContent = peakDay !== null
+    ? `食べ頃到達予測: ${peakDay} 日目頃`
+    : `最適食べ頃: さらに熟成が必要`;
+
+  document.getElementById('kpi-amino').textContent = `${last.amino.toFixed(2)} %`;
+  document.getElementById('kpi-enzymeState').textContent = `酵素残存活性: ${last.enzymeActivity.toFixed(1)} %`;
+
+  document.getElementById('kpi-sugar').textContent = `${last.sugar.toFixed(1)} %`;
+  document.getElementById('kpi-pH').textContent = `最終 pH: ${last.pH.toFixed(2)} / 乳酸: ${last.lacticAcid.toFixed(2)}%`;
+
+  document.getElementById('kpi-lval').textContent = `L* ${last.lValInner.toFixed(1)}`;
+  document.getElementById('kpi-aroma').textContent = `熟成香スコア: ${last.aroma.toFixed(1)} / 100`;
+
+  const lRatio = Math.max(0, Math.min(1, (last.lValInner - 20) / 50));
+  const isSoyTone = (simResults.kColorTone === 'soy');
+  const r = Math.round((isSoyTone ? 62 : 75) + lRatio * (isSoyTone ? 120 : 145));
+  const g = Math.round((isSoyTone ? 22 : 35) + lRatio * (isSoyTone ? 85 : 125));
+  const b = Math.round((isSoyTone ? 12 : 15) + lRatio * (isSoyTone ? 45 : 65));
+  document.getElementById('misoSwatch').style.backgroundColor = `rgb(${r},${g},${b})`;
+
+  const alertBox = document.getElementById('safetyAlert');
+  if (params.waterSalt < 16.5 || last.spoilageRisk > 8.0) {
+    alertBox.className = 'alert-box alert-danger';
+    alertBox.innerHTML = `危険（腐敗・異常発酵リスク高）：対水食塩濃度（${params.waterSalt.toFixed(1)}%）が低すぎるか、高温期に雑菌抑制ハードルを下回っています。塩分を上げるか低温保管にしてください。`;
+  } else if (last.spoilageRisk > 3.0 || (params.spaceModel === 'twoComp' && params.turnDay === 0 && params.simDays > 180)) {
+    alertBox.className = 'alert-box alert-warn';
+    alertBox.innerHTML = `注意（表面酸化・産膜酵母リスク）：表面層の褐変進行や白カビ（産膜酵母）発生の可能性があります。重石の強化・ラップ密着や「天地返し」の実施を推奨します。`;
+  } else {
+    alertBox.className = 'alert-box alert-safe';
+    alertBox.innerHTML = `🛡️ カビ・失敗の安心チェック：対水食塩濃度（${params.waterSalt.toFixed(1)}%）と乳酸菌によるpH低下（pH ${last.pH.toFixed(2)}）が正常に機能し、安全に熟成が進行しています。`;
+  }
+}
+
+function drawChart() {
+  if (!simResults) return;
+  const canvas = document.getElementById('simCanvas');
+  const dpr = window.devicePixelRatio || 1;
+  const rect = canvas.parentElement.getBoundingClientRect();
+  canvas.width = rect.width * dpr;
+  canvas.height = rect.height * dpr;
+  const ctx = canvas.getContext('2d');
+  ctx.scale(dpr, dpr);
+
+  const W = rect.width;
+  const H = rect.height;
+  const pad = { top: 24, right: 55, bottom: 38, left: 55 };
+  const plotW = W - pad.left - pad.right;
+  const plotH = H - pad.top - pad.bottom;
+
+  ctx.clearRect(0, 0, W, H);
+  const { history, params } = simResults;
+  const maxDay = params.simDays;
+
+  ctx.strokeStyle = '#e5e0d8';
+  ctx.lineWidth = 1;
+  ctx.font = '11px sans-serif';
+  ctx.fillStyle = '#666';
+
+  for (let i = 0; i <= 5; i++) {
+    const y = pad.top + (plotH * i) / 5;
+    ctx.beginPath();
+    ctx.moveTo(pad.left, y);
+    ctx.lineTo(pad.left + plotW, y);
+    ctx.stroke();
+  }
+
+  const xTicks = 6;
+  for (let i = 0; i <= xTicks; i++) {
+    const dayVal = Math.round((maxDay * i) / xTicks);
+    const x = pad.left + (plotW * i) / xTicks;
+    ctx.beginPath();
+    ctx.moveTo(x, pad.top);
+    ctx.lineTo(x, pad.top + plotH);
+    ctx.stroke();
+    ctx.textAlign = 'center';
+    ctx.fillText(`${dayVal}日`, x, H - 14);
+  }
+
+  if (params.turnDay > 0 && params.turnDay <= maxDay) {
+    const tx = pad.left + (plotW * params.turnDay) / maxDay;
+    ctx.save();
+    ctx.strokeStyle = '#d97706';
+    ctx.setLineDash([4, 4]);
+    ctx.beginPath();
+    ctx.moveTo(tx, pad.top);
+    ctx.lineTo(tx, pad.top + plotH);
+    ctx.stroke();
+    ctx.fillStyle = '#d97706';
+    ctx.fillText('天地返し', tx, pad.top - 6);
+    ctx.restore();
+  }
+
+  let series = [];
+  if (currentTab === 'taste') {
+    series = [
+      { name: 'ホルモール窒素 (うま味 %)', key: 'amino', min: 0, max: 1.5, color: '#b91c1c', axis: 'left', width: 2.5 },
+      { name: 'エタノール濃度 (%)', key: 'ethanol', min: 0, max: 4.0, color: '#2563eb', axis: 'left', width: 2 },
+      { name: '直接還元糖 (甘み %)', key: 'sugar', min: 0, max: 20.0, color: '#d97706', axis: 'right', width: 2.5 },
+      { name: '総合食べ頃度 (%)', key: 'totalScore', min: 0, max: 100, color: '#16a34a', axis: 'right', width: 1.8, dash: [5, 3] }
+    ];
+  } else if (currentTab === 'color') {
+    series = [
+      { name: '内部明度 L*値 (低いほど濃色)', key: 'lValInner', min: 20, max: 70, color: '#7c4d2b', axis: 'left', width: 2.8 },
+      { name: '表面明度 L*値 (酸化層)', key: 'lValSurface', min: 20, max: 70, color: '#a8a29e', axis: 'left', width: 1.8, dash: [4, 3] },
+      { name: '熟成香スコア (HEMF・エステル)', key: 'aroma', min: 0, max: 100, color: '#9333ea', axis: 'right', width: 2.2 },
+      { name: '酵素残存活性 (%)', key: 'enzymeActivity', min: 0, max: 100, color: '#0d9488', axis: 'right', width: 2 }
+    ];
+  } else if (currentTab === 'microbe') {
+    series = [
+      { name: '耐塩性乳酸菌 活性', key: 'labPop', min: 0, max: 2.5, color: '#ea580c', axis: 'left', width: 2.5 },
+      { name: '耐塩性酵母 活性', key: 'yeastPop', min: 0, max: 2.5, color: '#2563eb', axis: 'left', width: 2.5 },
+      { name: 'pH推移 (4.5〜6.5)', key: 'pH', min: 4.5, max: 6.5, color: '#16a34a', axis: 'right', width: 2.5 },
+      { name: '滴定乳酸量 (%)', key: 'lacticAcid', min: 0, max: 2.0, color: '#dc2626', axis: 'right', width: 1.8, dash: [4, 3] }
+    ];
+  } else if (currentTab === 'temp') {
+    series = [
+      { name: '日最高気温 (℃)', key: 'tMax', min: -10, max: 45, color: '#ef4444', axis: 'left', width: 1.2 },
+      { name: '日平均気温 (℃)', key: 'tAvg', min: -10, max: 45, color: '#f59e0b', axis: 'left', width: 2.2 },
+      { name: '日最低気温 (℃)', key: 'tMin', min: -10, max: 45, color: '#3b82f6', axis: 'left', width: 1.2 },
+      { name: '積算温度 (℃・日)', key: 'cumTemp', min: 0, max: 12000, color: '#7c4d2b', axis: 'right', width: 2.5 }
+    ];
+  }
+
+  ctx.fillStyle = '#444';
+  ctx.textAlign = 'right';
+  const leftS = series.find(s => s.axis === 'left');
+  if (leftS) {
+    for (let i = 0; i <= 5; i++) {
+      const val = leftS.max - ((leftS.max - leftS.min) * i) / 5;
+      const y = pad.top + (plotH * i) / 5;
+      ctx.fillText(val.toFixed(1), pad.left - 6, y + 4);
+    }
+  }
+  ctx.textAlign = 'left';
+  const rightS = series.find(s => s.axis === 'right');
+  if (rightS) {
+    for (let i = 0; i <= 5; i++) {
+      const val = rightS.max - ((rightS.max - rightS.min) * i) / 5;
+      const y = pad.top + (plotH * i) / 5;
+      ctx.fillText(val.toFixed(1), pad.left + plotW + 6, y + 4);
+    }
+  }
+
+  series.forEach(s => {
+    ctx.save();
+    ctx.strokeStyle = s.color;
+    ctx.lineWidth = s.width;
+    if (s.dash) ctx.setLineDash(s.dash);
+    ctx.beginPath();
+    history.forEach((pt, idx) => {
+      const x = pad.left + (plotW * pt.day) / maxDay;
+      const norm = Math.max(0, Math.min(1, (pt[s.key] - s.min) / (s.max - s.min)));
+      const y = pad.top + plotH * (1 - norm);
+      if (idx === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    });
+    ctx.stroke();
+    ctx.restore();
+  });
+
+  const legendDiv = document.getElementById('chartLegend');
+  legendDiv.innerHTML = series.map(s => `
+    <div class="legend-item" style="display:inline-flex; align-items:center; gap:5px;">
+      <span class="legend-color" style="display:inline-block; width:14px; height:4px; border-radius:2px; background:${s.color};"></span>
+      <span>${s.name}</span>
+    </div>
+  `).join('');
+}
+
+document.querySelectorAll('input, select').forEach(el => {
+  if (el.id !== 'customCsv') {
+    el.addEventListener('input', runSimulation);
+    el.addEventListener('change', runSimulation);
+  }
+});
+
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentTab = btn.dataset.tab;
+    drawChart();
+  });
+});
+
+document.getElementById('applyCsvBtn').addEventListener('click', () => {
+  const raw = document.getElementById('customCsv').value.trim();
+  if (!raw) return;
+  const rows = [];
+  raw.split('\n').forEach(line => {
+    const cols = line.split(',');
+    if (cols.length >= 4) {
+      const avg = parseFloat(cols[1]);
+      const max = parseFloat(cols[2]);
+      const min = parseFloat(cols[3]);
+      if (!isNaN(avg) && !isNaN(max) && !isNaN(min)) {
+        rows.push({ date: cols[0], avg, max, min });
+      }
+    }
+  });
+  if (rows.length > 0) {
+    customWeatherRows = rows;
+    document.getElementById('weatherStation').value = 'custom';
+    runSimulation();
+    alert(`${rows.length}日分の気象データを読み込みました。`);
+  } else {
+    alert('有効なCSVデータが見つかりませんでした。「日付,平均気温,最高気温,最低気温」の形式で入力してください。');
+  }
+});
+
+document.getElementById('exportCsvBtn').addEventListener('click', () => {
+  if (!simResults) return;
+  const header = "経過日数,日付,平均気温,最高気温,最低気温,積算温度,ホルモール窒素(%),直接還元糖(%),エタノール(%),乳酸(%),pH,内部明度L*,表面明度L*,熟成香スコア,酵素残存活性(%),乳酸菌活性,酵母活性,総合食べ頃度(%)\n";
+  const body = simResults.history.map(r => [
+    r.day, r.dateStr, r.tAvg.toFixed(1), r.tMax.toFixed(1), r.tMin.toFixed(1), r.cumTemp.toFixed(1),
+    r.amino.toFixed(3), r.sugar.toFixed(2), r.ethanol.toFixed(2), r.lacticAcid.toFixed(3),
+    r.pH.toFixed(2), r.lValInner.toFixed(1), r.lValSurface.toFixed(1), r.aroma.toFixed(1),
+    r.enzymeActivity.toFixed(1), r.labPop.toFixed(3), r.yeastPop.toFixed(3), r.totalScore.toFixed(1)
+  ].join(',')).join('\n');
+
+  const blob = new Blob([new Uint8Array([0xEF, 0xBB, 0xBF]), header + body], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `miso_simulation_${simResults.params.station}.csv`;
+  a.click();
+  URL.revokeObjectURL(url);
+});
+
+window.addEventListener('resize', drawChart);
+runSimulation();
+</script>
+
+
+<script id="miso-local-storage-script">
+document.addEventListener("DOMContentLoaded", () => {
+  const panels = document.querySelectorAll("details.accordion-panel");
+  panels.forEach((d) => {
+    d.addEventListener("toggle", () => {
+      if (d.open) window.dispatchEvent(new Event("resize"));
+    });
+  });
+
+  const STORAGE_KEY = "pcc_miso_simulator_v1";
+  const fieldIds = [
+    "weatherStation", "startDate", "simDays", "tempOffset", "noiseLevel",
+    "customCsv", "localPresetSelect", "kojiType", "blendPair", "blendRatio", "kojiRatio", "saltPct", "waterPct", "crushLevel", "turnDay", "starterLevel"
+  ];
+  const radioNames = ["kineticsModel", "enzymeModel", "spaceModel"];
+
+  function saveSettings() {
+    try {
+      const data = { fields: {}, radios: {} };
+      fieldIds.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) data.fields[id] = el.value;
+      });
+      radioNames.forEach((name) => {
+        const checked = document.querySelector(`input[name="${name}"]:checked`);
+        if (checked) data.radios[name] = checked.value;
+      });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    } catch (e) {}
+  }
+
+  function restoreSettings() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      const data = JSON.parse(raw);
+      if (data.fields) {
+        fieldIds.forEach((id) => {
+          const el = document.getElementById(id);
+          if (el && data.fields[id] !== undefined) el.value = data.fields[id];
+        });
+      }
+      if (data.radios) {
+        radioNames.forEach((name) => {
+          if (data.radios[name]) {
+            const target = document.querySelector(`input[name="${name}"][value="${data.radios[name]}"]`);
+            if (target) target.checked = true;
+          }
+        });
+      }
+      fieldIds.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.dispatchEvent(new Event("input", { bubbles: true }));
+          el.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+      });
+      radioNames.forEach((name) => {
+        const checked = document.querySelector(`input[name="${name}"]:checked`);
+        if (checked) checked.dispatchEvent(new Event("change", { bubbles: true }));
+      });
+      const st = document.getElementById("weatherStation");
+      const csvBtn = document.getElementById("applyCsvBtn");
+      if (st && st.value === "custom" && csvBtn) csvBtn.click();
+      if (typeof window.syncBlendUI === "function") window.syncBlendUI();
+      if (typeof updateMyThresholdPredictionOnKPI === "function") updateMyThresholdPredictionOnKPI();
+    } catch (e) {}
+  }
+
+  fieldIds.forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.addEventListener("input", saveSettings);
+      el.addEventListener("change", saveSettings);
+    }
+  });
+  radioNames.forEach((name) => {
+    document.querySelectorAll(`input[name="${name}"]`).forEach((r) => {
+      r.addEventListener("change", saveSettings);
+    });
+  });
+
+  const exportBtn = document.getElementById("exportCsvBtn");
+  if (exportBtn && !document.getElementById("resetSettingsBtn")) {
+    const resetBtn = document.createElement("button");
+    resetBtn.type = "button";
+    resetBtn.id = "resetSettingsBtn";
+    resetBtn.className = "btn-small";
+    resetBtn.style.cssText = "background:#fff; color:#8c5327; border:1.5px solid #8c5327; margin-top:8px;";
+    resetBtn.textContent = "🔄 レシピ・設定を初期値に戻す";
+    resetBtn.addEventListener("click", () => {
+      if (confirm("保存されている前回の設定を消去して、初期値に戻しますか？")) {
+        localStorage.removeItem(STORAGE_KEY);
+        location.reload();
+      }
+    });
+    exportBtn.parentNode.appendChild(resetBtn);
+  }
+
+  restoreSettings();
+});
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const panels = document.querySelectorAll('details.accordion-panel');
+  const toggleAllBtn = document.getElementById("btnToggleAll");
+  const labelToggleAll = document.getElementById("labelToggleAll");
+  const iconToggleAll = document.getElementById("iconToggleAll");
+
+  function syncToggleAllState() {
+    if (!toggleAllBtn || panels.length === 0) return;
+    const allOpen = Array.from(panels).every((d) => d.open);
+    toggleAllBtn.setAttribute("aria-pressed", String(allOpen));
+    if (allOpen) {
+      toggleAllBtn.classList.add("is-all-open");
+      if (labelToggleAll) labelToggleAll.textContent = "全部閉じる";
+      if (iconToggleAll) {
+        iconToggleAll.innerHTML =
+          '<polyline points="17 11 12 6 7 11"></polyline><polyline points="17 18 12 13 7 18"></polyline>';
+      }
+    } else {
+      toggleAllBtn.classList.remove("is-all-open");
+      if (labelToggleAll) labelToggleAll.textContent = "全部開く";
+      if (iconToggleAll) {
+        iconToggleAll.innerHTML =
+          '<polyline points="7 13 12 18 17 13"></polyline><polyline points="7 6 12 11 17 6"></polyline>';
+      }
+    }
+  }
+
+  panels.forEach((d) => {
+    d.addEventListener("toggle", syncToggleAllState);
+  });
+
+  if (toggleAllBtn) {
+    toggleAllBtn.addEventListener("click", () => {
+      const allOpen = Array.from(panels).every((d) => d.open);
+      const nextState = !allOpen;
+      panels.forEach((d) => (d.open = nextState));
+      if (nextState) {
+        window.dispatchEvent(new Event("resize"));
+      }
+      syncToggleAllState();
+    });
+  }
+
+  syncToggleAllState();
+
+});
+</script>
+
 
 <!-- ▼ グラフタップで凡例吹き出し表示スクリプト ▼ -->
+<script id="miso-chart-legend-popover-script">
+window.addEventListener("load", () => {
+  const canvas = document.getElementById("simCanvas");
+  const sourceLegend = document.getElementById("chartLegend");
+  if (!canvas || !sourceLegend) return;
+
+  const wrapper = canvas.closest(".canvas-wrapper") || canvas.parentElement;
+  if (!wrapper) return;
+
+  // 重複除去
+  wrapper.querySelectorAll(".chart-tap-hint, .chart-legend-popover").forEach((el) => el.remove());
+
+  // 操作ヒントバッジ
+  const hint = document.createElement("div");
+  hint.className = "chart-tap-hint";
+  hint.textContent = "💡 タップで線の説明";
+  wrapper.appendChild(hint);
+
+  // 吹き出し本体
+  const popover = document.createElement("div");
+  popover.className = "chart-legend-popover";
+  popover.setAttribute("role", "dialog");
+  popover.setAttribute("aria-label", "グラフの線の凡例");
+  popover.innerHTML = `
+    <div class="popover-header">
+      <span class="popover-title" id="popoverTabTitle">📊 グラフの線の意味</span>
+      <button type="button" class="popover-close">× 閉じる</button>
+    </div>
+    <div class="popover-items" id="popoverLegendBody"></div>
+  `;
+  wrapper.appendChild(popover);
+
+  const popoverBody = popover.querySelector("#popoverLegendBody");
+  const popoverTitle = popover.querySelector("#popoverTabTitle");
+
+  // タブごとのデフォルト凡例フォールバック（万一DOM取得前に開かれた場合用）
+  const fallbackLegends = {
+    taste: [
+      { color: "#8c5327", label: "うま味（ホルモール窒素）" },
+      { color: "#d97706", label: "甘み（直接還元糖）" },
+      { color: "#2563eb", label: "アルコール（エタノール）" }
+    ],
+    color: [
+      { color: "#78350f", label: "味噌の色・明度（L*値）" },
+      { color: "#db2777", label: "熟成香（HEMF）" },
+      { color: "#059669", label: "麹酵素の残存活性" }
+    ],
+    microbe: [
+      { color: "#16a34a", label: "乳酸菌のはたらき" },
+      { color: "#ea580c", label: "耐塩性酵母のはたらき" },
+      { color: "#4f46e5", label: "pH（酸性度）" }
+    ],
+    temp: [
+      { color: "#dc2626", label: "日最高気温（℃）" },
+      { color: "#f59e0b", label: "日平均気温（℃）" },
+      { color: "#2563eb", label: "日最低気温（℃）" },
+      { color: "#7c3aed", label: "積算温度（℃・日）" }
+    ]
+  };
+
+  function extractColorFromElement(el) {
+    // 1. 子要素を含めて背景色・ボーダー色・文字色を探索
+    const candidates = [el, ...el.querySelectorAll("*")];
+    for (const node of candidates) {
+      const st = window.getComputedStyle(node);
+      const bg = st.backgroundColor;
+      if (bg && bg !== "rgba(0, 0, 0, 0)" && bg !== "transparent" && bg !== "rgb(255, 255, 255)") {
+        return bg;
+      }
+      const bc = st.borderTopColor || st.borderColor;
+      if (bc && bc !== "rgba(0, 0, 0, 0)" && bc !== "transparent" && bc !== "rgb(230, 223, 213)") {
+        return bc;
+      }
+    }
+    const selfColor = window.getComputedStyle(el).color;
+    if (selfColor && selfColor !== "rgb(85, 85, 85)" && selfColor !== "rgb(61, 49, 38)") {
+      return selfColor;
+    }
+    return null;
+  }
+
+  function syncLegendContent() {
+    const activeTab = document.querySelector(".tab-btn.active");
+    const tabKey = activeTab ? activeTab.getAttribute("data-tab") : "taste";
+    if (activeTab) {
+      popoverTitle.textContent = `📊 ${activeTab.textContent.trim()}`;
+    }
+
+    popoverBody.innerHTML = "";
+    const children = Array.from(sourceLegend.children);
+
+    if (children.length > 0) {
+      children.forEach((child, idx) => {
+        const labelText = child.textContent.trim();
+        if (!labelText) return;
+        const detectedColor = extractColorFromElement(child) ||
+          (fallbackLegends[tabKey]?.[idx]?.color) || "#8c5327";
+
+        const row = document.createElement("div");
+        row.className = "popover-item";
+
+        const swatch = document.createElement("span");
+        swatch.className = "popover-line-swatch";
+        swatch.style.backgroundColor = detectedColor;
+
+        const text = document.createElement("span");
+        text.textContent = labelText;
+
+        row.appendChild(swatch);
+        row.appendChild(text);
+        popoverBody.appendChild(row);
+      });
+    }
+
+    // もし1件も抽出できなかった場合はフォールバックを表示
+    if (popoverBody.children.length === 0 && fallbackLegends[tabKey]) {
+      fallbackLegends[tabKey].forEach((item) => {
+        const row = document.createElement("div");
+        row.className = "popover-item";
+        row.innerHTML = `<span class="popover-line-swatch" style="background-color:${item.color}"></span><span>${item.label}</span>`;
+        popoverBody.appendChild(row);
+      });
+    }
+  }
+
+  function setPopoverVisible(visible) {
+    if (visible) {
+      syncLegendContent();
+      popover.classList.add("is-visible");
+      wrapper.classList.add("legend-open");
+    } else {
+      popover.classList.remove("is-visible");
+      wrapper.classList.remove("legend-open");
+    }
+  }
+
+  // タップ・クリックで開閉トグル
+  wrapper.addEventListener("click", (e) => {
+    if (e.target.closest(".popover-close")) {
+      e.stopPropagation();
+      setPopoverVisible(false);
+      return;
+    }
+    const isOpen = popover.classList.contains("is-visible");
+    setPopoverVisible(!isOpen);
+  });
+
+  // タブ切り替え・スライダー更新時に中身を自動同期
+  const observer = new MutationObserver(() => {
+    if (popover.classList.contains("is-visible")) {
+      syncLegendContent();
+    }
+  });
+  observer.observe(sourceLegend, { childList: true, subtree: true, characterData: true });
+});
+</script>
 <!-- ▲ グラフタップで凡例吹き出し表示スクリプトここまで ▲ -->
 
 
 
 <!-- ▼ ホーム画面Webアプリ用 強制アップデートボタン ▼ -->
-<!-- ▲ 強制アップデートボタンここまで ▲ -->
-<!-- ▼ セクション色分けボタンのジャンプ＆自動開閉スクリプト ▼ -->
-<!-- ▼ 右下「トップへ戻る」浮動ボタン ▼ -->
+<script id="miso-force-reload-script">
+window.addEventListener("load", () => {
+  const exportBtn = document.getElementById("exportCsvBtn");
+  if (!exportBtn || document.getElementById("forceReloadAppBtn")) return;
 
+  const reloadBtn = document.createElement("button");
+  reloadBtn.type = "button";
+  reloadBtn.id = "forceReloadAppBtn";
+  reloadBtn.className = "btn-small";
+  reloadBtn.style.cssText =
+    "background:#faf6f0; color:#5c4633; border:1px solid #d6c7b2; margin-top:8px; font-size:0.85rem;";
+  reloadBtn.textContent = "✨ アプリを最新バージョンに更新";
+  reloadBtn.addEventListener("click", () => {
+    // URLに現在時刻のパラメータを付与してiOSのキャッシュを強制突破する
+    const url = new URL(window.location.href);
+    url.searchParams.set("v", Date.now().toString());
+    window.location.replace(url.toString());
+  });
+
+  exportBtn.parentNode.appendChild(reloadBtn);
+});
+</script>
+<!-- ▲ 強制アップデートボタンここまで ▲ -->
+
+
+<script id="miso-phase1-2-ui-script">
+document.addEventListener("DOMContentLoaded", () => {
+  const selectLocalPreset = document.getElementById("localPresetSelect");
+  const selectKojiType = document.getElementById("kojiType");
+  const localPresetDesc = document.getElementById("localPresetDesc");
+  const sliderKoji = document.getElementById("kojiRatio");
+  const labelKoji = document.getElementById("val-koji");
+  let isApplyingPreset = false;
+
+  function syncKojiSliderUI() {
+    if (!selectKojiType || !sliderKoji) return;
+    const kojiGroup = sliderKoji.closest(".control-group");
+    if (selectKojiType.value === "soy") {
+      sliderKoji.disabled = true;
+      if (kojiGroup) kojiGroup.style.display = "none";
+    } else {
+      sliderKoji.disabled = false;
+      if (kojiGroup) kojiGroup.style.display = "";
+      if (labelKoji) labelKoji.innerText = `${sliderKoji.value} 割`;
+    }
+  }
+
+  function markAsCustomIfManual() {
+    if (isApplyingPreset || !selectLocalPreset) return;
+    if (selectLocalPreset.value !== "custom") {
+      selectLocalPreset.value = "custom";
+      if (localPresetDesc) {
+        localPresetDesc.innerText = "※自由調整モード（スライダー設定を反映中）";
+      }
+    }
+  }
+
+  if (selectKojiType) {
+    selectKojiType.addEventListener("change", () => {
+      syncKojiSliderUI(); if (typeof window.syncBlendUI === 'function') window.syncBlendUI();
+      markAsCustomIfManual();
+      if (typeof runSimulation === "function") runSimulation();
+    });
+  }
+
+  ["kojiRatio", "saltPct", "waterPct", "crushLevel", "turnDay", "simDays"].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.addEventListener("input", markAsCustomIfManual);
+    }
+  });
+
+  if (selectLocalPreset) {
+    selectLocalPreset.addEventListener("change", () => {
+      const p = LOCAL_PRESETS[selectLocalPreset.value];
+      if (!p) {
+        if (localPresetDesc) localPresetDesc.innerText = "※スライダーでお好みの配合に自由に調整できます";
+        return;
+      }
+      isApplyingPreset = true;
+      try {
+        if (selectKojiType) selectKojiType.value = p.kojiType;
+        const setSlider = (id, val) => {
+          const el = document.getElementById(id);
+          if (el) {
+            el.value = val;
+            el.dispatchEvent(new Event("input", { bubbles: true }));
+            el.dispatchEvent(new Event("change", { bubbles: true }));
+          }
+        };
+        setSlider("kojiRatio", p.kojiRatio);
+        setSlider("saltPct", p.saltPct);
+        setSlider("waterPct", p.waterPct);
+        setSlider("crushLevel", p.crushLevel);
+        setSlider("turnDay", p.turnDay);
+        setSlider("simDays", p.simDays);
+
+        if (localPresetDesc) localPresetDesc.innerText = "✨ " + p.desc;
+        syncKojiSliderUI(); if (typeof window.syncBlendUI === 'function') window.syncBlendUI();
+        if (typeof runSimulation === "function") runSimulation();
+      } finally {
+        isApplyingPreset = false;
+      }
+    });
+  }
+
+  if (selectLocalPreset && LOCAL_PRESETS[selectLocalPreset.value] && localPresetDesc) {
+    localPresetDesc.innerText = "✨ " + LOCAL_PRESETS[selectLocalPreset.value].desc;
+  }
+  syncKojiSliderUI(); if (typeof window.syncBlendUI === 'function') window.syncBlendUI();
+});
+</script>
+
+<script id="miso-blend-and-helper-script">
+let currentHelperMode = "bowls";
+let lastShoppingText = "";
+
+function updatePrepHelper() {
+  const kojiTypeEl = document.getElementById("kojiType");
+  const blendPairEl = document.getElementById("blendPair");
+  const blendRatioEl = document.getElementById("blendRatio");
+  const sliderKoji = document.getElementById("kojiRatio");
+  const sliderSalt = document.getElementById("saltPct");
+  const sliderWater = document.getElementById("waterPct");
+  const startDateEl = document.getElementById("startDate");
+
+  const kojiType = kojiTypeEl ? kojiTypeEl.value : "rice";
+  const kojiWari = (kojiType === "soy") ? 10 : (sliderKoji ? parseFloat(sliderKoji.value) : 10);
+  const saltPct = sliderSalt ? parseFloat(sliderSalt.value) / 100.0 : 0.12;
+  const waterPct = sliderWater ? parseFloat(sliderWater.value) / 100.0 : 0.48;
+
+  // 前日浸水スケジュール表示（全モード共通）
+  const schedEl = document.getElementById("helperScheduleBox");
+  if (schedEl && startDateEl && startDateEl.value) {
+    const d = new Date(startDateEl.value + "T00:00:00");
+    if (!isNaN(d.getTime())) {
+      const prev = new Date(d.getTime() - 86400000);
+      schedEl.innerText = `📅 仕込み前日（${prev.getMonth() + 1}月${prev.getDate()}日）の朝〜昼に大豆を洗い、たっぷりのお水に18時間以上浸水させてください。`;
+    }
+  }
+
+  const weightTipHtml =
+    '<span class="miso-tip-wrap" tabindex="0" aria-label="重石なしの条件">' +
+    '<span class="miso-tip-trigger">i</span>' +
+    '<span class="miso-tip-bubble" role="tooltip">' +
+    '<span class="miso-tip-heading">重石なしの条件</span>' +
+    '<span class="miso-tip-body">空気をしっかり抜いて表面のラップ密着＋振り塩・密閉容器を使う場合は、重石なし（または軽め）でも仕込めます。</span>' +
+    '</span></span>';
+
+  const seedTipHtml =
+    '<span class="miso-tip-wrap" tabindex="0" aria-label="種水調整のコツ">' +
+    '<span class="miso-tip-trigger">i</span>' +
+    '<span class="miso-tip-bubble" role="tooltip">' +
+    '<span class="miso-tip-heading">種水調整のコツ</span>' +
+    '<span class="miso-tip-body">大豆の茹で加減で含水率が変わるため、全量を一度に入れず、耳たぶくらいの硬さになるよう様子を見ながら少しずつ加えてください。</span>' +
+    '</span></span>';
+
+  // モード4: 当日現場実測（潰した煮大豆 + 麹の重さから塩・追加種水を算出）
+  if (currentHelperMode === "onsite") {
+    const boiledSoyG = parseFloat(document.getElementById("helperBoiledSoyG")?.value || "2250");
+    const actualKojiG = (kojiType === "soy") ? 0 : parseFloat(document.getElementById("helperActualKojiG")?.value || "1000");
+    const solidSumG = boiledSoyG + actualKojiG;
+    const currentWaterG = boiledSoyG * 0.62 + actualKojiG * 0.25;
+    const rawAddWater = (waterPct * solidSumG - currentWaterG) / Math.max(0.1, (1.0 - waterPct));
+    const seedWaterMl = Math.max(0, Math.round(rawAddWater));
+    const preSaltG = solidSumG + seedWaterMl;
+    const totalSaltG = Math.round((preSaltG * saltPct) / Math.max(0.5, (1.0 - saltPct)));
+    const finishSaltG = Math.max(10, Math.round(totalSaltG * 0.08));
+    const mixSaltG = Math.max(0, totalSaltG - finishSaltG);
+    const actualTotalKg = ((preSaltG + totalSaltG) / 1000).toFixed(2);
+    const containerL = Math.ceil((parseFloat(actualTotalKg) * 1.25) * 2) / 2;
+    const weightKg = (parseFloat(actualTotalKg) * 0.25).toFixed(1);
+
+    const totalOutEl = document.getElementById("helperTotalOutput");
+    if (totalOutEl) totalOutEl.innerText = `出来上がり: 約 ${actualTotalKg} kg`;
+
+    const waterNote = (rawAddWater <= 0)
+      ? `<span style="color:#b45309; font-weight:bold;">（煮大豆の水分が十分にあるため追加種水は不要です）</span>`
+      : seedTipHtml;
+
+    const ingListEl = document.getElementById("helperIngredientsList");
+    if (ingListEl) {
+      ingListEl.innerHTML = `
+        <div>🫘 <strong>実測・潰し煮大豆</strong>：<b>${boiledSoyG.toLocaleString()} g</b> ＋ 🌾 <strong>麹</strong>：<b>${actualKojiG.toLocaleString()} g</b> <span style="font-size:0.76rem; color:#666;">（計 ${solidSumG.toLocaleString()} g）</span></div>
+        <div>🧂 <strong>お塩（合計）</strong>：<b>${totalSaltG.toLocaleString()} g</b> <span style="font-size:0.76rem; color:#666;">（混ぜ込み用 ${mixSaltG.toLocaleString()}g ／ 表面振り塩 ${finishSaltG.toLocaleString()}g）</span></div>
+        <div>💧 <strong>追加種水（煮汁・湯冷まし）</strong>：<b>${seedWaterMl.toLocaleString()} ml</b> ${waterNote}</div>
+      `;
+    }
+    const equipEl = document.getElementById("helperEquipmentInfo");
+    if (equipEl) {
+      equipEl.innerHTML = `🪣 <strong>必要容器サイズ目安</strong>：<b>${containerL} L 以上</b> ／ 🪨 <strong>重石の目安</strong>：約 <b>${weightKg} kg</b>（総量の20〜30%目安）${weightTipHtml}`;
+    }
+    lastShoppingText = [
+      `【手前味噌 当日実測仕込みメモ（出来上がり約${actualTotalKg}kg）】`,
+      `・潰し煮大豆: ${boiledSoyG}g / 麹: ${actualKojiG}g`,
+      `・粗塩: ${totalSaltG}g（混ぜ込み${mixSaltG}g + 振り塩${finishSaltG}g）`,
+      `・追加種水: ${seedWaterMl}ml`,
+      `・容器目安: ${containerL}L以上 / 重石: 約${weightKg}kg（※空気抜き＋ラップ密着・振り塩・密閉容器なら無重石も可）`
+    ].join("\n");
+    return;
+  }
+
+  // モード1〜3: 乾燥大豆ベース逆算
+  const kRatio = (kojiType === "soy") ? 0.0 : (kojiWari / 10.0);
+  const boiledSoyFactor = 2.25;
+  const baseSolid = boiledSoyFactor + kRatio;
+  const inherentWater = boiledSoyFactor * 0.62 + kRatio * 0.25;
+  const rawTotalBeforeSalt = Math.max(baseSolid, (inherentWater - waterPct * baseSolid) / (waterPct - 1.0) + baseSolid);
+  const addedWaterFactor = Math.max(0.05, rawTotalBeforeSalt - baseSolid);
+  const preSaltFactor = baseSolid + addedWaterFactor;
+  const totalFactor = preSaltFactor / Math.max(0.5, (1.0 - saltPct));
+  const saltFactor = totalFactor * saltPct;
+
+  let targetTotalG = 4000;
+  if (currentHelperMode === "bowls") {
+    const bowls = parseFloat(document.getElementById("helperWeeklyBowls")?.value || "21");
+    const months = parseFloat(document.getElementById("helperMonths")?.value || "6");
+    const weeks = months * 4.33;
+    targetTotalG = Math.max(1000, Math.round((bowls * weeks * 16) / 100) * 100);
+    const noteEl = document.getElementById("helperBowlsNote");
+    if (noteEl) {
+      noteEl.innerText = `💡 週${bowls}杯 × ${months}ヶ月分（1杯16g換算）＝ 約 ${(targetTotalG / 1000).toFixed(1)} kg の仕込みが目安です`;
+    }
+  } else if (currentHelperMode === "target") {
+    const kg = parseFloat(document.getElementById("helperTargetKg")?.value || "4.0");
+    targetTotalG = Math.max(500, kg * 1000);
+  } else if (currentHelperMode === "soy") {
+    const soyG = parseFloat(document.getElementById("helperDrySoyG")?.value || "1000");
+    targetTotalG = soyG * totalFactor;
+  }
+
+  const drySoyG = Math.round(targetTotalG / totalFactor);
+  const totalKojiG = Math.round(drySoyG * kRatio);
+  const totalSaltG = Math.round(drySoyG * saltFactor);
+  const finishSaltG = Math.max(10, Math.round(totalSaltG * 0.08));
+  const mixSaltG = Math.max(0, totalSaltG - finishSaltG);
+  const seedWaterMl = Math.round(drySoyG * addedWaterFactor);
+  const soakWaterMl = drySoyG * 3;
+  const actualTotalKg = ((drySoyG * totalFactor) / 1000).toFixed(2);
+  const containerL = Math.ceil((parseFloat(actualTotalKg) * 1.25) * 2) / 2;
+  const weightKg = (parseFloat(actualTotalKg) * 0.25).toFixed(1);
+
+  const totalOutEl = document.getElementById("helperTotalOutput");
+  if (totalOutEl) totalOutEl.innerText = `出来上がり: 約 ${actualTotalKg} kg`;
+
+  let kojiLinesHtml = "";
+  let kojiTextLines = [];
+  if (kojiType === "soy") {
+    const rawBeanKojiG = Math.round(drySoyG * 1.85);
+    kojiLinesHtml = `<div>🫘 <strong>乾燥大豆（全量を豆麹にする）</strong>：<b>${drySoyG.toLocaleString()} g</b> <span style="font-size:0.76rem; color:#666;">（市販の生豆麹を使う場合は約 ${rawBeanKojiG.toLocaleString()} g）</span></div>`;
+    kojiTextLines.push(`・乾燥大豆（豆麹用）: ${drySoyG}g（市販生豆麹なら約${rawBeanKojiG}g）`);
+  } else if (kojiType === "blend") {
+    const pair = blendPairEl ? blendPairEl.value : "rice_barley";
+    const r1 = blendRatioEl ? parseInt(blendRatioEl.value, 10) : 50;
+    const r2 = 100 - r1;
+    const k1G = Math.round(totalKojiG * (r1 / 100));
+    const k2G = totalKojiG - k1G;
+    const name2 = (pair === "rice_soy") ? "豆麹" : "麦麹";
+    kojiLinesHtml = `
+      <div>🫘 <strong>乾燥大豆</strong>：<b>${drySoyG.toLocaleString()} g</b> <span style="font-size:0.76rem; color:#666;">（浸水用の水：約 ${soakWaterMl.toLocaleString()} ml）</span></div>
+      <div>🌾 <strong>米麹（${r1}%）</strong>：<b>${k1G.toLocaleString()} g</b> ＋ <strong>${name2}（${r2}%）</strong>：<b>${k2G.toLocaleString()} g</b> <span style="font-size:0.76rem; color:#666;">（計 ${totalKojiG.toLocaleString()} g）</span></div>
+    `;
+    kojiTextLines.push(`・乾燥大豆: ${drySoyG}g`);
+    kojiTextLines.push(`・米麹(${r1}%): ${k1G}g`);
+    kojiTextLines.push(`・${name2}(${r2}%): ${k2G}g`);
+  } else {
+    const kName = (kojiType === "barley") ? "麦麹" : "米麹";
+    kojiLinesHtml = `
+      <div>🫘 <strong>乾燥大豆</strong>：<b>${drySoyG.toLocaleString()} g</b> <span style="font-size:0.76rem; color:#666;">（浸水用の水：約 ${soakWaterMl.toLocaleString()} ml）</span></div>
+      <div>🌾 <strong>${kName}（${kojiWari}割）</strong>：<b>${totalKojiG.toLocaleString()} g</b></div>
+    `;
+    kojiTextLines.push(`・乾燥大豆: ${drySoyG}g`);
+    kojiTextLines.push(`・${kName}(${kojiWari}割): ${totalKojiG}g`);
+  }
+
+  const ingListEl = document.getElementById("helperIngredientsList");
+  if (ingListEl) {
+    ingListEl.innerHTML = `
+      ${kojiLinesHtml}
+      <div>🧂 <strong>お塩（合計）</strong>：<b>${totalSaltG.toLocaleString()} g</b> <span style="font-size:0.76rem; color:#666;">（混ぜ込み用 ${mixSaltG.toLocaleString()}g ／ 表面振り塩 ${finishSaltG.toLocaleString()}g）</span></div>
+      <div>💧 <strong>種水（冷ました煮汁・湯冷まし）</strong>：目安 <b>${seedWaterMl.toLocaleString()} ml</b>${seedTipHtml}</div>
+    `;
+  }
+
+  const equipEl = document.getElementById("helperEquipmentInfo");
+  if (equipEl) {
+    equipEl.innerHTML = `🪣 <strong>必要容器サイズ目安</strong>：<b>${containerL} L 以上</b>（8分目収納） ／ 🪨 <strong>重石の目安</strong>：約 <b>${weightKg} kg</b>（総量の20〜30%目安）${weightTipHtml}`;
+  }
+
+  lastShoppingText = [
+    `【手前味噌 買い物・計量メモ（出来上がり約${actualTotalKg}kg）】`,
+    ...kojiTextLines,
+    `・粗塩: ${totalSaltG}g（混ぜ込み${mixSaltG}g + 振り塩${finishSaltG}g）`,
+    `・種水（煮汁）: 目安${seedWaterMl}ml`,
+    `・容器目安: ${containerL}L以上 / 重石: 約${weightKg}kg（※空気抜き＋ラップ密着・振り塩・密閉容器なら無重石も可）`
+  ].join("\n");
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  const selectKojiType = document.getElementById("kojiType");
+  const blendPair = document.getElementById("blendPair");
+  const blendRatio = document.getElementById("blendRatio");
+
+  window.syncBlendUI = function() {
+    const kEl = document.getElementById("kojiType");
+    const bGrp = document.getElementById("blendRatioGroup");
+    const bPair = document.getElementById("blendPair");
+    const bRatio = document.getElementById("blendRatio");
+    const bLbl = document.getElementById("val-blendRatio");
+    if (!kEl || !bGrp) return;
+    if (kEl.value === "blend") {
+      bGrp.style.display = "";
+      const r1 = bRatio ? parseInt(bRatio.value, 10) : 50;
+      const r2 = 100 - r1;
+      const name2 = (bPair && bPair.value === "rice_soy") ? "豆" : "麦";
+      if (bLbl) bLbl.innerText = `米${r1}% : ${name2}${r2}%`;
+    } else {
+      bGrp.style.display = "none";
+    }
+  };
+
+  if (selectKojiType) {
+    selectKojiType.addEventListener("change", () => {
+      syncBlendUI();
+      updatePrepHelper();
+    });
+  }
+  if (blendPair) {
+    blendPair.addEventListener("change", () => {
+      syncBlendUI();
+      if (typeof runSimulation === "function") runSimulation();
+      updatePrepHelper();
+    });
+  }
+  if (blendRatio) {
+    blendRatio.addEventListener("input", () => {
+      syncBlendUI();
+      if (typeof runSimulation === "function") runSimulation();
+      updatePrepHelper();
+    });
+  }
+
+  document.querySelectorAll(".helper-tab-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      currentHelperMode = btn.getAttribute("data-hmode");
+      document.querySelectorAll(".helper-tab-btn").forEach((b) => {
+        const active = (b === btn);
+        b.style.background = active ? "#8c5327" : "#fff";
+        b.style.color = active ? "#fff" : "#5c4633";
+        b.style.borderColor = active ? "#8c5327" : "#d9b99b";
+      });
+      ["bowls", "target", "soy", "onsite"].forEach((m) => {
+        const box = document.getElementById("hmode-" + m);
+        if (box) box.style.display = (m === currentHelperMode) ? "" : "none";
+      });
+      updatePrepHelper();
+    });
+  });
+
+  const containerPreset = document.getElementById("helperContainerPreset");
+  const targetKgInput = document.getElementById("helperTargetKg");
+  if (containerPreset && targetKgInput) {
+    containerPreset.addEventListener("change", () => {
+      targetKgInput.value = containerPreset.value;
+      updatePrepHelper();
+    });
+  }
+
+  ["helperWeeklyBowls", "helperMonths", "helperTargetKg", "helperDrySoyG", "helperBoiledSoyG", "helperActualKojiG",
+   "kojiRatio", "saltPct", "waterPct", "startDate", "localPresetSelect"].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.addEventListener("input", updatePrepHelper);
+      el.addEventListener("change", updatePrepHelper);
+    }
+  });
+
+  const copyBtn = document.getElementById("copyShoppingListBtn");
+  const copyMsg = document.getElementById("copyShoppingMsg");
+  if (copyBtn) {
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(lastShoppingText);
+        if (copyMsg) {
+          copyMsg.innerText = "✓ コピーしました！";
+          setTimeout(() => { copyMsg.innerText = ""; }, 2500);
+        }
+      } catch (e) {
+        alert(lastShoppingText);
+      }
+    });
+  }
+
+  syncBlendUI();
+  updatePrepHelper();
+});
+</script>
+
+<script id="miso-final-ux-and-logs-script">
+/* === 1. スライダーのステップ縦棒目盛り ＆ [-][+] 微調整ボタン自動生成 === */
+function enhanceStepSliders() {
+  const tickConfigs = {
+    kojiRatio:    { showTicks: true, majorEvery: 5 },
+    crushLevel:   { showTicks: true, majorEvery: 1 },
+    starterLevel: { showTicks: true, majorEvery: 1 },
+    blendRatio:   { showTicks: true, majorEvery: 4 },
+    saltPct:      { showTicks: true, majorEvery: 10 },
+    waterPct:     { showTicks: true, majorEvery: 4 },
+    turnDay:      { showTicks: false },
+    simDays:      { showTicks: false },
+    tempOffset:   { showTicks: false },
+    noiseLevel:   { showTicks: false }
+  };
+
+  document.querySelectorAll('input[type="range"]').forEach((slider) => {
+    if (slider.dataset.enhanced === "1") return;
+    slider.dataset.enhanced = "1";
+
+    const row = document.createElement("div");
+    row.className = "slider-step-row";
+
+    const btnMinus = document.createElement("button");
+    btnMinus.type = "button";
+    btnMinus.className = "step-adj-btn";
+    btnMinus.innerText = "−";
+    btnMinus.setAttribute("aria-label", "1ステップ減らす");
+
+    const btnPlus = document.createElement("button");
+    btnPlus.type = "button";
+    btnPlus.className = "step-adj-btn";
+    btnPlus.innerText = "＋";
+    btnPlus.setAttribute("aria-label", "1ステップ増やす");
+
+    const trackWrap = document.createElement("div");
+    trackWrap.className = "slider-track-wrap";
+
+    slider.parentNode.insertBefore(row, slider);
+    trackWrap.appendChild(slider);
+    row.appendChild(btnMinus);
+    row.appendChild(trackWrap);
+    row.appendChild(btnPlus);
+
+    const stepVal = parseFloat(slider.step || "1");
+    const minVal = parseFloat(slider.min || "0");
+    const maxVal = parseFloat(slider.max || "100");
+    const totalSteps = Math.round((maxVal - minVal) / stepVal);
+    const cfg = tickConfigs[slider.id] || { showTicks: (totalSteps <= 25), majorEvery: 5 };
+
+    if (cfg.showTicks && totalSteps > 0 && totalSteps <= 60) {
+      const ticksDiv = document.createElement("div");
+      ticksDiv.className = "slider-ticks";
+      for (let i = 0; i <= totalSteps; i++) {
+        const tick = document.createElement("span");
+        const isMajor = (i === 0 || i === totalSteps || (cfg.majorEvery && i % cfg.majorEvery === 0));
+        tick.className = "slider-tick-mark" + (isMajor ? " major" : "");
+        tick.style.left = ((i / totalSteps) * 100) + "%";
+        ticksDiv.appendChild(tick);
+      }
+      trackWrap.appendChild(ticksDiv);
+    }
+
+    const nudge = (dir) => {
+      if (slider.disabled) return;
+      const cur = parseFloat(slider.value);
+      const next = Math.min(maxVal, Math.max(minVal, Math.round((cur + dir * stepVal) * 1000) / 1000));
+      if (next !== cur) {
+        slider.value = next;
+        slider.dispatchEvent(new Event("input", { bubbles: true }));
+        slider.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+    };
+    btnMinus.addEventListener("click", () => nudge(-1));
+    btnPlus.addEventListener("click", () => nudge(1));
+  });
+}
+
+/* === 2. 低塩分警告バッジ ＆ 仕込み中誤操作ロック === */
+function syncSaltRiskBadge() {
+  const sliderSalt = document.getElementById("saltPct");
+  const valSalt = document.getElementById("val-salt");
+  if (!sliderSalt || !valSalt) return;
+  const s = parseFloat(sliderSalt.value);
+  if (s < 9.0) {
+    valSalt.classList.add("warn-low-salt");
+    valSalt.innerText = `${s.toFixed(1)} % ⚠️低塩・冷蔵推奨`;
+  } else {
+    valSalt.classList.remove("warn-low-salt");
+  }
+}
+
+/* === 3. 仕込みノート ＆ マイ美味しい閾値学習・予測 === */
+function computeSnapshotAtDay(recipe, targetDay) {
+  // NOTE: 過去記録スナップショット・マイ基準逆算用の日次モデル（メインの4ステップ競合モデル runSimulation と別系統）
+  const MONTHLY_TEMPS = {
+    osaka:   [6.2, 6.8, 10.1, 15.6, 20.5, 24.1, 28.1, 29.3, 25.4, 19.5, 13.7, 8.5],
+    tokyo:   [5.4, 6.1, 9.4, 14.3, 18.8, 21.9, 25.7, 26.9, 23.3, 18.0, 12.5, 7.7],
+    nagano:  [-0.6, 0.2, 4.1, 10.5, 16.0, 19.8, 23.6, 24.7, 20.3, 13.9, 7.6, 2.0],
+    sapporo: [-3.2, -2.7, 1.1, 7.3, 13.0, 17.0, 21.1, 22.3, 18.6, 12.1, 5.2, -0.9],
+    fukuoka: [6.6, 7.4, 10.6, 15.4, 19.9, 23.3, 27.4, 28.4, 24.7, 19.4, 14.0, 8.9],
+    custom:  [5.4, 6.1, 9.4, 14.3, 18.8, 21.9, 25.7, 26.9, 23.3, 18.0, 12.5, 7.7]
+  };
+  const temps = MONTHLY_TEMPS[recipe.station] || MONTHLY_TEMPS.tokyo;
+  const tempOffset = parseFloat(recipe.tempOffset ?? 2.0);
+  const koji = (recipe.kojiType === "soy") ? 1.0 : (parseFloat(recipe.kojiRatio || 10) / 10.0);
+  const crush = parseInt(recipe.crushLevel || 3, 10);
+
+  const kProf = (typeof KOJI_PROFILES !== "undefined" && KOJI_PROFILES[recipe.kojiType])
+    ? KOJI_PROFILES[recipe.kojiType]
+    : { proScale: 1, amyScale: 1, maxAmino: 1.2, maxSugar: 3.5, viscFactor: 1, browningBias: 0, weights: { amino: 0.45, sugar: 0.2, aroma: 0.2, color: 0.15 } };
+
+  const startD = new Date((recipe.startDate || "2026-02-01") + "T00:00:00");
+  const baseMs = isNaN(startD.getTime()) ? new Date("2026-02-01T00:00:00").getTime() : startD.getTime();
+
+  let amino = 0.12, sugar = 1.5, Lstar = 68.0, HEMF = 0, cumTemp = 0;
+  const maxD = Math.max(1, targetDay);
+  for (let d = 0; d <= maxD; d++) {
+    const curD = new Date(baseMs + d * 86400000);
+    const t = temps[curD.getMonth()] + tempOffset;
+    if (t > 5) cumTemp += (t - 5);
+    const kT = Math.exp(0.065 * (t - 20.0));
+    const visc = 1.0 / (1.0 + (0.5 * amino + 0.3 * sugar) * kProf.viscFactor);
+    const crushF = 0.75 + crush * 0.08;
+    amino += crushF * 0.0042 * kT * visc * kProf.proScale * koji * Math.max(0, kProf.maxAmino - amino);
+    sugar += crushF * 0.0095 * kT * visc * kProf.amyScale * koji * Math.max(0, kProf.maxSugar - sugar);
+    Lstar -= 0.012 * kT * amino * (sugar + kProf.browningBias) * Math.max(0, (Lstar - 22.0) / 40.0);
+    HEMF = Math.min(100, HEMF + 0.18 * kT * amino * (sugar + kProf.browningBias * 0.7));
+  }
+  const tAmino = (recipe.kojiType === "soy") ? 1.45 : 0.85;
+  const tSugar = (recipe.kojiType === "soy") ? 0.45 : 1.8;
+  const aSc = Math.min(100, (amino / tAmino) * 100);
+  let sSc = Math.min(100, (sugar / tSugar) * 100);
+  if (recipe.kojiType !== "soy" && sugar > 1.8) sSc = Math.max(0, 100 - (sugar - 1.8) * 40);
+  const cSc = Math.min(100, ((68.0 - Lstar) / 40.0) * 100);
+  const score = aSc * kProf.weights.amino + sSc * kProf.weights.sugar + HEMF * kProf.weights.aroma + cSc * kProf.weights.color;
+
+  return {
+    days: maxD,
+    score: Math.round(score * 10) / 10,
+    amino: Math.round(amino * 100) / 100,
+    sugar: Math.round(sugar * 100) / 100,
+    cumTemp: Math.round(cumTemp)
+  };
+}
+
+function captureCurrentRecipe() {
+  return {
+    station: document.getElementById("weatherStation")?.value || "tokyo",
+    startDate: document.getElementById("startDate")?.value || "2026-02-01",
+    tempOffset: document.getElementById("tempOffset")?.value || "2.0",
+    kojiType: document.getElementById("kojiType")?.value || "rice",
+    kojiRatio: document.getElementById("kojiRatio")?.value || "10",
+    saltPct: document.getElementById("saltPct")?.value || "12.0",
+    waterPct: document.getElementById("waterPct")?.value || "48.0",
+    crushLevel: document.getElementById("crushLevel")?.value || "3",
+    turnDay: document.getElementById("turnDay")?.value || "120",
+    starterLevel: document.getElementById("starterLevel")?.value || "1"
+  };
+}
+
+function updateMyThresholdPredictionOnKPI() {
+  const myPeakEl = document.getElementById("kpi-myPeakDay");
+  if (!myPeakEl || typeof loadMisoLogStore !== "function") return;
+  const store = loadMisoLogStore();
+  if (!store.myThreshold || !store.myThreshold.enabled || !store.myThreshold.score) {
+    myPeakEl.innerText = "";
+    return;
+  }
+  const targetScore = store.myThreshold.score;
+  const startDateStr = document.getElementById("startDate")?.value || "2026-02-01";
+  const startD = new Date(startDateStr + "T00:00:00");
+
+  const curRecipe = captureCurrentRecipe();
+  let foundDay = null;
+  for (let d = 15; d <= 730; d += 3) {
+    const snap = computeSnapshotAtDay(curRecipe, d);
+    if (snap.score >= targetScore) {
+      foundDay = d;
+      break;
+    }
+  }
+  if (foundDay !== null && !isNaN(startD.getTime())) {
+    const openD = new Date(startD.getTime() + foundDay * 86400000);
+    myPeakEl.innerText = `★ マイ基準食べ頃: ${openD.getFullYear()}/${openD.getMonth() + 1}/${openD.getDate()}頃 (${foundDay}日目)`;
+  } else {
+    myPeakEl.innerText = `★ マイ基準(${targetScore}%): 期間内に未到達`;
+  }
+}
+
+function renderMisoLogs() {
+  if (typeof loadMisoLogStore !== "function") return;
+  const store = loadMisoLogStore();
+  const container = document.getElementById("misoLogsContainer");
+  const statusEl = document.getElementById("myThresholdStatus");
+  const clearBtn = document.getElementById("clearMyThresholdBtn");
+  if (!container) return;
+
+  const predTipHtml =
+    '<span class="miso-tip-wrap" tabindex="0" aria-label="予測の表示場所">' +
+    '<span class="miso-tip-trigger">i</span>' +
+    '<span class="miso-tip-bubble" role="tooltip">' +
+    '<span class="miso-tip-heading">予測の表示場所</span>' +
+    '<span class="miso-tip-body">上の「🍲 仕上がり・食べ頃予測」セクション内の「😋 おいしさ・食べ頃度」カードに、あなた好みの味噌開き目安日が自動表示されます。</span>' +
+    '</span></span>';
+
+  if (store.myThreshold && store.myThreshold.enabled) {
+    if (statusEl) {
+      statusEl.innerHTML = `設定中：<strong>達成スコア ${store.myThreshold.score}%</strong>（うま味 ${store.myThreshold.amino}% / 有効積算温度 ${store.myThreshold.cumTemp}℃・日）${predTipHtml}`;
+    }
+    if (clearBtn) clearBtn.style.display = "inline-block";
+  } else {
+    if (statusEl) {
+      statusEl.innerText = "まだ基準が未登録です。下の記録から「味噌開き日」と味の感想を登録すると自動で設定されます。";
+    }
+    if (clearBtn) clearBtn.style.display = "none";
+  }
+
+  if (!store.logs || store.logs.length === 0) {
+    container.innerHTML = '<div style="text-align:center; padding:14px; color:#7a634e; font-size:0.8rem;">まだ仕込み記録がありません。上の「＋ 仕込みを登録」から今年の仕込みを残してみましょう！</div>';
+    updateMyThresholdPredictionOnKPI();
+    return;
+  }
+
+  const kojiNames = { rice: "米麹", barley: "麦麹", soy: "豆麹", blend: "合わせ麹" };
+  const phaseLabels = {
+    prep: "前日・当日準備",
+    work: "当日仕込み作業",
+    aging: "熟成・天地返し・味噌開き",
+    plan: "計画・調達"
+  };
+  const editingState = window.__inlineTlEditing || null;
+
+  container.innerHTML = store.logs.map((log, idx) => {
+    const r = log.recipe || {};
+    const kLabel = (r.kojiType === "soy") ? "豆麹100%" : `${kojiNames[r.kojiType] || "米麹"}${r.kojiRatio ?? ""}割`;
+    let evalBadge = "";
+    if (log.evalType === "perfect") evalBadge = '<span class="log-badge perfect">🎯 バッチリ美味しい！</span>';
+    else if (log.evalType === "young") evalBadge = '<span class="log-badge young">🌱 まだ若め</span>';
+    else if (log.evalType === "aged") evalBadge = '<span class="log-badge aged">🕰️ 少し深め</span>';
+
+    const snapInfo = log.snapshot
+      ? `<div style="font-size:0.75rem; color:#8c5327; margin-top:4px; font-weight:bold;">経過 ${log.snapshot.days}日時点：スコア ${log.snapshot.score}% / うま味 ${log.snapshot.amino}% / 積算温度 ${log.snapshot.cumTemp}℃・日</div>`
+      : "";
+
+    // [F-LOG-05_INV-TL01_r3] log.id と itemIdx の整合を検証
+    const tlList = Array.isArray(log.timeline) ? log.timeline : [];
+    const isEditingThisCard = Boolean(
+      editingState &&
+      editingState.logIdx === idx &&
+      (!editingState.logId || editingState.logId === log.id) &&
+      Number.isInteger(editingState.itemIdx) &&
+      editingState.itemIdx >= 0 &&
+      editingState.itemIdx < tlList.length
+    );
+    const tlItemsHtml = tlList.length === 0
+      ? `<div style="font-size:0.74rem; color:#7a634e; padding:6px 0;">まだ工程タイムラインの記録はありません。上の入力欄または「🎙️ 音声で作業記録」から残せます。</div>`
+      : tlList.map((entry, itemIdx) => {
+          const pLabel = phaseLabels[entry.phase] || "当日仕込み作業";
+          const tText = entry.timeText ? ` ${entry.timeText}` : "";
+          const cHtml = entry.comment
+            ? `<div style="font-size:0.73rem; color:#5c4633; margin-top:3px;">💬 ${entry.comment}</div>`
+            : "";
+          const imgHtml = entry.photo && entry.photo.dataUrl
+            ? `<div style="margin-top:4px;"><img src="${entry.photo.dataUrl}" alt="工程写真" style="max-width:140px; max-height:96px; border-radius:6px; border:1px solid #e2d5c3; display:block;"></div>`
+            : "";
+          return `
+            <div style="background:#fffdf9; border:1px solid #e5d8c5; border-radius:8px; padding:7px 9px; margin-top:6px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                <div style="font-size:0.76rem; font-weight:bold; color:#5c3a21;">
+                  <span>[${pLabel}${tText}]</span>
+                  <span>${entry.summary || ""}</span>
+                </div>
+                <div style="display:flex; gap:4px; flex-shrink:0;">
+                  <button type="button" onclick="startInlineTimelineEdit(${idx}, ${itemIdx})" style="border:1px solid #cbbba8; background:#faf6f0; color:#5c3a21; border-radius:5px; padding:2px 6px; font-size:0.7rem; cursor:pointer;">編集</button>
+                  <button type="button" onclick="deleteInlineTimelineEntry(${idx}, ${itemIdx})" style="border:1px solid #e2c6c6; background:#fff5f5; color:#991b1b; border-radius:5px; padding:2px 6px; font-size:0.7rem; cursor:pointer;">×</button>
+                </div>
+              </div>
+              ${cHtml}
+              ${imgHtml}
+            </div>
+          `;
+        }).join("");
+
+    const tlActionHtml = isEditingThisCard
+      ? `<div style="display:flex; gap:6px; margin-top:6px;">
+           <button type="button" onclick="updateInlineTimelineEntry(${idx}, ${editingState.itemIdx})" style="flex:1; background:#2c6674; color:#fff; border:none; border-radius:6px; padding:6px; font-size:0.76rem; font-weight:700; cursor:pointer;">💾 タイムラインを更新</button>
+           <button type="button" onclick="cancelInlineTimelineEdit(${idx})" style="background:#f3ece2; color:#5c3a21; border:1px solid #cbbba8; border-radius:6px; padding:6px 10px; font-size:0.76rem; font-weight:700; cursor:pointer;">キャンセル</button>
+         </div>`
+      : `<button type="button" onclick="addInlineTimelineEntry(${idx})" style="width:100%; margin-top:6px; background:#8c5327; color:#fff; border:none; border-radius:6px; padding:6px; font-size:0.76rem; font-weight:700; cursor:pointer;">＋ 工程タイムラインに追加</button>`;
+
+    const tlBoxHtml = `
+      <div class="seq3-timeline-box" style="margin-top:10px; padding:9px 10px; background:#faf6f0; border:1px solid #e2d5c3; border-radius:10px;">
+        <div style="font-size:0.76rem; font-weight:bold; color:#5c3a21; margin-bottom:6px;">🕒 工程タイムライン（前日準備〜当日仕込み〜熟成）</div>
+        <div class="seq3-timeline-form" style="display:grid; grid-template-columns:1fr auto; gap:6px;">
+          <select id="tlPhase_${idx}" style="padding:5px; border-radius:6px; border:1px solid #cbbba8; font-size:0.76rem; background:#fff;">
+            <option value="work">当日仕込み作業</option>
+            <option value="prep">前日・当日準備</option>
+            <option value="aging">熟成・天地返し・味噌開き</option>
+            <option value="plan">計画・調達</option>
+          </select>
+          <input type="time" id="tlTime_${idx}" style="padding:5px; border-radius:6px; border:1px solid #cbbba8; font-size:0.76rem; background:#fff;">
+          <input type="text" id="tlSummary_${idx}" placeholder="作業内容（例：大豆の煮上がり確認・塩切り完了）" style="grid-column:1 / -1; padding:5px 7px; border-radius:6px; border:1px solid #cbbba8; font-size:0.76rem; background:#fff;">
+          <input type="text" id="tlComment_${idx}" placeholder="コメント・気づき（任意・未入力時は非表示）" style="grid-column:1 / -1; padding:5px 7px; border-radius:6px; border:1px solid #cbbba8; font-size:0.76rem; background:#fff;">
+          <label style="grid-column:1 / -1; font-size:0.72rem; color:#5c4633; display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+            <span>📷 写真1枚（任意）:</span>
+            <input type="file" id="tlPhoto_${idx}" accept="image/*" style="font-size:0.72rem; max-width:100%;">
+          </label>
+        </div>
+        ${tlActionHtml}
+        <div class="seq3-timeline-list">${tlItemsHtml}</div>
+      </div>
+    `;
+
+    return `
+      <div class="log-card">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:6px;">
+          <div>
+            <strong style="font-size:0.88rem; color:#3d3126;">${log.title}</strong> ${evalBadge}
+            <div style="font-size:0.75rem; color:#6b5a4b; margin-top:2px;">仕込み日: ${r.startDate} ｜ ${kLabel}・塩分${r.saltPct}%・水分${r.waterPct}%</div>
+          </div>
+          <button type="button" onclick="deleteMisoLog(${idx})" style="background:none; border:none; color:#999; font-size:0.8rem; cursor:pointer;">🗑️</button>
+        </div>
+        ${snapInfo}
+        <div style="margin-top:8px; padding-top:8px; border-top:1px dashed #eee; display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <span style="font-size:0.76rem; font-weight:bold; color:#5c4633;">📅 味噌開き日:</span>
+          <input type="date" value="${log.openDate || ""}" onchange="updateLogOpenDate(${idx}, this.value)" style="padding:4px 6px; border-radius:6px; border:1px solid #ccc; font-size:0.8rem;">
+        </div>
+        <div class="eval-btn-group">
+          <button type="button" class="eval-btn ${log.evalType === 'young' ? 'selected' : ''}" onclick="evaluateMisoLog(${idx}, 'young')">🌱 まだ若め</button>
+          <button type="button" class="eval-btn ${log.evalType === 'perfect' ? 'selected' : ''}" onclick="evaluateMisoLog(${idx}, 'perfect')">🎯 バッチリ！</button>
+          <button type="button" class="eval-btn ${log.evalType === 'aged' ? 'selected' : ''}" onclick="evaluateMisoLog(${idx}, 'aged')">🕰️ 少し深め</button>
+        </div>
+        ${tlBoxHtml}
+      </div>
+    `;
+  }).join("");
+
+  updateMyThresholdPredictionOnKPI();
+}
+
+window.updateLogOpenDate = function(idx, dateVal) {
+  const store = loadMisoLogStore();
+  if (!store.logs[idx]) return;
+  store.logs[idx].openDate = dateVal;
+  if (store.logs[idx].evalType) {
+    evaluateMisoLog(idx, store.logs[idx].evalType, store);
+  } else {
+    saveMisoLogStore(store);
+    renderMisoLogs();
+  }
+};
+
+window.evaluateMisoLog = function(idx, evalType, existingStore) {
+  const store = existingStore || loadMisoLogStore();
+  const log = store.logs[idx];
+  if (!log) return;
+
+  if (!log.openDate) {
+    log.openDate = new Date().toISOString().slice(0, 10);
+  }
+  const d1 = new Date(log.recipe.startDate + "T00:00:00");
+  const d2 = new Date(log.openDate + "T00:00:00");
+  const diffDays = Math.max(1, Math.round((d2 - d1) / 86400000));
+
+  const snap = computeSnapshotAtDay(log.recipe, diffDays);
+  log.evalType = evalType;
+  log.snapshot = snap;
+
+  const factor = (evalType === "young") ? 1.05 : (evalType === "aged") ? 0.95 : 1.0;
+  const calibratedScore = Math.min(98, Math.round(snap.score * factor * 10) / 10);
+
+  store.myThreshold = {
+    enabled: true,
+    score: calibratedScore,
+    amino: snap.amino,
+    cumTemp: snap.cumTemp,
+    sourceLogId: log.id
+  };
+
+  saveMisoLogStore(store);
+  renderMisoLogs();
+};
+
+window.__inlineTlEditing = null;
+
+function readInlinePhotoFile(file) {
+  return new Promise((resolve) => {
+    if (!file) return resolve(null);
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const maxSide = 1024;
+        let w = img.width || 640;
+        let h = img.height || 480;
+        if (Math.max(w, h) > maxSide) {
+          if (w >= h) {
+            h = Math.round((h * maxSide) / w);
+            w = maxSide;
+          } else {
+            w = Math.round((w * maxSide) / h);
+            h = maxSide;
+          }
+        }
+        const canvas = document.createElement("canvas");
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, w, h);
+        resolve({ dataUrl: canvas.toDataURL("image/jpeg", 0.78), width: w, height: h });
+      };
+      img.onerror = () => resolve(null);
+      img.src = String(reader.result || "");
+    };
+    reader.onerror = () => resolve(null);
+    reader.readAsDataURL(file);
+  });
+}
+
+window.addInlineTimelineEntry = async function(logIdx) {
+  const store = loadMisoLogStore();
+  const log = store.logs[logIdx];
+  if (!log) return;
+  const phase = document.getElementById(`tlPhase_${logIdx}`)?.value || "work";
+  const timeVal = document.getElementById(`tlTime_${logIdx}`)?.value || "";
+  const now = new Date();
+  const timeText = timeVal || `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+  const summary = (document.getElementById(`tlSummary_${logIdx}`)?.value || "").trim();
+  const comment = (document.getElementById(`tlComment_${logIdx}`)?.value || "").trim();
+  const file = document.getElementById(`tlPhoto_${logIdx}`)?.files?.[0] || null;
+  const photo = file ? await readInlinePhotoFile(file) : null;
+  if (!summary && !comment && !photo) return;
+  if (!Array.isArray(log.timeline)) log.timeline = [];
+  log.timeline.push({
+    phase,
+    timeText,
+    summary: summary || (photo ? "仕込み写真記録" : "記録メモ"),
+    comment,
+    photo
+  });
+  saveMisoLogStore(store);
+  renderMisoLogs();
+};
+
+window.startInlineTimelineEdit = function(logIdx, itemIdx) {
+  const store = loadMisoLogStore();
+  const log = store.logs[logIdx];
+  const entry = log?.timeline?.[itemIdx];
+  if (!log || !entry) return;
+  window.__inlineTlEditing = { logIdx, logId: log.id || null, itemIdx };
+  renderMisoLogs();
+  const pEl = document.getElementById(`tlPhase_${logIdx}`);
+  const tEl = document.getElementById(`tlTime_${logIdx}`);
+  const sEl = document.getElementById(`tlSummary_${logIdx}`);
+  const cEl = document.getElementById(`tlComment_${logIdx}`);
+  if (pEl) pEl.value = entry.phase || "work";
+  if (tEl) tEl.value = entry.timeText || "";
+  if (sEl) sEl.value = entry.summary || "";
+  if (cEl) cEl.value = entry.comment || "";
+};
+
+/* F-LOG-05_INV-TL01_r3 */
+window.cancelInlineTimelineEdit = function(logIdx) {
+  window.__inlineTlEditing = null;
+  renderMisoLogs();
+};
+
+window.updateInlineTimelineEntry = async function(logIdx, itemIdx) {
+  const store = loadMisoLogStore();
+  const log = store.logs[logIdx];
+  const ed = window.__inlineTlEditing;
+  if (ed && ed.logId && log && log.id && ed.logId !== log.id) {
+    window.__inlineTlEditing = null;
+    renderMisoLogs();
+    return;
+  }
+  const prev = log?.timeline?.[itemIdx];
+  if (!prev) return;
+  const phase = document.getElementById(`tlPhase_${logIdx}`)?.value || prev.phase || "work";
+  const timeText = document.getElementById(`tlTime_${logIdx}`)?.value ?? (prev.timeText || "");
+  const summary = (document.getElementById(`tlSummary_${logIdx}`)?.value || "").trim() || prev.summary || "記録メモ";
+  const comment = (document.getElementById(`tlComment_${logIdx}`)?.value || "").trim();
+  const file = document.getElementById(`tlPhoto_${logIdx}`)?.files?.[0] || null;
+  const nextPhoto = file ? await readInlinePhotoFile(file) : (prev.photo || null);
+  log.timeline[itemIdx] = {
+    ...prev,
+    phase,
+    timeText,
+    summary,
+    comment,
+    photo: nextPhoto
+  };
+  window.__inlineTlEditing = null;
+  saveMisoLogStore(store);
+  renderMisoLogs();
+};
+
+window.deleteInlineTimelineEntry = function(logIdx, itemIdx) {
+  const store = loadMisoLogStore();
+  const log = store.logs[logIdx];
+  if (!log || !Array.isArray(log.timeline)) return;
+  log.timeline.splice(itemIdx, 1);
+  if (window.__inlineTlEditing && window.__inlineTlEditing.logIdx === logIdx && window.__inlineTlEditing.itemIdx === itemIdx) {
+    window.__inlineTlEditing = null;
+  }
+  saveMisoLogStore(store);
+  renderMisoLogs();
+};
+
+window.deleteMisoLog = function(idx) {
+  if (!confirm("この仕込み記録を削除しますか？")) return;
+  const store = loadMisoLogStore();
+  const removed = store.logs[idx];
+  store.logs.splice(idx, 1);
+  if (
+    window.__inlineTlEditing &&
+    (window.__inlineTlEditing.logIdx === idx ||
+      (removed && window.__inlineTlEditing.logId && window.__inlineTlEditing.logId === removed.id))
+  ) {
+    window.__inlineTlEditing = null;
+  }
+  saveMisoLogStore(store);
+  renderMisoLogs();
+};
+
+document.addEventListener("DOMContentLoaded", () => {
+  enhanceStepSliders();
+  syncSaltRiskBadge();
+
+  const sliderSalt = document.getElementById("saltPct");
+  if (sliderSalt) {
+    sliderSalt.addEventListener("input", syncSaltRiskBadge);
+  }
+
+  const lockBtn = document.getElementById("toggleCookingLockBtn");
+  if (lockBtn) {
+    lockBtn.addEventListener("click", () => {
+      const locked = document.body.classList.toggle("cooking-locked");
+      lockBtn.innerText = locked ? "🔒 ロック中（タップで解除）" : "🔓 ロック解除中";
+      lockBtn.style.background = locked ? "#8c5327" : "#fff";
+      lockBtn.style.color = locked ? "#fff" : "#8c5327";
+    });
+  }
+
+  const addLogBtn = document.getElementById("addMisoLogBtn");
+  if (addLogBtn) {
+    addLogBtn.addEventListener("click", () => {
+      const store = loadMisoLogStore();
+      const recipe = captureCurrentRecipe();
+      const titleInput = document.getElementById("newLogTitle");
+      const kojiNames = { rice: "米味噌", barley: "麦味噌", soy: "豆味噌", blend: "合わせ味噌" };
+      const defaultTitle = `${recipe.startDate} 仕込み（${kojiNames[recipe.kojiType] || "手前味噌"}）`;
+      const title = (titleInput && titleInput.value.trim()) ? titleInput.value.trim() : defaultTitle;
+
+      store.logs.unshift({
+        id: "log_" + Date.now(),
+        title,
+        recipe,
+        openDate: "",
+        evalType: null,
+        snapshot: null
+      });
+      if (titleInput) titleInput.value = "";
+      saveMisoLogStore(store);
+      renderMisoLogs();
+    });
+  }
+
+  const clearBtn = document.getElementById("clearMyThresholdBtn");
+  if (clearBtn) {
+    clearBtn.addEventListener("click", () => {
+      const store = loadMisoLogStore();
+      store.myThreshold.enabled = false;
+      saveMisoLogStore(store);
+      renderMisoLogs();
+    });
+  }
+
+  const exportBtn = document.getElementById("exportLogsJsonBtn");
+  if (exportBtn) {
+    exportBtn.addEventListener("click", () => {
+      const store = loadMisoLogStore();
+      const blob = new Blob([JSON.stringify(store, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `temaemiso_logs_${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+  }
+
+  const importInput = document.getElementById("importLogsJsonInput");
+  if (importInput) {
+    importInput.addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (parsed && Array.isArray(parsed.logs)) {
+            saveMisoLogStore(parsed);
+            renderMisoLogs();
+            alert("バックアップを復元しました！");
+          }
+        } catch (err) {
+          alert("JSONファイルの読み込みに失敗しました。");
+        }
+      };
+      reader.readAsText(file);
+    });
+  }
+
+  ["startDate", "weatherStation", "tempOffset", "kojiType", "kojiRatio", "saltPct", "waterPct", "localPresetSelect"].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.addEventListener("input", updateMyThresholdPredictionOnKPI);
+      el.addEventListener("change", updateMyThresholdPredictionOnKPI);
+    }
+  });
+
+  renderMisoLogs();
+});
+</script>
+
+<script id="miso-default-collapsed-script">
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll("details.accordion-panel").forEach((panel) => {
+    panel.open = false;
+  });
+});
+</script>
+
+<!-- [F-SYS-04_F-SYS-05_step1_normalize] #miso-hover-tip-script の重複制御は js/features/ui-common.js へ一本化済み -->
+<!-- ▼ セクション色分けボタンのジャンプ＆自動開閉スクリプト ▼ -->
+<script id="miso-section-jump-script">
+document.addEventListener("DOMContentLoaded", () => {
+  const jumpMap = {
+    basic: () => document.querySelector("details.accordion-panel.sec-basic"),
+    result: () => document.getElementById("forecastPanel") || document.querySelector("details.accordion-panel.sec-result"),
+    theory: () => document.querySelector("details.accordion-panel.sec-theory")
+  };
+
+  document.querySelectorAll("button.role-legend-chip[data-jump-target]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const key = btn.getAttribute("data-jump-target");
+      const target = jumpMap[key] ? jumpMap[key]() : null;
+      if (!target) return;
+
+      target.open = true;
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      window.dispatchEvent(new Event("resize"));
+    });
+  });
+});
+</script>
+<!-- ▼ 右下「トップへ戻る」浮動ボタン ▼ -->
+<style id="miso-back-to-top-style">
+  .miso-back-to-top {
+    position: fixed;
+    right: 16px;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    z-index: 90;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 1.5px solid #e6dfd5;
+    background-color: #8c5327;
+    color: #fbf8f3;
+    box-shadow: 0 4px 12px rgba(61, 49, 38, 0.22);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease, background-color 0.15s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .miso-back-to-top.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+  .miso-back-to-top:hover {
+    background-color: #a86836;
+  }
+  .miso-back-to-top:active {
+    transform: scale(0.94);
+  }
+</style>
 
 <button type="button" id="misoBackToTopBtn" class="miso-back-to-top" aria-label="ページの先頭へ戻る" title="トップへ戻る">
   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -491,6 +3248,319 @@
   </svg>
 </button>
 
-  <script type="module" src="js/main.js?v=20261206c"></script>
+<script id="miso-back-to-top-script">
+document.addEventListener("DOMContentLoaded", () => {
+  const btn = document.getElementById("misoBackToTopBtn");
+  if (!btn) return;
+
+  const toggleVisibility = () => {
+    if (window.scrollY > 240) {
+      btn.classList.add("is-visible");
+    } else {
+      btn.classList.remove("is-visible");
+    }
+  };
+
+  window.addEventListener("scroll", toggleVisibility, { passive: true });
+  toggleVisibility();
+
+  btn.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+});
+</script>
+
+<script id="v13rx-localhost-ux-bridge">
+/* === [V1.3RX Localhost UX Fix: Settings Modal & Voice Helper Bridge] === */
+(function () {
+  if (window.__v13rxLocalhostUxBridgeInstalled) return;
+  window.__v13rxLocalhostUxBridgeInstalled = true;
+
+  const SETTINGS_KEY = "pcc_miso_app_settings_v1";
+  const DEFAULT_SETTINGS = {
+    experienceLevel: "beginner",
+    voiceEnabled: true,
+    voiceLang: "ja-JP",
+    voiceConfirm: true,
+    photoPreset: "standard",
+  };
+
+  function readSettings() {
+    try {
+      const raw = localStorage.getItem(SETTINGS_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        return {
+          ...DEFAULT_SETTINGS,
+          ...parsed,
+          voiceEnabled:
+            parsed?.voiceSettings?.enabled !== undefined
+              ? Boolean(parsed.voiceSettings.enabled)
+              : parsed?.voiceEnabled !== undefined
+              ? Boolean(parsed.voiceEnabled)
+              : true,
+        };
+      }
+    } catch (_) {}
+    return { ...DEFAULT_SETTINGS };
+  }
+
+  function writeSettings(next) {
+    try {
+      const prevRaw = localStorage.getItem(SETTINGS_KEY);
+      const prev = prevRaw ? JSON.parse(prevRaw) : {};
+      const merged = {
+        ...prev,
+        ...next,
+        voiceSettings: {
+          ...(prev.voiceSettings || {}),
+          enabled: Boolean(next.voiceEnabled),
+          lang: next.voiceLang || "ja-JP",
+          requireConfirmBeforeApply: Boolean(next.voiceConfirm),
+        },
+      };
+      localStorage.setItem(SETTINGS_KEY, JSON.stringify(merged));
+    } catch (_) {}
+  }
+
+  function applyLevelBadge(level) {
+    const map = {
+      beginner: "Lv.1 初めて",
+      novice: "Lv.2 2、3回目",
+      intermediate: "Lv.3 慣れたもの",
+      pro: "Lv.4 ベテラン・プロ",
+    };
+    const safe = map[level] ? level : "beginner";
+    document.body.dataset.expLevel = safe;
+    const badge = document.getElementById("currentExpLevelBadge");
+    if (badge) badge.textContent = map[safe];
+  }
+
+  function ensureSettingsModal() {
+    let modal = document.getElementById("rxLocalSettingsModal");
+    if (modal) return modal;
+    modal = document.createElement("div");
+    modal.id = "rxLocalSettingsModal";
+    modal.setAttribute("role", "dialog");
+    modal.setAttribute("aria-modal", "true");
+    modal.setAttribute("aria-label", "アプリ利用設定");
+    modal.style.cssText = [
+      "display:none",
+      "position:fixed",
+      "left:50%",
+      "top:50%",
+      "transform:translate(-50%,-50%)",
+      "width:calc(100vw - 28px)",
+      "max-width:440px",
+      "max-height:84vh",
+      "overflow-y:auto",
+      "z-index:2400",
+      "background:#fbf8f3",
+      "border:2px solid #8c5327",
+      "border-radius:14px",
+      "padding:16px",
+      "box-shadow:0 14px 36px rgba(0,0,0,0.28)",
+      "color:#2c241e",
+    ].join(";");
+
+    modal.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #dfd4c5; padding-bottom:8px; margin-bottom:12px;">
+        <strong style="color:#683b19; font-size:0.98rem;">⚙️ アプリ利用設定</strong>
+        <button type="button" id="rxCloseSettingsBtn" aria-label="閉じる" style="min-width:34px; min-height:34px; border:1px solid #cbbba8; background:#fff; border-radius:8px; font-weight:bold; cursor:pointer;">✕</button>
+      </div>
+      <div style="margin-bottom:10px;">
+        <label for="rxOptLevel" style="display:block; font-size:0.82rem; font-weight:bold; margin-bottom:4px;">経験レベル（4段階）</label>
+        <select id="rxOptLevel" style="width:100%; padding:8px; border-radius:8px; border:1px solid #cbbba8; background:#fff;">
+          <option value="beginner">1. 初めて</option>
+          <option value="novice">2. 2、3回目</option>
+          <option value="intermediate">3. 慣れたもの</option>
+          <option value="pro">4. ベテラン・プロ</option>
+        </select>
+      </div>
+      <label style="display:flex; align-items:center; gap:8px; font-size:0.84rem; margin-bottom:8px;">
+        <input type="checkbox" id="rxOptVoiceEnabled"> 音声入力を有効にする
+      </label>
+      <label style="display:flex; align-items:center; gap:8px; font-size:0.84rem; margin-bottom:12px;">
+        <input type="checkbox" id="rxOptVoiceConfirm"> 反映前に確認プレビューを表示する
+      </label>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button type="button" id="rxSaveSettingsBtn" style="background:#8c5327; color:#fff; border:none; border-radius:8px; padding:8px 16px; font-weight:bold; cursor:pointer;">保存</button>
+      </div>
+    `;
+    document.body.appendChild(modal);
+
+    const closeFn = () => {
+      modal.style.display = "none";
+    };
+    modal.querySelector("#rxCloseSettingsBtn")?.addEventListener("click", closeFn);
+    modal.querySelector("#rxSaveSettingsBtn")?.addEventListener("click", () => {
+      const s = readSettings();
+      const next = {
+        ...s,
+        experienceLevel: modal.querySelector("#rxOptLevel")?.value || "beginner",
+        voiceEnabled: Boolean(modal.querySelector("#rxOptVoiceEnabled")?.checked),
+        voiceConfirm: Boolean(modal.querySelector("#rxOptVoiceConfirm")?.checked),
+      };
+      writeSettings(next);
+      applyLevelBadge(next.experienceLevel);
+      closeFn();
+    });
+    return modal;
+  }
+
+  function ensureVoiceModal() {
+    let modal = document.getElementById("rxLocalVoiceModal");
+    if (modal) return modal;
+    modal = document.createElement("div");
+    modal.id = "rxLocalVoiceModal";
+    modal.setAttribute("role", "dialog");
+    modal.setAttribute("aria-modal", "true");
+    modal.setAttribute("aria-label", "音声入力");
+    modal.style.cssText = [
+      "display:none",
+      "position:fixed",
+      "left:50%",
+      "top:50%",
+      "transform:translate(-50%,-50%)",
+      "width:calc(100vw - 28px)",
+      "max-width:420px",
+      "z-index:2450",
+      "background:#fffdf9",
+      "border:2px solid #2c6674",
+      "border-radius:14px",
+      "padding:16px",
+      "box-shadow:0 14px 36px rgba(0,0,0,0.28)",
+      "color:#2c241e",
+    ].join(";");
+
+    modal.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <strong style="color:#2c6674; font-size:0.95rem;">🎙️ 音声入力アシスタント</strong>
+        <button type="button" id="rxCloseVoiceBtn" aria-label="閉じる" style="min-width:34px; min-height:34px; border:1px solid #cbbba8; background:#f8f3eb; border-radius:8px; font-weight:bold; cursor:pointer;">✕</button>
+      </div>
+      <div id="rxVoiceStatus" style="font-size:0.8rem; color:#695849; margin-bottom:8px;">待機中</div>
+      <textarea id="rxVoiceText" rows="3" placeholder="音声認識または手入力で内容を入力" style="width:100%; box-sizing:border-box; padding:8px; border-radius:8px; border:1px solid #cbbba8; background:#fff;"></textarea>
+      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;">
+        <button type="button" id="rxStartVoiceBtn" style="background:#2c6674; color:#fff; border:none; border-radius:8px; padding:8px 12px; font-weight:bold; cursor:pointer;">🎙️ 音声開始</button>
+        <button type="button" id="rxApplyVoiceBtn" style="background:#8c5327; color:#fff; border:none; border-radius:8px; padding:8px 12px; font-weight:bold; cursor:pointer;">✓ 作業メモへ反映</button>
+      </div>
+    `;
+    document.body.appendChild(modal);
+
+    let ctxState = { scope: "logbook", logIdx: 0 };
+    let rec = null;
+
+    const setStatus = (msg) => {
+      const el = modal.querySelector("#rxVoiceStatus");
+      if (el) el.textContent = msg;
+    };
+
+    const startRec = () => {
+      const s = readSettings();
+      if (!s.voiceEnabled) {
+        setStatus("設定で音声入力がOFFです。手入力をご利用ください。");
+        return;
+      }
+      const Ctor = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+      if (!Ctor) {
+        setStatus("このブラウザは音声認識APIに未対応です。テキスト欄から手入力してください。");
+        return;
+      }
+      try {
+        rec = new Ctor();
+        rec.lang = s.voiceLang || "ja-JP";
+        rec.interimResults = false;
+        rec.maxAlternatives = 1;
+        setStatus("🎙️ 音声を聞き取り中...");
+        rec.onresult = (ev) => {
+          const t = ev?.results?.[0]?.[0]?.transcript || "";
+          const ta = modal.querySelector("#rxVoiceText");
+          if (ta) ta.value = t.trim();
+          setStatus(t.trim() ? "認識完了。内容を確認して反映してください。" : "認識できませんでした。やり直すか手入力してください。");
+        };
+        rec.onerror = (ev) => {
+          setStatus(`音声認識エラー（${ev?.error || "error"}）。手入力をご利用ください。`);
+        };
+        rec.onend = () => {
+          const ta = modal.querySelector("#rxVoiceText");
+          if (ta && !ta.value.trim()) {
+            setStatus("聞き取りを終了しました。やり直すか手入力してください。");
+          }
+        };
+        rec.start();
+      } catch (_) {
+        setStatus("音声認識を開始できませんでした。手入力をご利用ください。");
+      }
+    };
+
+    modal.querySelector("#rxCloseVoiceBtn")?.addEventListener("click", () => {
+      try { if (rec) rec.stop(); } catch (_) {}
+      modal.style.display = "none";
+    });
+    modal.querySelector("#rxStartVoiceBtn")?.addEventListener("click", startRec);
+    modal.querySelector("#rxApplyVoiceBtn")?.addEventListener("click", () => {
+      const ta = modal.querySelector("#rxVoiceText");
+      const val = (ta?.value || "").trim();
+      if (!val) {
+        setStatus("反映するテキストを入力してください。");
+        return;
+      }
+      const titleInput = document.getElementById("newLogTitle");
+      if (titleInput) {
+        titleInput.value = val;
+        titleInput.dispatchEvent(new Event("input", { bubbles: true }));
+        titleInput.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+      modal.style.display = "none";
+    });
+
+    modal.__openWithCtx = (nextCtx = {}, autoStart = false) => {
+      ctxState = { ...ctxState, ...nextCtx };
+      modal.style.display = "block";
+      const s = readSettings();
+      setStatus(s.voiceEnabled ? "準備完了。「🎙️ 音声開始」または手入力をご利用ください。" : "音声入力がOFFです。手入力をご利用ください。");
+      if (autoStart && s.voiceEnabled) {
+        startRec();
+      }
+    };
+
+    return modal;
+  }
+
+  if (typeof window.openAppSettingsModal !== "function") {
+    window.openAppSettingsModal = () => {
+      const modal = ensureSettingsModal();
+      const s = readSettings();
+      const lvlEl = modal.querySelector("#rxOptLevel");
+      const vEl = modal.querySelector("#rxOptVoiceEnabled");
+      const cEl = modal.querySelector("#rxOptVoiceConfirm");
+      if (lvlEl) lvlEl.value = s.experienceLevel || "beginner";
+      if (vEl) vEl.checked = Boolean(s.voiceEnabled);
+      if (cEl) cEl.checked = Boolean(s.voiceConfirm);
+      modal.style.display = "block";
+    };
+  }
+
+  if (typeof window.openVoiceHelper !== "function") {
+    window.openVoiceHelper = (ctx = {}) => {
+      const modal = ensureVoiceModal();
+      modal.__openWithCtx(ctx, Boolean(ctx.autoStart));
+    };
+  }
+
+  const init = () => {
+    const s = readSettings();
+    applyLevelBadge(s.experienceLevel);
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
+
+<script type="module" src="./js/main.js"></script>
 </body>
 </html>

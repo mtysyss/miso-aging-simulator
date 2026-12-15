@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="generated-at" content="2026-12-09T20:52:00+09:00">
+<title>再構築ロードマップ・検証計画書（ROADMAP v1.4）｜手前味噌ナビ</title>
+<style>
+  :root {
+    --bg: #faf7f2;
+    --card: #ffffff;
+    --ink: #2c241e;
+    --muted: #695849;
+    --border: #e3d8ca;
+    --primary: #8c5327;
+    --primary-dark: #683b19;
+    --teal: #2c6674;
+    --ok-bg: #f0fdf4;
+    --ok-fg: #166534;
+    --ok-bd: #bbf7d0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.66;
+    padding: 24px 16px 56px;
+  }
+  .container { max-width: 1020px; margin: 0 auto; }
+  header {
+    position: relative;
+    background: linear-gradient(135deg, #2c6674 0%, #4b3621 100%);
+    color: #fff;
+    border-radius: 16px;
+    padding: 28px 26px 24px;
+    margin-bottom: 22px;
+    border-bottom: 4px solid #d49b63;
+  }
+  .issued-badge {
+    position: absolute;
+    top: 16px;
+    right: 18px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    color: #fff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 99px;
+  }
+  .doc-tag {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.2);
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+  }
+  header h1 { font-size: 1.48rem; line-height: 1.35; margin-bottom: 6px; padding-right: 210px; }
+  header p { font-size: 0.9rem; opacity: 0.92; }
+  section.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px 24px;
+    margin-bottom: 20px;
+  }
+  h2 {
+    font-size: 1.12rem;
+    color: var(--primary-dark);
+    border-bottom: 2px dashed var(--border);
+    padding-bottom: 8px;
+    margin-bottom: 14px;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 0.84rem; margin-top: 8px; }
+  th, td { border: 1px solid #dfd4c5; padding: 9px 10px; text-align: left; vertical-align: top; }
+  th { background: #f5efe6; color: var(--primary-dark); font-weight: 800; }
+  tr:nth-child(even) td { background: #fcfaf7; }
+  code {
+    background: #f3ece2;
+    color: #7a3e13;
+    padding: 1px 6px;
+    border-radius: 5px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.81rem;
+    font-weight: 600;
+  }
+  footer { text-align: center; font-size: 0.8rem; color: var(--muted); margin-top: 24px; }
+  @media (max-width: 640px) {
+    .issued-badge { position: static; display: inline-block; margin-bottom: 10px; }
+    header h1 { padding-right: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="issued-badge">発行日時: 2026-12-09 20:52 JST</div>
+    <div class="doc-tag">REBUILD &amp; VERIFICATION ROADMAP v1.4</div>
+    <h1>再構築ロードマップ・検証計画書（ROADMAP v1.4）</h1>
+    <p>手前味噌 熟成・食べ頃シミュレーター（miso-aging-simulator）｜index.html骨格再構築から最終監査までの段取り</p>
+  </header>
+
+  <section class="card">
+    <h2>1. 段階的再構築ステップ（Step A 〜 Step D）</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>ステップ</th>
+          <th>実施内容</th>
+          <th>完了・通過ゲート基準</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Step A</strong><br>ID・フック差分照合</td>
+          <td>現行 <code>index.html</code> の主要パネル／要素IDと、<code>js/main.js</code>・<code>js/features/*.js</code> が参照するID・イベントフックを照合し、欠落IDを一覧化。</td>
+          <td><code>pys/symbol_index.json</code> と突合し、再構築骨格に必要なID・フック仕様が確定していること。</td>
+        </tr>
+        <tr>
+          <td><strong>Step B</strong><br>クリーン <code>index.html</code> 骨格再構築</td>
+          <td>肥大インラインJSを排し、<code>&lt;script type="module" src="js/main.js"&gt;</code> 読込・設定モーダル導線・工程タイムライン・浮動音声入力フックを備えたクリーンな <code>index.html</code> へ再構築。</td>
+          <td>タグ開閉一致・ID重複0件・<code>js/core/</code> DOM参照0件・<code>build_symbol_index.py</code> 正常完了。</td>
+        </tr>
+        <tr>
+          <td><strong>Step C</strong><br>回帰・E2E全シナリオ検証</td>
+          <td><code>./verify_env_and_e2e.sh</code> および <code>test_e2e_browser.py</code> を実行し、既存機能＋タイムライン＋浮動音声入力＋丸型<code>ⓘ</code>右上の<code>×</code>ボタンを検証。</td>
+          <td>静的検証 <code>ALL PASS</code>、E2E全シナリオ合格、ブラウザ <code>pageerror</code> 0件。</td>
+        </tr>
+        <tr>
+          <td><strong>Step D</strong><br>経験レベル4段階・保存容量・最終監査</td>
+          <td><code>experienceLevel</code> 別ガイド表示密度、<code>misoYYYY-MM-DD</code> 保存・容量内訳、残存DevTools指摘を整理し、最終監査レポートを確定。</td>
+          <td>全フィーチャー動作・マニュアル整合・<code>docs/</code> 最終版確定。</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <footer>
+    手前味噌 熟成・食べ頃シミュレーター（miso-aging-simulator）— 再構築ロードマップ v1.4｜2026-12-09 20:52 JST
+  </footer>
+</div>
+</body>
+</html>

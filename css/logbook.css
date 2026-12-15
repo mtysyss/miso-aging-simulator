@@ -35,3 +35,79 @@
     color: #fff;
     border-color: #8c5327;
   }
+
+
+/* === [Seq-3] 仕込み工程タイムライン・ホバー/タップ詳細・1項目1写真サムネイル === */
+.seq3-timeline-box {
+  margin-top: 10px;
+  padding: 10px;
+  background: #faf6f0;
+  border: 1px solid #e2d6c5;
+  border-radius: 10px;
+}
+.seq3-timeline-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.seq3-timeline-form .full-span {
+  grid-column: 1 / -1;
+}
+.seq3-timeline-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+}
+.seq3-tl-item {
+  position: relative;
+  background: #fff;
+  border: 1px solid #dfd4c5;
+  border-left: 4px solid #8c5327;
+  border-radius: 8px;
+  padding: 7px 10px;
+  cursor: pointer;
+}
+.seq3-tl-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.78rem;
+}
+.seq3-tl-phase {
+  display: inline-block;
+  background: #f3e8d8;
+  color: #683b19;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+}
+.seq3-tl-summary {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #3d3126;
+  margin-top: 3px;
+}
+.seq3-tl-detail {
+  display: none;
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px dashed #e2d6c5;
+  font-size: 0.77rem;
+  color: #5c4633;
+}
+.seq3-tl-item.is-expanded .seq3-tl-detail,
+.seq3-tl-item:hover .seq3-tl-detail {
+  display: block;
+}
+.seq3-tl-thumb {
+  max-width: 100%;
+  max-height: 180px;
+  border-radius: 8px;
+  border: 1px solid #d9c8b4;
+  margin-top: 4px;
+  display: block;
+}

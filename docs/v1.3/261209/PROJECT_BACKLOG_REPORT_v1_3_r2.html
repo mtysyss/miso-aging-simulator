@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="googlebot" content="noindex, nofollow">
+  <meta name="app-version" content="v1_3">
+  <meta name="doc-revision" content="v1_3_r2">
+  <meta name="generated-at" content="2026-12-09T15:47:00+09:00">
+  <title>課題・残タスク管理レポート v1.3 r2 — 手前味噌ナビ</title>
+  <style>
+:root {
+  --bg-kinari: #fbf8f3;
+  --card-bg: #ffffff;
+  --miso-dark: #4a2e16;
+  --miso-main: #8c5327;
+  --miso-sub: #6b4c35;
+  --border-warm: #e5d8c5;
+  --accent-teal: #2c6674;
+  --accent-green: #2e6f40;
+  --accent-amber: #b45309;
+  --badge-done-bg: #e6f4ea;
+  --badge-done-fg: #1e7e34;
+  --badge-wip-bg: #fef3c7;
+  --badge-wip-fg: #92400e;
+  --badge-plan-bg: #e0f2fe;
+  --badge-plan-fg: #075985;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 20px 16px 48px;
+  background: var(--bg-kinari);
+  color: var(--miso-dark);
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  line-height: 1.65;
+}
+.doc-wrap {
+  max-width: 980px;
+  margin: 0 auto;
+  position: relative;
+}
+.issued-badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: #f3e8d8;
+  color: var(--miso-dark);
+  border: 1px solid #d4b895;
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+header.doc-header {
+  padding-top: 30px;
+  border-bottom: 2px solid var(--miso-main);
+  padding-bottom: 14px;
+  margin-bottom: 20px;
+}
+.doc-kicker {
+  display: inline-block;
+  background: var(--miso-main);
+  color: #fff;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 6px;
+  margin-bottom: 6px;
+}
+h1 {
+  margin: 4px 0 8px;
+  font-size: 1.55rem;
+  color: var(--miso-dark);
+}
+.doc-lead {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--miso-sub);
+}
+.meta-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px;
+  background: #f6efe4;
+  border: 1px solid var(--border-warm);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin: 16px 0 22px;
+  font-size: 0.82rem;
+}
+.meta-bar div strong { display: block; color: var(--miso-main); font-size: 0.74rem; }
+section.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-warm);
+  border-radius: 12px;
+  padding: 18px 20px;
+  margin-bottom: 18px;
+  box-shadow: 0 2px 6px rgba(74, 46, 22, 0.04);
+}
+h2 {
+  margin: 0 0 12px;
+  font-size: 1.15rem;
+  color: var(--miso-main);
+  border-left: 4px solid var(--miso-main);
+  padding-left: 10px;
+}
+h3 {
+  margin: 14px 0 8px;
+  font-size: 0.98rem;
+  color: var(--miso-dark);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+  margin: 10px 0;
+}
+th, td {
+  border: 1px solid var(--border-warm);
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  background: #f5ece0;
+  color: var(--miso-dark);
+  font-weight: 700;
+}
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.b-done { background: var(--badge-done-bg); color: var(--badge-done-fg); }
+.b-wip { background: var(--badge-wip-bg); color: var(--badge-wip-fg); }
+.b-plan { background: var(--badge-plan-bg); color: var(--badge-plan-fg); }
+ul, ol { margin: 6px 0 10px 20px; padding: 0; font-size: 0.88rem; }
+li { margin-bottom: 4px; }
+code {
+  background: #f4ede3;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.82rem;
+}
+.doc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+}
+.doc-item {
+  border: 1px solid var(--border-warm);
+  border-radius: 10px;
+  padding: 14px;
+  background: #fffdf9;
+}
+.doc-item a {
+  color: var(--miso-main);
+  font-weight: 700;
+  text-decoration: none;
+  font-size: 1rem;
+}
+.doc-item a:hover { text-decoration: underline; }
+.doc-item p { margin: 6px 0 0; font-size: 0.83rem; color: var(--miso-sub); }
+.note-box {
+  background: #f4f8f9;
+  border-left: 4px solid var(--accent-teal);
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  margin: 10px 0;
+}
+footer.doc-footer {
+  margin-top: 24px;
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--miso-sub);
+}
+</style>
+</head>
+<body>
+<div class="doc-wrap">
+  <div class="issued-badge">発行日時: 2026-12-09 15:47 JST</div>
+  <header class="doc-header">
+    <span class="doc-kicker">BACKLOG &amp; ISSUE TRACKER / v1.3 r2</span>
+    <h1>既知課題・残タスク管理表（v1.3 r2）</h1>
+    <p class="doc-lead">Seq-1〜Seq-3 完了タスクのクローズ記録と、Seq-4（浮動モジュール化）・Seq-5（オプトインAI音声応答）・Seq-6 残タスク一覧</p>
+  </header>
+
+  <div class="meta-bar">
+    <div><strong>完了済み項目</strong>Seq-1 / Seq-2 / Seq-3（タイムライン編集・削除含む）</div>
+    <div><strong>進行中・再設計</strong>Seq-4（ステップA安定化 → ステップB浮動モジュール化）</div>
+    <div><strong>次期実装予定</strong>Seq-5（オプトインAI音声応答）/ Seq-6（統合検証）</div>
+    <div><strong>E2E自動テスト</strong>全9シナリオ合格 / pageerror 0件</div>
+  </div>
+
+  <section class="card">
+    <h2>1. 完了済みタスク（クローズ記録）</h2>
+    <table>
+      <thead>
+        <tr><th>管理ID</th><th>対象・内容</th><th>ステータス</th><th>完了確認結果</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>TSK-13-01</strong></td><td>Seq-1：<code>js/core/storage.js</code> アプリ設定・IndexedDB・タイムライン正規化・<code>miso+日付</code> 命名</td><td><span class="badge b-done">完了</span></td><td><code>js/core/</code> DOM参照0件・静的検証 <code>ALL PASS</code>・E2E 9/9 合格。</td></tr>
+        <tr><td><strong>TSK-13-02</strong></td><td>Seq-2：経験レベル4段階UI・アプリ利用設定モーダル・保存先フォルダ選択</td><td><span class="badge b-done">完了</span></td><td><code>ui-common.js</code> / <code>main.js</code> / <code>index.html</code> 接続完了、オプトインAI既定OFF確認済み。</td></tr>
+        <tr><td><strong>TSK-13-03</strong></td><td>Seq-3：仕込みノートカード（<code>.log-card</code>）工程タイムライン接続・1項目1枚写真（1024px/Q0.78）</td><td><span class="badge b-done">完了</span></td><td><code>renderLogbook</code> 再描画追従・写真自動リサイズ・未入力非表示を実機確認完了。</td></tr>
+        <tr><td><strong>TSK-13-04</strong></td><td>Seq-3 改善：タイムライン項目の「✏️ 編集」上書き更新（＋キャンセル）＆「削除」ボタン明確化</td><td><span class="badge b-done">完了</span></td><td>誤認防止のため「✕」を「削除」ボタンへ変更し、タップ展開＋上部フォーム上書き更新を実機確認完了。</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>2. 残タスク・実装バックログ（優先順）</h2>
+    <table>
+      <thead>
+        <tr><th>管理ID</th><th>優先度</th><th>対象・タスク内容</th><th>ステータス</th><th>完了条件（ゲート）</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>TSK-13-05</strong></td>
+          <td><strong>P0（最優先）</strong></td>
+          <td><strong>Seq-4 ステップA：仕込みノート音声入力の安定化と実機挙動確認</strong><br>初期描画・再描画時の表示追従、エラー時確定ボタン非表示、エラー種別表示、<code>apply_seq4_voice_assist.py</code> の raw 文字列化（<code>SyntaxWarning</code> 解消）。</td>
+          <td><span class="badge b-wip">進行中</span></td>
+          <td>Chrome で初期表示直後から音声入力バーが表示され、文字起こし→プレビュー→確定／取消／手入力および失敗時フォールバックが正常動作すること。</td>
+        </tr>
+        <tr>
+          <td><strong>TSK-13-06</strong></td>
+          <td><strong>P1（高）</strong></td>
+          <td><strong>Seq-4 ステップB：音声入力支援の浮動モジュール化（<code>js/features/voice-helper.js</code>）</strong><br>仕込みノートで検証済みの音声認識・意図解析・確認プレビューUIを浮動モジュールへ切り出し、レシピ・気温設定・仕込みヘルパー・仕込みノートの全セクションから呼び出し可能にする。</td>
+          <td><span class="badge b-plan">合意済・待機</span></td>
+          <td>全セクションから浮動音声UIを起動でき、対象スコープ制限と確定前プレビュー付きで数値・メモ反映および E2E 全通過すること。</td>
+        </tr>
+        <tr>
+          <td><strong>TSK-13-07</strong></td>
+          <td><strong>P1（高）</strong></td>
+          <td><strong>Seq-5：オプトインAI音声応答対応（既定OFF・AI選択・画面/TTS応答）</strong><br>設定モーダルで有効化・利用AI選択・応答スタイル選択時のみ起動する外部AI問合せと画面表示／音声読み上げ（TTS）応答・安全フォールバックを実装。</td>
+          <td><span class="badge b-plan">未着手</span></td>
+          <td>既定OFF時は通信ゼロを維持し、ON時のみ選択AIへ問合せ・応答表示/TTS・通信失敗時フォールバックが動作すること。</td>
+        </tr>
+        <tr>
+          <td><strong>TSK-13-08</strong></td>
+          <td><strong>P2（標準）</strong></td>
+          <td><strong>Seq-6：統合回帰検証・E2Eシナリオ拡充・最終文書＆<code>docs/index.html</code> 同期</strong><br>v1.3 新機能（設定モーダル・タイムライン・編集・浮動音声プレビュー）のE2E検証追加と最終プロジェクト文書更新。</td>
+          <td><span class="badge b-plan">未着手</span></td>
+          <td><code>./verify_env_and_e2e.sh</code> 全合格、<code>symbol_index.json</code> 重複0件、全プロジェクト文書の版数同期完了。</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <footer class="doc-footer">手前味噌 熟成・食べ頃シミュレーター（miso-aging-simulator v1.3）— 既知課題・残タスク管理表（限定公開 / noindex）</footer>
+</div>
+</body>
+</html>

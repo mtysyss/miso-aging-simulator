@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="googlebot" content="noindex, nofollow">
+  <meta name="app-version" content="v1_3">
+  <meta name="doc-revision" content="v1_3_r5">
+  <meta name="generated-at" content="2026-12-09T15:47:00+09:00">
+  <title>プロジェクトマネジメント憲章 v1.3 r5 — 手前味噌ナビ</title>
+  <style>
+:root {
+  --bg-kinari: #fbf8f3;
+  --card-bg: #ffffff;
+  --miso-dark: #4a2e16;
+  --miso-main: #8c5327;
+  --miso-sub: #6b4c35;
+  --border-warm: #e5d8c5;
+  --accent-teal: #2c6674;
+  --accent-green: #2e6f40;
+  --accent-amber: #b45309;
+  --badge-done-bg: #e6f4ea;
+  --badge-done-fg: #1e7e34;
+  --badge-wip-bg: #fef3c7;
+  --badge-wip-fg: #92400e;
+  --badge-plan-bg: #e0f2fe;
+  --badge-plan-fg: #075985;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 20px 16px 48px;
+  background: var(--bg-kinari);
+  color: var(--miso-dark);
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  line-height: 1.65;
+}
+.doc-wrap {
+  max-width: 980px;
+  margin: 0 auto;
+  position: relative;
+}
+.issued-badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: #f3e8d8;
+  color: var(--miso-dark);
+  border: 1px solid #d4b895;
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+header.doc-header {
+  padding-top: 30px;
+  border-bottom: 2px solid var(--miso-main);
+  padding-bottom: 14px;
+  margin-bottom: 20px;
+}
+.doc-kicker {
+  display: inline-block;
+  background: var(--miso-main);
+  color: #fff;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 6px;
+  margin-bottom: 6px;
+}
+h1 {
+  margin: 4px 0 8px;
+  font-size: 1.55rem;
+  color: var(--miso-dark);
+}
+.doc-lead {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--miso-sub);
+}
+.meta-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px;
+  background: #f6efe4;
+  border: 1px solid var(--border-warm);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin: 16px 0 22px;
+  font-size: 0.82rem;
+}
+.meta-bar div strong { display: block; color: var(--miso-main); font-size: 0.74rem; }
+section.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-warm);
+  border-radius: 12px;
+  padding: 18px 20px;
+  margin-bottom: 18px;
+  box-shadow: 0 2px 6px rgba(74, 46, 22, 0.04);
+}
+h2 {
+  margin: 0 0 12px;
+  font-size: 1.15rem;
+  color: var(--miso-main);
+  border-left: 4px solid var(--miso-main);
+  padding-left: 10px;
+}
+h3 {
+  margin: 14px 0 8px;
+  font-size: 0.98rem;
+  color: var(--miso-dark);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+  margin: 10px 0;
+}
+th, td {
+  border: 1px solid var(--border-warm);
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  background: #f5ece0;
+  color: var(--miso-dark);
+  font-weight: 700;
+}
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.b-done { background: var(--badge-done-bg); color: var(--badge-done-fg); }
+.b-wip { background: var(--badge-wip-bg); color: var(--badge-wip-fg); }
+.b-plan { background: var(--badge-plan-bg); color: var(--badge-plan-fg); }
+ul, ol { margin: 6px 0 10px 20px; padding: 0; font-size: 0.88rem; }
+li { margin-bottom: 4px; }
+code {
+  background: #f4ede3;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.82rem;
+}
+.doc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+}
+.doc-item {
+  border: 1px solid var(--border-warm);
+  border-radius: 10px;
+  padding: 14px;
+  background: #fffdf9;
+}
+.doc-item a {
+  color: var(--miso-main);
+  font-weight: 700;
+  text-decoration: none;
+  font-size: 1rem;
+}
+.doc-item a:hover { text-decoration: underline; }
+.doc-item p { margin: 6px 0 0; font-size: 0.83rem; color: var(--miso-sub); }
+.note-box {
+  background: #f4f8f9;
+  border-left: 4px solid var(--accent-teal);
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  margin: 10px 0;
+}
+footer.doc-footer {
+  margin-top: 24px;
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--miso-sub);
+}
+</style>
+</head>
+<body>
+<div class="doc-wrap">
+  <div class="issued-badge">発行日時: 2026-12-09 15:47 JST</div>
+  <header class="doc-header">
+    <span class="doc-kicker">PROJECT CHARTER / v1.3 r5</span>
+    <h1>手前味噌 熟成・食べ頃シミュレーター プロジェクトマネジメント憲章</h1>
+    <p class="doc-lead">Seq-1〜Seq-3 完了・Seq-4（仕込みノート版実装済・浮動モジュール化再設計）およびオプトインAI音声応答（Seq-5）反映版</p>
+  </header>
+
+  <div class="meta-bar">
+    <div><strong>対象アプリ / 版数</strong>miso-aging-simulator v1.3</div>
+    <div><strong>文書版数 / 改訂</strong>v1.3 r5（r4 からの正式更新）</div>
+    <div><strong>アーキテクチャ</strong>19ファイル ES Modules（DOM非依存コア保護）</div>
+    <div><strong>最新検証ゲート</strong>静的 ALL PASS / E2E 9/9 PASS（pageerror 0）</div>
+  </div>
+
+  <section class="card">
+    <h2>1. プロジェクト目的・基本原則（不変条件）</h2>
+    <ul>
+      <li><strong>既存計算・UI基盤の完全保護：</strong> 物理化学計算・気象・予測表示（<code>js/core/aging-engine.js</code>、<code>threshold.js</code>、<code>weather.js</code>、<code>koji-presets.js</code>、<code>forecast-kpi.js</code>、<code>forecast-chart.js</code>）への逆依存ゼロを維持し、<code>js/core/</code> 配下の DOM 参照（<code>document.</code> / <code>window.</code>）0件を厳守する。</li>
+      <li><strong>単一同期初期化とUI規律：</strong> <code>js/main.js</code> による単一同期初期化順序、パステル3色アコーディオン（<code>.sec-basic</code> / <code>.sec-result</code> / <code>.sec-theory</code>）、全アコーディオン初期閉鎖、丸型 ⓘ 中央モーダル、誤操作ロック（<code>body.cooking-locked</code>）を維持する。</li>
+      <li><strong>オフライン・ローカル完結とオプトイン安全原則：</strong> 基本機能はサーバー通信ゼロの端末内完結とし、外部AI連携（オプトインAI音声応答）は<strong>初期OFF（<code>enabled: false</code>）の明示的オプトイン</strong>のみ許可する。</li>
+      <li><strong>保存先尊重：</strong> 既定フォルダへの強制ダウンロードを行わず、フォルダ選択ダイアログ（<code>pickSaveDirectoryOrFallback</code>）および非対応環境フォールバック、PC既定 <code>Documents/misonavi</code>・<code>miso+日付</code> 命名規則・同名フォルダ確認を尊重する。</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>2. AI協働・安全改修ルール（確定プロトコル）</h2>
+    <table>
+      <thead>
+        <tr><th style="width:24%;">ルール項目</th><th>運用基準（決定論的パッチ＆検証ゲート）</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>① 合意先行の原則</strong></td>
+          <td>コード改修・パッチ作成の前に必ず「<strong>1. 方針 / 2. コード / 3. 確認ポイント / 4. 段取り</strong>」を提示し、合意を得た後にのみ Python スクリプト・適用コマンド・テストコマンドを出力する。チャットでの手動コピペ編集指示は行わない。</td>
+        </tr>
+        <tr>
+          <td><strong>② 決定論的パッチと Fail-Fast</strong></td>
+          <td>対象識別子（関数名・<code>id</code>・<code>class</code> および <code>pys/symbol_index.json</code>）を事前確認し、置換箇所の一致数 <code>count == 1</code> を厳密検証する。不一致時は即停止し、<code>pys/_backup/</code> へ自動バックアップしたうえで事後ID・関数一意性を検証する。</td>
+        </tr>
+        <tr>
+          <td><strong>③ 節目ごとのシンボルDB更新</strong></td>
+          <td>大きな機能追加・複数ファイル接続の前後で <code>python3 build_symbol_index.py</code> を実行し、全19ファイル・関数数・ID重複0件を確認する（現行：19/19ファイル、96関数、126ID重複警告0件、99クラス）。</td>
+        </tr>
+        <tr>
+          <td><strong>④ ワンコマンド回帰検証</strong></td>
+          <td>改修後は必ず <code>./verify_env_and_e2e.sh</code>（.venv確認・<code>js/core/</code> DOM非依存0件・静的検証 <code>ALL PASS</code>・ローカルHTTPサーバー経由 E2E全9シナリオ合格・<code>pageerror</code> 0件）を通過させる。</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>3. WBS ＆ 作業シーケンス進捗状況（Seq-1 〜 Seq-6）</h2>
+    <table>
+      <thead>
+        <tr><th>Seq</th><th>対象ブロック / Feature</th><th>状態</th><th>実装・検証実績と次工程の扱い</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Seq-1</strong></td>
+          <td><code>js/core/storage.js</code><br>(F-LOG-06)</td>
+          <td><span class="badge b-done">完了・検証済</span></td>
+          <td><code>pcc_miso_app_settings_v1</code> 永続化、経験レベル・写真・音声・オプトインAI（既定OFF）スキーマ、IndexedDB写真ストア、容量集計、<code>miso+日付</code> フォルダ分類・タイムライン正規化。</td>
+        </tr>
+        <tr>
+          <td><strong>Seq-2</strong></td>
+          <td><code>index.html</code>, <code>ui-common.js</code>, <code>main.js</code><br>(F-SYS-06, 07)</td>
+          <td><span class="badge b-done">完了・検証済</span></td>
+          <td>経験レベル4段階（初めて／2、3回目／慣れたもの／ベテラン・プロ）切替・バッジ表示、アプリ利用設定モーダル、<code>onSettingsChanged</code> 連携、保存先フォルダ選択導線。</td>
+        </tr>
+        <tr>
+          <td><strong>Seq-3</strong></td>
+          <td><code>js/features/logbook.js</code>, <code>css/logbook.css</code><br>(F-HLP-05, 06 / F-LOG-07)</td>
+          <td><span class="badge b-done">完了・ブラウザ確認済</span></td>
+          <td>仕込みノートカード（<code>.log-card</code>）内への4段階工程タイムライン接続、<code>misoYYYY-MM-DD</code> 表示、1項目1枚写真（標準1024px/Q0.78自動リサイズ）、未入力非表示、タップ展開、「✏️ 編集」上書き更新（＋キャンセル）、「削除」ボタン、リロード永続化をブラウザ実機で確認完了。</td>
+        </tr>
+        <tr>
+          <td><strong>Seq-4</strong></td>
+          <td>音声入力支援（文字起こし主体・プレビュー確認）<br>(F-HLP-07 / F-VOX-01)</td>
+          <td><span class="badge b-wip">段階1済・再設計合意</span></td>
+          <td>仕込みノートカード内への音声入力バー実装・E2E通過済み。実機確認（Safari/Chrome切替・初期表示タイミング・他セクション展開要望）を踏まえ、<strong>①仕込みノートでの安定化・挙動確認 → ②各セクション（レシピ・気温・ヘルパー・ノート）から呼び出せる浮動モジュール（<code>js/features/voice-helper.js</code>）化</strong>の2段階方針へ再分析・合意完了。</td>
+        </tr>
+        <tr>
+          <td><strong>Seq-5</strong></td>
+          <td>オプトインAI音声応答対応<br>(F-SYS-07 / F-HLP-08)</td>
+          <td><span class="badge b-plan">設計済・次工程</span></td>
+          <td>設定モーダル（既定OFF）で有効化＋利用AI選択（ChatGPT / Gemini / Copilot / カスタム）＋応答スタイル（画面表示のみ／画面表示＋音声応答TTS）選択時のみ起動する外部AI問合せ・安全フォールバック連携。</td>
+        </tr>
+        <tr>
+          <td><strong>Seq-6</strong></td>
+          <td>統合・回帰検証・文書同期</td>
+          <td><span class="badge b-plan">計画中</span></td>
+          <td>全シーケンス完了後の <code>./verify_env_and_e2e.sh</code> 全通過、最終文書同期、公開用 <code>docs/index.html</code> 更新。</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>4. 改訂履歴（Revision History）</h2>
+    <table>
+      <thead>
+        <tr><th>版数</th><th>発行日時</th><th>主な改訂内容</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>v1.3 r5</td><td>2026-12-09 15:47 JST</td><td>Seq-3（工程タイムライン・1項目1枚写真・編集上書き・削除ボタン）ブラウザ実機確認完了を反映。Seq-4 の実機検証結果を踏まえた「仕込みノート先行確認 → 浮動モジュール化（<code>voice-helper.js</code>）」再分析方針および Seq-5（オプトインAI音声応答）との連携構成を反映。</td></tr>
+        <tr><td>v1.3 r4</td><td>2026-12-09 00:02 JST</td><td>Seq-1・Seq-2 の実装完了および決定論的パッチ・検証ゲート・AI協働ルールの明文化。</td></tr>
+        <tr><td>v1.0〜v1.2</td><td>2026-12-06〜08</td><td>19ファイルES Modules分割完了、v1.3改良立ち上げ、QFD/SDM分析・WBS策定。</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <footer class="doc-footer">手前味噌 熟成・食べ頃シミュレーター（miso-aging-simulator v1.3）— プロジェクト管理文書（限定公開 / noindex）</footer>
+</div>
+</body>
+</html>

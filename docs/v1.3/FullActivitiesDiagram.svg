@@ -1,0 +1,248 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 940" width="1320" height="940" font-family="&#39;Hiragino Sans&#39;, &#39;Hiragino Kaku Gothic ProN&#39;, &#39;Yu Gothic&#39;, &#39;Meiryo&#39;, sans-serif">
+  <defs>
+    <style>
+      .title { font-size: 16px; font-weight: 800; fill: #1a202c; }
+      .sub { font-size: 11px; fill: #4a5568; }
+      .tier-title { font-size: 13.5px; font-weight: 800; fill: #1a202c; }
+      .tier-sub { font-size: 10.5px; fill: #4a5568; }
+      .act-title { font-size: 11.5px; font-weight: 800; fill: #1a202c; }
+      .act-body { font-size: 10px; fill: #2d3748; }
+      .guard { font-size: 9.8px; font-weight: 700; fill: #1a202c; }
+      .tier-frame { fill: #ffffff; stroke: #4a5568; stroke-width: 1.5; }
+      .act-node { fill: #f7fafc; stroke: #2d3748; stroke-width: 1.6; rx: 12; ry: 12; }
+      .act-focus { fill: #ebf8ff; stroke: #2b6cb0; stroke-width: 1.8; rx: 12; ry: 12; }
+      .decision { fill: #fffaf0; stroke: #2d3748; stroke-width: 1.6; }
+      .fork-bar { fill: #1a202c; }
+      .flow { stroke: #1a202c; stroke-width: 1.5; fill: none; marker-end: url(#act-arr); }
+      .flow-dash { stroke: #4a5568; stroke-width: 1.3; stroke-dasharray: 4,3; fill: none; marker-end: url(#act-arr-g); }
+    </style>
+    <marker id="act-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.4 L 10 5 L 0 8.6 z" fill="#1a202c" />
+    </marker>
+    <marker id="act-arr-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.4 L 10 5 L 0 8.6 z" fill="#4a5568" />
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1320" height="940" fill="#f1f5f9" />
+
+  
+  <rect x="16" y="14" width="1288" height="46" rx="6" fill="#ffffff" stroke="#4a5568" stroke-width="1.4" />
+  <text x="30" y="34" class="title">act [手前味噌熟成シミュレーター] 階層分割 アクティビティ図（実装Feature全体 ／ モジュール部分階層）</text>
+  <text x="30" y="50" class="sub">上位階層：実装Feature全体フロー ／ 下位階層：モジュール部分階層（main.js / ui-common.js・base.css / logbook・prep・voice / storage・core・forecast）</text>
+
+  
+  <rect x="16" y="72" width="1288" height="332" rx="8" class="tier-frame" />
+  <rect x="16" y="72" width="236" height="332" rx="8" fill="#edf2f7" stroke="#4a5568" stroke-width="1.4" />
+  <text x="28" y="96" class="tier-title">階層A：実装Feature全体</text>
+  <text x="28" y="113" class="tier-sub">エンドツーエンドの機能処理</text>
+  <text x="28" y="138" class="act-body">• 起動・設定復元・初期状態確定</text>
+  <text x="28" y="154" class="act-body">• 経験レベル4段階UI切替</text>
+  <text x="28" y="170" class="act-body">• 丸型ⓘ開閉・固定・×閉鎖・抑止</text>
+  <text x="28" y="186" class="act-body">• 仕込み当日タイムライン＆写真</text>
+  <text x="28" y="202" class="act-body">• 音声入力支援（確認・手入力）</text>
+  <text x="28" y="218" class="act-body">• ローカル保存＆計算・描画同期</text>
+
+  
+  <circle cx="282" cy="142" r="7" fill="#1a202c" />
+  <line x1="289" y1="142" x2="314" y2="142" class="flow" />
+
+  
+  <rect x="314" y="106" width="230" height="72" class="act-node" />
+  <text x="429" y="125" text-anchor="middle" class="act-title">1. アプリ起動・設定/記録復元</text>
+  <text x="429" y="141" text-anchor="middle" class="act-body">経験レベル・写真/音声設定・ノート復元</text>
+  <text x="429" y="156" text-anchor="middle" class="act-body">全アコーディオン初期閉鎖・初回描画</text>
+
+  
+  <rect x="572" y="108" width="7" height="276" class="fork-bar" />
+  <line x1="544" y1="142" x2="572" y2="142" class="flow" />
+
+  
+  <line x1="579" y1="132" x2="612" y2="132" class="flow" />
+  <rect x="612" y="94" width="266" height="76" class="act-focus" />
+  <text x="745" y="113" text-anchor="middle" class="act-title">2. 丸型ⓘ 吹き出し Feature</text>
+  <text x="745" y="129" text-anchor="middle" class="act-body">PC: hover / pinned スマホ: pinned中央</text>
+  <text x="745" y="144" text-anchor="middle" class="act-body">「×」で即座閉鎖＋再ホバー抑止・流れなし</text>
+  <text x="745" y="159" text-anchor="middle" class="act-body">外側クリック / Esc / 離脱で状態復帰</text>
+
+  
+  <line x1="579" y1="214" x2="612" y2="214" class="flow" />
+  <rect x="612" y="180" width="266" height="68" class="act-node" />
+  <text x="745" y="199" text-anchor="middle" class="act-title">3. 経験レベル4段階・設定 Feature</text>
+  <text x="745" y="215" text-anchor="middle" class="act-body">初めて / 2,3回目 / 慣れたもの / プロ</text>
+  <text x="745" y="230" text-anchor="middle" class="act-body">設定変更時に表示密度・詳細・描画同期</text>
+
+  
+  <line x1="579" y1="296" x2="612" y2="296" class="flow" />
+  <rect x="612" y="258" width="266" height="76" class="act-node" />
+  <text x="745" y="277" text-anchor="middle" class="act-title">4. 当日記録・写真・音声入力 Feature</text>
+  <text x="745" y="293" text-anchor="middle" class="act-body">工程タイムライン・コメント・写真圧縮/上限</text>
+  <text x="745" y="308" text-anchor="middle" class="act-body">音声認識→プレビュー確認→確定/手入力</text>
+  <text x="745" y="323" text-anchor="middle" class="act-body">入力イベント発火で保存・計算と連携</text>
+
+  
+  <line x1="878" y1="214" x2="914" y2="214" class="flow" />
+  <line x1="878" y1="296" x2="914" y2="296" class="flow" />
+  <polygon points="944,216 992,254 944,292 896,254" class="decision" />
+  <text x="944" y="251" text-anchor="middle" class="act-title">保存・再計算</text>
+  <text x="944" y="265" text-anchor="middle" class="act-body">要否判定</text>
+
+  
+  <line x1="992" y1="254" x2="1028" y2="254" class="flow" />
+  <text x="1008" y="247" text-anchor="middle" class="guard">[要]</text>
+
+  <rect x="1028" y="212" width="250" height="84" class="act-node" />
+  <text x="1153" y="231" text-anchor="middle" class="act-title">5. ローカル永続化・描画同期</text>
+  <text x="1153" y="247" text-anchor="middle" class="act-body">localStorage / IndexedDB（通信ゼロ）</text>
+  <text x="1153" y="262" text-anchor="middle" class="act-body">熟成計算・予測KPI・グラフを更新</text>
+  <text x="1153" y="277" text-anchor="middle" class="act-body">検証（verify / E2E / 実遷移）へ接続</text>
+
+  
+  <circle cx="1153" cy="346" r="10" fill="none" stroke="#1a202c" stroke-width="1.8" />
+  <circle cx="1153" cy="346" r="5.5" fill="#1a202c" />
+  <line x1="1153" y1="296" x2="1153" y2="336" class="flow" />
+
+  
+  <path d="M 745 170 L 745 418 L 388 418 L 388 446" class="flow-dash" />
+  <path d="M 745 248 L 745 418 L 658 418 L 658 446" class="flow-dash" />
+  <path d="M 745 334 L 745 418 L 926 418 L 926 446" class="flow-dash" />
+  <path d="M 1153 296 L 1153 418 L 1177 418 L 1177 446" class="flow-dash" />
+
+  
+  <rect x="16" y="426" width="1288" height="498" rx="8" class="tier-frame" />
+  <rect x="16" y="426" width="236" height="498" rx="8" fill="#f0fff4" stroke="#4a5568" stroke-width="1.4" />
+  <text x="28" y="450" class="tier-title">階層B：モジュール部分階層</text>
+  <text x="28" y="467" class="tier-sub">各ファイル・レイヤの内部動作</text>
+  <text x="28" y="492" class="act-body">• B1: index.html &amp; js/main.js</text>
+  <text x="28" y="508" class="act-body">• B2: ui-common.js &amp; css/base.css</text>
+  <text x="28" y="524" class="act-body">• B3: logbook / prep / voice</text>
+  <text x="28" y="540" class="act-body">• B4: core/storage.js &amp; 計算/描画</text>
+  <text x="28" y="564" class="act-body">• SSOT: スタイルは base.css、</text>
+  <text x="36" y="579" class="act-body">  状態は class / data 属性に統一</text>
+
+  
+  <rect x="268" y="446" width="240" height="458" rx="6" fill="#fafafa" stroke="#718096" stroke-width="1.2" />
+  <text x="388" y="466" text-anchor="middle" class="act-title">[B1] index.html ＆ js/main.js</text>
+
+  <rect x="282" y="480" width="212" height="58" class="act-node" />
+  <text x="388" y="499" text-anchor="middle" class="act-title">単一モジュール読込</text>
+  <text x="388" y="515" text-anchor="middle" class="act-body">&lt;script type="module" src="./js/main.js"&gt;</text>
+  <text x="388" y="529" text-anchor="middle" class="act-body">重複スクリプト・重複CSSを排除</text>
+  <line x1="388" y1="538" x2="388" y2="562" class="flow" />
+
+  <rect x="282" y="562" width="212" height="62" class="act-node" />
+  <text x="388" y="581" text-anchor="middle" class="act-title">同期初期化シーケンス実行</text>
+  <text x="388" y="597" text-anchor="middle" class="act-body">storage復元 → 各Feature init</text>
+  <text x="388" y="612" text-anchor="middle" class="act-body">初回描画 → 全アコーディオン閉鎖</text>
+  <line x1="388" y1="624" x2="388" y2="648" class="flow" />
+
+  <rect x="282" y="648" width="212" height="68" class="act-node" />
+  <text x="388" y="667" text-anchor="middle" class="act-title">ハブ・コールバック仲介</text>
+  <text x="388" y="683" text-anchor="middle" class="act-body">onPanelOpened / onSettingsChanged</text>
+  <text x="388" y="698" text-anchor="middle" class="act-body">音声スコープ反映・入力イベント連動</text>
+  <line x1="388" y1="716" x2="388" y2="740" class="flow" />
+
+  <rect x="282" y="740" width="212" height="72" class="act-node" />
+  <text x="388" y="759" text-anchor="middle" class="act-title">境界・検証ガード</text>
+  <text x="388" y="775" text-anchor="middle" class="act-body">既存計算コアへ直接侵入しない</text>
+  <text x="388" y="790" text-anchor="middle" class="act-body">現役コード・仕様・テスト対象で検証</text>
+  <text x="388" y="804" text-anchor="middle" class="act-body">肥大ログ・不要ファイル探索を回避</text>
+
+  
+  <rect x="524" y="446" width="268" height="458" rx="6" fill="#fafafa" stroke="#718096" stroke-width="1.2" />
+  <text x="658" y="466" text-anchor="middle" class="act-title">[B2] ui-common.js ＆ css/base.css</text>
+
+  <rect x="538" y="480" width="240" height="58" class="act-focus" />
+  <text x="658" y="499" text-anchor="middle" class="act-title">DOM補助・委任リスナー登録</text>
+  <text x="658" y="515" text-anchor="middle" class="act-body">ensureTipCloseButtons() / 背景要素確保</text>
+  <text x="658" y="529" text-anchor="middle" class="act-body">pointerleave / mouseover / click / Esc</text>
+  <line x1="658" y1="538" x2="658" y2="562" class="flow" />
+
+  <polygon points="658,562 742,592 658,622 574,592" class="decision" />
+  <text x="658" y="589" text-anchor="middle" class="act-title">操作種別・モード</text>
+  <text x="658" y="603" text-anchor="middle" class="act-body">hover / click / × / 外側</text>
+
+  <rect x="538" y="638" width="240" height="66" class="act-focus" />
+  <text x="658" y="657" text-anchor="middle" class="act-title">closeTipWrap / closeAllPopups</text>
+  <text x="658" y="673" text-anchor="middle" class="act-body">×押下: 対象のみ閉鎖＋suppressed="1"</text>
+  <text x="658" y="688" text-anchor="middle" class="act-body">全体閉鎖: 他要素のsuppressedは保持</text>
+  <line x1="658" y1="622" x2="658" y2="638" class="flow" />
+  <line x1="658" y1="704" x2="658" y2="726" class="flow" />
+
+  <rect x="538" y="726" width="240" height="68" class="act-focus" />
+  <text x="658" y="745" text-anchor="middle" class="act-title">base.css 状態セレクタ適用</text>
+  <text x="658" y="761" text-anchor="middle" class="act-body">:hover / .is-open / [data-tip-suppressed]</text>
+  <text x="658" y="776" text-anchor="middle" class="act-body">JSのスタイル直書き排除・流れ抑止</text>
+  <line x1="658" y1="794" x2="658" y2="816" class="flow" />
+
+  <rect x="538" y="816" width="240" height="72" class="act-node" />
+  <text x="658" y="835" text-anchor="middle" class="act-title">経験レベルUI・設定モーダル</text>
+  <text x="658" y="851" text-anchor="middle" class="act-body">4段階レベル属性反映・設定保存呼出</text>
+  <text x="658" y="866" text-anchor="middle" class="act-body">ジャンプ・トップへ戻る・背景同期</text>
+
+  
+  <rect x="808" y="446" width="236" height="458" rx="6" fill="#fafafa" stroke="#718096" stroke-width="1.2" />
+  <text x="926" y="466" text-anchor="middle" class="act-title">[B3] logbook / prep / voice</text>
+
+  <rect x="822" y="480" width="208" height="76" class="act-node" />
+  <text x="926" y="499" text-anchor="middle" class="act-title">仕込み当日タイムライン構築</text>
+  <text x="926" y="515" text-anchor="middle" class="act-body">時刻・工程・端的な作業内容・メモ</text>
+  <text x="926" y="530" text-anchor="middle" class="act-body">仕込みヘルパー（重石/種水tip等）連携</text>
+  <text x="926" y="545" text-anchor="middle" class="act-body">仕込みノート（評価・基準学習）連携</text>
+  <line x1="926" y1="556" x2="926" y2="582" class="flow" />
+
+  <rect x="822" y="582" width="208" height="68" class="act-node" />
+  <text x="926" y="601" text-anchor="middle" class="act-title">写真添付・リサイズ/圧縮処理</text>
+  <text x="926" y="617" text-anchor="middle" class="act-body">アプリ設定の上限枚数・プリセット適用</text>
+  <text x="926" y="632" text-anchor="middle" class="act-body">縮小・圧縮後に永続化層へ引き渡し</text>
+  <line x1="926" y1="650" x2="926" y2="676" class="flow" />
+
+  <rect x="822" y="676" width="208" height="84" class="act-node" />
+  <text x="926" y="695" text-anchor="middle" class="act-title">音声入力・数値正規化フロー</text>
+  <text x="926" y="711" text-anchor="middle" class="act-body">音声認識→確定前プレビュー表示</text>
+  <text x="926" y="726" text-anchor="middle" class="act-body">コメント／数値単位抽出・刻み丸め</text>
+  <text x="926" y="741" text-anchor="middle" class="act-body">やり直し・手入力フォールバック対応</text>
+  <line x1="926" y1="760" x2="926" y2="786" class="flow" />
+
+  <rect x="822" y="786" width="208" height="72" class="act-node" />
+  <text x="926" y="805" text-anchor="middle" class="act-title">対象欄反映・イベント発火</text>
+  <text x="926" y="821" text-anchor="middle" class="act-body">直接タイムライン追加 or 上部入力欄</text>
+  <text x="926" y="836" text-anchor="middle" class="act-body">input / change 発火で状態同期</text>
+
+  
+  <rect x="1060" y="446" width="228" height="458" rx="6" fill="#fafafa" stroke="#718096" stroke-width="1.2" />
+  <text x="1174" y="466" text-anchor="middle" class="act-title">[B4] storage.js ＆ 計算/描画</text>
+
+  <rect x="1074" y="480" width="200" height="76" class="act-node" />
+  <text x="1174" y="499" text-anchor="middle" class="act-title">localStorage 永続化</text>
+  <text x="1174" y="515" text-anchor="middle" class="act-body">経験レベル・写真/音声設定保存</text>
+  <text x="1174" y="530" text-anchor="middle" class="act-body">レシピ・ノート・タイムライン保存</text>
+  <text x="1174" y="545" text-anchor="middle" class="act-body">JSONバックアップ/リストア対応</text>
+  <line x1="1174" y1="556" x2="1174" y2="582" class="flow" />
+
+  <rect x="1074" y="582" width="200" height="76" class="act-node" />
+  <text x="1174" y="601" text-anchor="middle" class="act-title">IndexedDB 画像保存・容量保護</text>
+  <text x="1174" y="617" text-anchor="middle" class="act-body">圧縮画像格納・使用容量サマリ算出</text>
+  <text x="1174" y="632" text-anchor="middle" class="act-body">容量上限・非対応時の安全フォールバック</text>
+  <text x="1174" y="647" text-anchor="middle" class="act-body">外部ネットワーク通信ゼロを維持</text>
+  <line x1="1174" y1="658" x2="1174" y2="684" class="flow" />
+
+  <rect x="1074" y="684" width="200" height="76" class="act-node" />
+  <text x="1174" y="703" text-anchor="middle" class="act-title">熟成計算コア（変更最小限）</text>
+  <text x="1174" y="719" text-anchor="middle" class="act-body">aging-engine.js / threshold.js</text>
+  <text x="1174" y="734" text-anchor="middle" class="act-body">weather.js / koji-presets.js</text>
+  <text x="1174" y="749" text-anchor="middle" class="act-body">既存計算ロジックの整合性を維持</text>
+  <line x1="1174" y1="760" x2="1174" y2="786" class="flow" />
+
+  <rect x="1074" y="786" width="200" height="72" class="act-node" />
+  <text x="1174" y="805" text-anchor="middle" class="act-title">予測KPI・グラフ描画</text>
+  <text x="1174" y="821" text-anchor="middle" class="act-body">forecast-kpi.js / forecast-chart.js</text>
+  <text x="1174" y="836" text-anchor="middle" class="act-body">凡例ポップオーバー・吹き出し排他連動</text>
+
+  
+  <line x1="508" y1="593" x2="538" y2="593" class="flow" />
+  <line x1="778" y1="852" x2="1074" y2="518" class="flow-dash" />
+  <line x1="1030" y1="822" x2="1074" y2="518" class="flow-dash" />
+  <line x1="1030" y1="616" x2="1074" y2="616" class="flow" />
+  <line x1="508" y1="682" x2="1074" y2="822" class="flow-dash" />
+</svg>

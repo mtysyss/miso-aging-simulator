@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="generated-at" content="2026-12-09T20:52:00+09:00">
+<title>フルFeature QFD / SDM ＆ リスク評価書（v1.4）｜手前味噌ナビ</title>
+<style>
+  :root {
+    --bg: #faf7f2;
+    --card: #ffffff;
+    --ink: #2c241e;
+    --muted: #695849;
+    --border: #e3d8ca;
+    --primary: #8c5327;
+    --primary-dark: #683b19;
+    --teal: #2c6674;
+    --warn-bg: #fffbeb;
+    --warn-fg: #92400e;
+    --warn-bd: #fde68a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.66;
+    padding: 24px 16px 56px;
+  }
+  .container { max-width: 1080px; margin: 0 auto; }
+  header {
+    position: relative;
+    background: linear-gradient(135deg, #4b3621 0%, #8c5327 100%);
+    color: #fff;
+    border-radius: 16px;
+    padding: 28px 26px 24px;
+    margin-bottom: 22px;
+    border-bottom: 4px solid #d49b63;
+  }
+  .issued-badge {
+    position: absolute;
+    top: 16px;
+    right: 18px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    color: #fff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 99px;
+  }
+  .doc-tag {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.2);
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+  }
+  header h1 { font-size: 1.48rem; line-height: 1.35; margin-bottom: 6px; padding-right: 210px; }
+  header p { font-size: 0.9rem; opacity: 0.92; }
+  section.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px 24px;
+    margin-bottom: 20px;
+  }
+  h2 {
+    font-size: 1.12rem;
+    color: var(--primary-dark);
+    border-bottom: 2px dashed var(--border);
+    padding-bottom: 8px;
+    margin-bottom: 14px;
+  }
+  h3 { font-size: 0.98rem; color: var(--teal); margin: 14px 0 8px; }
+  p { font-size: 0.9rem; margin-bottom: 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.83rem; margin-top: 8px; }
+  th, td { border: 1px solid #dfd4c5; padding: 8px 9px; text-align: left; vertical-align: top; }
+  th { background: #f5efe6; color: var(--primary-dark); font-weight: 800; }
+  tr:nth-child(even) td { background: #fcfaf7; }
+  code {
+    background: #f3ece2;
+    color: #7a3e13;
+    padding: 1px 6px;
+    border-radius: 5px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+  .center { text-align: center; }
+  footer { text-align: center; font-size: 0.8rem; color: var(--muted); margin-top: 24px; }
+  @media (max-width: 640px) {
+    .issued-badge { position: static; display: inline-block; margin-bottom: 10px; }
+    header h1 { padding-right: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="issued-badge">発行日時: 2026-12-09 20:52 JST</div>
+    <div class="doc-tag">QFD / SDM &amp; RISK MATRIX v1.4（全Feature統合・index.html再構築対応版）</div>
+    <h1>フルFeature QFD / SDM ＆ リスク評価書（v1.4）</h1>
+    <p>手前味噌 熟成・食べ頃シミュレーター（miso-aging-simulator）｜品質展開・モジュール依存境界・手戻り防止設計</p>
+  </header>
+
+  <section class="card">
+    <h2>1. 統合QFDマトリクス（ユーザー要求 U-01〜07 × 全Feature群）</h2>
+    <p>重み基準：<code>◎</code> = 9（強相関） / <code>○</code> = 3（中相関） / <code>△</code> = 1（弱相関） / <code>─</code> = 0</p>
+    <table>
+      <thead>
+        <tr>
+          <th>ユーザー要求</th>
+          <th class="center">基盤UI<br><code>F-SYS</code></th>
+          <th class="center">気象・配合<br><code>WTH/RCP</code></th>
+          <th class="center">仕込み補助<br><code>F-HLP</code></th>
+          <th class="center">計算・予測<br><code>ENG/OUT</code></th>
+          <th class="center">ノート・基準<br><code>F-LOG</code></th>
+          <th class="center">音声・確認<br><code>ADD-01/03</code></th>
+          <th class="center">TL・写真・保存<br><code>ADD-02/04/06</code></th>
+          <th class="center">設定・容量・AI<br><code>ADD-05/07</code></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>U-01</strong>: 壊れず安定動作し回帰しない</td><td class="center"><strong>◎</strong></td><td class="center">○</td><td class="center">○</td><td class="center"><strong>◎</strong></td><td class="center">○</td><td class="center">○</td><td class="center"><strong>◎</strong></td><td class="center"><strong>◎</strong></td></tr>
+        <tr><td><strong>U-02</strong>: 配合・気温から食べ頃を予測</td><td class="center">○</td><td class="center"><strong>◎</strong></td><td class="center">○</td><td class="center"><strong>◎</strong></td><td class="center">○</td><td class="center">─</td><td class="center">─</td><td class="center">─</td></tr>
+        <tr><td><strong>U-03</strong>: 当日計量・段取りを迷わず進行</td><td class="center">○</td><td class="center">○</td><td class="center"><strong>◎</strong></td><td class="center">△</td><td class="center">○</td><td class="center">○</td><td class="center"><strong>◎</strong></td><td class="center">○</td></tr>
+        <tr><td><strong>U-04</strong>: 手が汚れても声・写真・工程記録</td><td class="center">△</td><td class="center">─</td><td class="center"><strong>◎</strong></td><td class="center">─</td><td class="center"><strong>◎</strong></td><td class="center"><strong>◎</strong></td><td class="center"><strong>◎</strong></td><td class="center">○</td></tr>
+        <tr><td><strong>U-05</strong>: 誤認識・誤操作・上書き防止</td><td class="center">○</td><td class="center">△</td><td class="center"><strong>◎</strong></td><td class="center">─</td><td class="center">○</td><td class="center"><strong>◎</strong></td><td class="center"><strong>◎</strong></td><td class="center"><strong>◎</strong></td></tr>
+        <tr><td><strong>U-06</strong>: 過去記録・マイ基準で自分好みに育成</td><td class="center">─</td><td class="center">○</td><td class="center">─</td><td class="center"><strong>◎</strong></td><td class="center"><strong>◎</strong></td><td class="center">─</td><td class="center"><strong>◎</strong></td><td class="center">○</td></tr>
+        <tr><td><strong>U-07</strong>: 初心者〜熟練者まで負担なく利用</td><td class="center"><strong>◎</strong></td><td class="center">○</td><td class="center"><strong>◎</strong></td><td class="center">△</td><td class="center">○</td><td class="center"><strong>◎</strong></td><td class="center">○</td><td class="center"><strong>◎</strong></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>2. 境界SDM（依存構造マトリクス）＆ スパゲッティ化防止対策</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>モジュール層</th>
+          <th>依存先（許可される方向）</th>
+          <th>禁止される依存（スパゲッティ化要因）</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>index.html</code></td>
+          <td><code>css/*.css</code> および単一の <code>js/main.js</code>（<code>type="module"</code>）</td>
+          <td>肥大インラインJSの追加、複数モジュール直読み、DOMイベントの分散記述</td>
+        </tr>
+        <tr>
+          <td><code>js/main.js</code></td>
+          <td><code>js/features/*.js</code> と <code>js/core/*.js</code></td>
+          <td>複雑な計算式やHTMLテンプレート文字列の抱え込み</td>
+        </tr>
+        <tr>
+          <td><code>js/features/*.js</code></td>
+          <td><code>js/core/*.js</code> および自担当DOM領域</td>
+          <td>他Featureモジュール内部DOMへの無秩序な直接書き換え（ハブ経由で連携）</td>
+        </tr>
+        <tr>
+          <td><code>js/core/*.js</code></td>
+          <td>他の <code>js/core/*.js</code> のみ（<code>aging-engine</code> → <code>weather</code> / <code>koji-presets</code>）</td>
+          <td><code>document</code> / <code>window</code> 参照、<code>js/features/*</code> への逆依存（0件厳守）</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <footer>
+    手前味噌 熟成・食べ頃シミュレーター（miso-aging-simulator）— フルFeature QFD / SDM v1.4｜2026-12-09 20:52 JST
+  </footer>
+</div>
+</body>
+</html>

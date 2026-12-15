@@ -26,9 +26,18 @@ export function readRecipeParams() {
   const turnDay = Number(document.getElementById("turnDay")?.value ?? 120);
   const starterLevel = Number(document.getElementById("starterLevel")?.value ?? 1);
 
-  const theoryKinetic = document.querySelector('input[name="theoryKinetic"]:checked')?.value || "arrhenius";
-  const theoryEnzyme = document.querySelector('input[name="theoryEnzyme"]:checked')?.value || "active";
-  const theorySpatial = document.querySelector('input[name="theorySpatial"]:checked')?.value || "uniform";
+  const theoryKinetic =
+    document.querySelector('input[name="kineticsModel"]:checked')?.value ||
+    document.querySelector('input[name="theoryKinetic"]:checked')?.value ||
+    "arrhenius";
+  const theoryEnzyme =
+    document.querySelector('input[name="enzymeModel"]:checked')?.value ||
+    document.querySelector('input[name="theoryEnzyme"]:checked')?.value ||
+    "deactivation";
+  const theorySpatial =
+    document.querySelector('input[name="spaceModel"]:checked')?.value ||
+    document.querySelector('input[name="theorySpatial"]:checked')?.value ||
+    "two_layer";
 
   return {
     kojiType,
@@ -103,9 +112,16 @@ export function applyRecipeParams(data) {
   setVal("turnDay", data.turnDay);
   setVal("starterLevel", data.starterLevel);
 
-  ["theoryKinetic", "theoryEnzyme", "theorySpatial"].forEach((name) => {
-    if (data[name]) {
-      const radio = document.querySelector(`input[name="${name}"][value="${data[name]}"]`);
+  [
+    ["theoryKinetic", "kineticsModel"],
+    ["theoryEnzyme", "enzymeModel"],
+    ["theorySpatial", "spaceModel"],
+  ].forEach(([keyName, htmlName]) => {
+    const val = data[keyName] || data[htmlName];
+    if (val) {
+      const radio =
+        document.querySelector(`input[name="${htmlName}"][value="${val}"]`) ||
+        document.querySelector(`input[name="${keyName}"][value="${val}"]`);
       if (radio) radio.checked = true;
     }
   });
@@ -150,6 +166,8 @@ export function enhanceStepSliders(onStepChange) {
         const cur = Number(slider.value);
         const next = Math.max(min, Math.min(max, Number((cur + delta).toFixed(4))));
         slider.value = String(next);
+        slider.dispatchEvent(new Event("input", { bubbles: true }));
+        slider.dispatchEvent(new Event("change", { bubbles: true }));
         onStepChange();
       });
       return btn;
@@ -188,7 +206,9 @@ export function initRecipeUi(ctx = {}) {
     el.addEventListener("change", triggerChange);
   });
 
-  document.querySelectorAll('input[name="theoryKinetic"], input[name="theoryEnzyme"], input[name="theorySpatial"]').forEach((r) => {
+  document.querySelectorAll(
+    'input[name="kineticsModel"], input[name="enzymeModel"], input[name="spaceModel"], input[name="theoryKinetic"], input[name="theoryEnzyme"], input[name="theorySpatial"]'
+  ).forEach((r) => {
     r.addEventListener("change", triggerChange);
   });
 

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="googlebot" content="noindex, nofollow">
+  <meta name="generated-at" content="2026-12-09T00:02:00+09:00">
+  <title>機能仕様書・実装管理台帳（v1.3 r3）｜手前味噌ナビ</title>
+  <style>
+    :root {
+      --primary: #8c5327;
+      --primary-dark: #683b19;
+      --teal: #2c6674;
+      --bg: #faf7f2;
+      --card: #ffffff;
+      --text: #362a20;
+      --muted: #695849;
+      --border: #e3d8ca;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.68;
+      padding: 24px 16px 56px;
+    }
+    .container { max-width: 1080px; margin: 0 auto; }
+    header {
+      position: relative;
+      background: linear-gradient(135deg, #2c6674 0%, #1d4650 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 28px 26px 24px;
+      margin-bottom: 22px;
+      border-bottom: 4px solid #7dd3fc;
+    }
+    .issued-badge {
+      position: absolute;
+      top: 16px;
+      right: 18px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 99px;
+    }
+    .doc-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+    header h1 { margin: 0 0 6px; font-size: 1.5rem; padding-right: 190px; }
+    header p { margin: 0; font-size: 0.9rem; opacity: 0.92; }
+    section.card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+    }
+    h2 {
+      font-size: 1.15rem;
+      color: var(--primary-dark);
+      border-bottom: 2px dashed var(--border);
+      padding-bottom: 8px;
+      margin: 0 0 14px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; margin-top: 8px; }
+    th, td { border: 1px solid #dfd4c5; padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { background: #f5efe6; color: var(--primary-dark); font-weight: 800; white-space: nowrap; }
+    tr:nth-child(even) td { background: #fcfaf7; }
+    code {
+      background: #f3ece2;
+      color: #7a3e13;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.81rem;
+    }
+    .badge-done {
+      display: inline-block;
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+      font-weight: 800;
+      font-size: 0.74rem;
+      padding: 2px 8px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+    .badge-plan {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fde68a;
+      font-weight: 800;
+      font-size: 0.74rem;
+      padding: 2px 8px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+    .badge-out {
+      display: inline-block;
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid #cbd5e1;
+      font-weight: 800;
+      font-size: 0.74rem;
+      padding: 2px 8px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+    footer { text-align: center; font-size: 0.8rem; color: var(--muted); margin-top: 24px; }
+    @media (max-width: 640px) {
+      .issued-badge { position: static; display: inline-block; margin-bottom: 10px; }
+      header h1 { padding-right: 0; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="issued-badge">発行日時: 2026-12-09 00:02 JST</div>
+    <div class="doc-tag">FEATURES SPECIFICATION｜v1.3 r3</div>
+    <h1>手前味噌ナビ 機能仕様書・実装ステータス一覧</h1>
+    <p>対象アプリバージョン: v1.3 ｜ 文書改定番号: r3（基盤33機能＋v1.3 Seq-1/Seq-2 実装完了反映版）</p>
+  </header>
+
+  <section class="card">
+    <h2>1. 改訂履歴（Revision History）</h2>
+    <table>
+      <thead>
+        <tr><th>版数</th><th>日時</th><th>改訂内容</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>v1.0 r1</td><td>2026-12-06</td><td>全34フィーチャー体系（F-SYS / F-WTH / F-RCP / F-HLP / F-ENG / F-OUT / F-LOG）策定</td></tr>
+        <tr><td>v1.2 r2</td><td>2026-12-06</td><td>Web版33機能確定（中央モーダル・色線バー凡例・重石横ⓘ・トップ戻る）およびF-WTH-05ネイティブ移管反映</td></tr>
+        <tr><td><strong>v1.3 r3</strong></td><td><strong>2026-12-09 00:02 JST</strong></td><td><strong>v1.3拡張（F-SYS-06: 経験レベル4段階UI、F-SYS-07: アプリ利用設定・オプトインAI既定OFF・保存容量表示・フォルダ選択導線、F-LOG-06: 設定永続化）の実装完了反映</strong></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>2. システム・共通UI（F-SYS）</h2>
+    <table>
+      <thead>
+        <tr><th>Feature ID</th><th>機能名称</th><th>実装モジュール</th><th>ステータス</th><th>仕様概要</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>F-SYS-01</code></td><td>ES Modules 同期初期化</td><td><code>index.html</code>, <code>js/main.js</code></td><td><span class="badge-done">完了・テスト済</span></td><td><code>DOMContentLoaded</code> でイベント登録→設定復元→初回計算描画→アコーディオン初期閉鎖を単一順序で実行。</td></tr>
+        <tr><td><code>F-SYS-02</code></td><td>PWA ホーム画面アイコン</td><td><code>icon-180.png</code>, <code>icon-512.png</code></td><td><span class="badge-done">完了・テスト済</span></td><td>スマホのホーム画面追加に対応したアイコン定義。</td></tr>
+        <tr><td><code>F-SYS-03</code></td><td>和風ヘッダー・一括開閉・トップ戻る</td><td><code>css/base.css</code>, <code>js/main.js</code>, <code>ui-common.js</code></td><td><span class="badge-done">完了・テスト済</span></td><td>全アコーディオン一括開閉ボタン（<code>#btnToggleAll</code>）および右下スクロールトップ戻るボタン（<code>#misoBackToTopBtn</code>）。</td></tr>
+        <tr><td><code>F-SYS-04</code></td><td>3色パステルアコーディオンナビ</td><td><code>css/base.css</code>, <code>ui-common.js</code></td><td><span class="badge-done">完了・テスト済</span></td><td>基本入力・結果予測・理論詳細の3領域を色分けチップで展開＆スムーズスクロール。</td></tr>
+        <tr><td><code>F-SYS-05</code></td><td>丸型 ⓘ 中央モーダル吹き出し</td><td><code>css/base.css</code>, <code>ui-common.js</code></td><td><span class="badge-done">完了・テスト済</span></td><td>全9箇所の ⓘ アイコンに統一 <code>×</code> ボタンとスマホ幅(640px以下)中央モーダル表示を適用。</td></tr>
+        <tr><td><code>F-SYS-06</code></td><td>経験レベル4段階UI切替（v1.3 Seq-2）</td><td><code>index.html</code>, <code>ui-common.js</code>, <code>js/main.js</code></td><td><span class="badge-done">完了・テスト済</span></td><td><code>beginner</code>（初めて）／<code>novice</code>（2、3回目）／<code>intermediate</code>（慣れたもの）／<code>pro</code>（ベテラン・プロ）の4段階切替、<code>body.dataset.expLevel</code> 反映、ヘッダーバッジ（<code>#currentExpLevelBadge</code>）表示、<code>pro</code> 選択時の理論パネル連動展開。</td></tr>
+        <tr><td><code>F-SYS-07</code></td><td>アプリ利用設定モーダル＆フォルダ選択（v1.3 Seq-2）</td><td><code>index.html</code>, <code>ui-common.js</code>, <code>storage.js</code></td><td><span class="badge-done">完了・テスト済</span></td><td><code>#openAppSettingsBtn</code> から開く設定モーダル。経験レベル・写真プリセット/上限・音声入力確認・オプトインAI設定（<strong>既定OFF</strong>）・ローカル保存使用量表示・<code>pickSaveDirectoryOrFallback()</code> による保存先フォルダ選択（<code>showDirectoryPicker</code>＋フォールバック）を実装。</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>3. 気象・配合・ヘルパー・計算エンジン・出力・記録（基盤33機能 ＋ v1.3拡張）</h2>
+    <table>
+      <thead>
+        <tr><th>分類</th><th>Feature ID</th><th>機能概要</th><th>実装モジュール</th><th>ステータス</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>気象連携</strong></td>
+          <td><code>F-WTH-01..04</code><br><code>F-WTH-05</code></td>
+          <td>5地点気象台平年値・仕込み開始日/期間・気象庁CSV貼付解析・日内正弦波気温モデル（<code>F-WTH-05</code> 外部API自動取得はネイティブ版へ移管）</td>
+          <td><code>js/core/weather.js</code><br><code>js/features/weather-ui.js</code></td>
+          <td><span class="badge-done">WTH-01..04 完了</span><br><span class="badge-out">WTH-05 移管</span></td>
+        </tr>
+        <tr>
+          <td><strong>レシピ配合</strong></td>
+          <td><code>F-RCP-01..07</code></td>
+          <td>4種麹・合わせ比率バー・ご当地味噌おまかせ7種・スライダー242本目盛り・<code>[-][+]</code>微調整・塩分9%未満低塩警告バッジ</td>
+          <td><code>js/core/koji-presets.js</code><br><code>js/features/recipe-ui.js</code><br><code>css/controls.css</code></td>
+          <td><span class="badge-done">完了・テスト済</span></td>
+        </tr>
+        <tr>
+          <td><strong>仕込みヘルパー</strong></td>
+          <td><code>F-HLP-01..04</code></td>
+          <td>4モード材料逆算（当日実測含む）・重石目安 ⓘ 吹き出し・計量カード＆買い物メモコピー・段取りリスト・仕込み中誤操作ロック</td>
+          <td><code>js/features/prep-helper.js</code><br><code>css/helper.css</code></td>
+          <td><span class="badge-done">完了・テスト済</span></td>
+        </tr>
+        <tr>
+          <td><strong>計算エンジン</strong></td>
+          <td><code>F-ENG-01..04</code></td>
+          <td>競合理論スイッチ（アレニウス/WLF/酵素失活/2層モデル）・6時間刻み数値積分（Δt=0.25）・対水塩分/Awハードル判定・CIE L*a*b*色調＆ピークスコア算出</td>
+          <td><code>js/core/aging-engine.js</code><br>（DOM参照 0件）</td>
+          <td><span class="badge-done">完了・テスト済</span></td>
+        </tr>
+        <tr>
+          <td><strong>予測結果出力</strong></td>
+          <td><code>F-OUT-01..06</code></td>
+          <td>カビ・失敗安心チェック・仕上がりKPI＆色見本・4タブCanvasグラフ・タップ色線バー凡例吹き出し・マイ基準線描画・全時系列CSV出力</td>
+          <td><code>js/features/forecast-kpi.js</code><br><code>js/features/forecast-chart.js</code><br><code>css/forecast.css</code></td>
+          <td><span class="badge-done">完了・テスト済</span></td>
+        </tr>
+        <tr>
+          <td><strong>仕込みノート・保存基盤</strong></td>
+          <td><code>F-LOG-01..05</code><br><code>F-LOG-06</code> (Seq-1)</td>
+          <td>樽カード登録・味噌開き3段階評価・マイ基準逆算統合（<code>threshold.js</code>）・JSONバックアップ入出力・v1.3アプリ設定永続化＆保存容量計測（<code>storage.js</code>）</td>
+          <td><code>js/core/storage.js</code><br><code>js/core/threshold.js</code><br><code>js/features/logbook.js</code></td>
+          <td><span class="badge-done">完了・テスト済</span></td>
+        </tr>
+        <tr>
+          <td><strong>v1.3 次期拡張</strong></td>
+          <td><code>Seq-3 / Seq-4</code></td>
+          <td>仕込み当日タイムライン記録・環境メタ・ローカル写真添付保存、および音声入力支援（文字起こし＋反映前プレビュー確認）</td>
+          <td><code>js/features/logbook.js</code> 等</td>
+          <td><span class="badge-plan">次工程（設計・着手待ち）</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <footer>
+    手前味噌 熟成・食べ頃シミュレーター（miso-aging-simulator） 機能仕様書・実装管理台帳（v1.3 r3）｜発行: 2026-12-09 00:02 JST
+  </footer>
+</div>
+</body>
+</html>

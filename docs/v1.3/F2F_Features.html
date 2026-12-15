@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>手前味噌熟成シミュレーター：抽出Feature一覧＆改定推移インフォグラフィック</title>
+<style>
+  :root {
+    --bg: #f6f2ea;
+    --card: #ffffff;
+    --ink: #2a211b;
+    --muted: #665546;
+    --accent: #8c5327;
+    --accent-soft: #f6ece1;
+    --teal: #2c6674;
+    --teal-soft: #e8f3f5;
+    --sage: #2f6f4e;
+    --sage-soft: #e9f5ee;
+    --plum: #684587;
+    --plum-soft: #f2ecf8;
+    --line: #ddd0be;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 24px;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+    line-height: 1.55;
+  }
+  .wrap { max-width: 1240px; margin: 0 auto; }
+  header {
+    background: var(--card);
+    border: 1.5px solid var(--line);
+    border-radius: 14px;
+    padding: 20px 24px;
+    margin-bottom: 22px;
+    box-shadow: 0 6px 18px rgba(42, 33, 27, 0.06);
+  }
+  header h1 { margin: 0 0 6px; font-size: 1.35rem; color: var(--accent); }
+  header p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+
+  .section-title {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin: 26px 0 12px;
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .section-title span { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+
+  .grid-features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+  }
+  .f-card {
+    background: var(--card);
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .f-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .f-id {
+    font-size: 0.76rem;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .f-status {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--sage-soft);
+    color: var(--sage);
+  }
+  .f-status.rev { background: var(--plum-soft); color: var(--plum); }
+  .f-status.ext { background: var(--teal-soft); color: var(--teal); }
+  .f-card h3 { margin: 0 0 6px; font-size: 0.98rem; }
+  .f-card ul { margin: 0; padding-left: 18px; font-size: 0.84rem; color: var(--muted); }
+  .f-card li { margin-bottom: 3px; }
+
+  .evo-list { display: flex; flex-direction: column; gap: 16px; }
+  .evo-card {
+    background: var(--card);
+    border: 1.5px solid var(--line);
+    border-radius: 14px;
+    padding: 16px 18px;
+  }
+  .evo-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    border-bottom: 1px dashed var(--line);
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+  }
+  .evo-header h3 { margin: 0; font-size: 1rem; color: var(--ink); }
+  .evo-tag {
+    font-size: 0.76rem;
+    font-weight: 800;
+    color: var(--plum);
+    background: var(--plum-soft);
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .stages {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+  }
+  .stage {
+    position: relative;
+    background: #fcfaf6;
+    border: 1px solid #e3d7c6;
+    border-radius: 10px;
+    padding: 11px 13px;
+  }
+  .stage-step {
+    font-size: 0.73rem;
+    font-weight: 800;
+    color: var(--teal);
+    margin-bottom: 4px;
+  }
+  .stage-title { font-size: 0.88rem; font-weight: 800; margin-bottom: 4px; }
+  .stage-desc { font-size: 0.8rem; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>手前味噌熟成シミュレーター：抽出 Feature 一覧 ＆ 改定推移</h1>
+    <p>ノートブック上の設計・対話記録から抽出した Feature 群と、議論・検証を経て改良・改定された主要 Feature の変遷（実装済みコードの逆引きではなく仕様・対話ベースで整理）。</p>
+  </header>
+
+  <div class="section-title">1. 抽出された Feature 一覧 <span>設計・対話で扱われた全領域</span></div>
+  <div class="grid-features">
+    <div class="f-card">
+      <div class="f-head"><span class="f-id">F-SYS-01〜05</span><span class="f-status rev">改定あり</span></div>
+      <h3>システム・UI共通基盤</h3>
+      <ul>
+        <li>PWA/SPA骨格、麻の葉ヘッダー、3色アコーディオン初期閉鎖・一括開閉・ジャンプ</li>
+        <li>丸型 ⓘ 吹き出し（位置補正・中央表示・右上 × ボタン・固定・抑止）</li>
+        <li>設定リセット・キャッシュ更新制御</li>
+      </ul>
+    </div>
+    <div class="f-card">
+      <div class="f-head"><span class="f-id">F-WTH-01〜05</span><span class="f-status">基準＋拡張</span></div>
+      <h3>気象・期間入力</h3>
+      <ul>
+        <li>5地点平年値、仕込み日・日数、温度オフセット＆ゆらぎ幅、気象庁CSV解析</li>
+        <li>オプトイン前提の外部公共気象API連携（F-WTH-05）</li>
+      </ul>
+    </div>
+    <div class="f-card">
+      <div class="f-head"><span class="f-id">F-RCP-01〜07</span><span class="f-status">基準機能</span></div>
+      <h3>レシピ・麹設定</h3>
+      <ul>
+        <li>麹種別（米/麦/豆/合わせ）、ご当地味噌おまかせ7種プリセット</li>
+        <li>麹歩合・塩分・加水率・潰し粒度・天地返し日・種味噌・[-][+]・低塩警告</li>
+      </ul>
+    </div>
+    <div class="f-card">
+      <div class="f-head"><span class="f-id">F-ENG-01〜04</span><span class="f-status">計算コア</span></div>
+      <h3>物理化学・発酵計算</h3>
+      <ul>
+        <li>ハードル理論安全判定、6時間刻み日内正弦波＋反応速度論</li>
+        <li>競合理論切替（アレニウス・酵素失活・2層空間）＆スナップショット</li>
+      </ul>
+    </div>
+    <div class="f-card">
+      <div class="f-head"><span class="f-id">F-HLP-01〜04</span><span class="f-status rev">改定あり</span></div>
+      <h3>仕込みヘルパー</h3>
+      <ul>
+        <li>4モード逆算（杯数・出来上がりkg・乾燥大豆g・当日煮大豆＋麹実測）</li>
+        <li>買い物メモコピー、酒粕カバー対応チェックリスト、誤操作ロック</li>
+      </ul>
+    </div>
+    <div class="f-card">
+      <div class="f-head"><span class="f-id">F-OUT-01〜05</span><span class="f-status rev">改定あり</span></div>
+      <h3>仕上がり・食べ頃予測出力</h3>
+      <ul>
+        <li>安心チェック、KPIカード・色見本・マイ基準目安日、CSV出力</li>
+        <li>4タブCanvasグラフ＆タップ凡例吹き出し（色付き横線バー反映）</li>
+      </ul>
+    </div>
+    <div class="f-card">
+      <div class="f-head"><span class="f-id">F-LOG-01〜05 / Seq-1,3</span><span class="f-status rev">改定あり</span></div>
+      <h3>仕込みノート・当日記録・保存</h3>
+      <ul>
+        <li>仕込み登録・樽カード・評価・マイ基準学習・JSON入出力・localStorage保存</li>
+        <li>当日工程タイムライン、1項目1写真（1024px/Q0.78）・IndexedDB・miso+日付</li>
+      </ul>
+    </div>
+    <div class="f-card">
+      <div class="f-head"><span class="f-id">Seq-2,4 / F-ADD / F-NAT</span><span class="f-status ext">拡張・改定</span></div>
+      <h3>経験レベル・音声入力・AI・Native</h3>
+      <ul>
+        <li>経験レベル4段階UI（beginner/novice/intermediate/pro）＆アプリ設定</li>
+        <li>音声入力（文字起こし主体・録音非保存・確認プレビュー・直接/上部選択・手入力）</li>
+        <li>オプトインAI音声応答（F-ADD-07）＆ネイティブ共有連携（F-NAT-*）</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section-title">2. 改良・改定された主要 Feature の推移 <span>初期設計 → 課題発見・議論 → 改定方針</span></div>
+  <div class="evo-list">
+    <div class="evo-card">
+      <div class="evo-header">
+        <h3>丸型 ⓘ 情報アイコンと吹き出し（F-SYS-04 / F-SYS-05）</h3>
+        <span class="evo-tag">状態遷移・閉じ挙動・端末差の改定</span>
+      </div>
+      <div class="stages">
+        <div class="stage">
+          <div class="stage-step">第1段階：初期ツールチップ</div>
+          <div class="stage-title">ホバー／クリック表示と位置補正</div>
+          <div class="stage-desc">補足説明を ⓘ 吹き出しで提示し、画面端の見切れ補正やスマホ中央表示を導入。</div>
+        </div>
+        <div class="stage">
+          <div class="stage-step">第2段階：実機検証での課題</div>
+          <div class="stage-title">× で閉じない・流れる・ホバー残り</div>
+          <div class="stage-desc">PC/iPhone 検証で「クリック固定後に × で閉じない」「閉じるときに流れる」「× 後もホバーが残る」課題を特定。</div>
+        </div>
+        <div class="stage">
+          <div class="stage-step">第3段階：状態遷移の改定</div>
+          <div class="stage-title">クリック固定へ切替・抑止・2状態/3状態分離</div>
+          <div class="stage-desc">クリック時に一時ホバーを解除して固定化し、× で即閉鎖＋再ホバー抑止・流れ防止へ整理。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="evo-card">
+      <div class="evo-header">
+        <h3>音声入力支援（Seq-4 / F-ADD-01・03・07）</h3>
+        <span class="evo-tag">確認フロー・反映先選択・スコープ拡張の改定</span>
+      </div>
+      <div class="stages">
+        <div class="stage">
+          <div class="stage-step">第1段階：作業メモ音声入力</div>
+          <div class="stage-title">コメント入力・手入力フォールバック</div>
+          <div class="stage-desc">手荒れ時向けに文字起こし主体（録音非保存）とプレビュー確認・手入力切替を設計。</div>
+        </div>
+        <div class="stage">
+          <div class="stage-step">第2段階：数値・4スコープ拡張</div>
+          <div class="stage-title">数値正規化と各セクション連携</div>
+          <div class="stage-desc">logbook / recipe / weather / helper へ反映先を広げ、刻み値丸めや非対応時案内を整備。</div>
+        </div>
+        <div class="stage">
+          <div class="stage-step">第3段階：運用モード選択の改定</div>
+          <div class="stage-title">直接タイムライン追加 vs 上部入力欄反映</div>
+          <div class="stage-desc">アプリ利用設定でデフォルト挙動を選べる構成へ改定し、AI音声応答はオプトイン既定OFFで分離。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="evo-card">
+      <div class="evo-header">
+        <h3>仕込み当日記録・重石目安・グラフ凡例（F-HLP / F-LOG / F-OUT / Seq-3）</h3>
+        <span class="evo-tag">注記の吹き出し化・凡例色統一・タイムライン分離</span>
+      </div>
+      <div class="stages">
+        <div class="stage">
+          <div class="stage-step">第1段階：初期表示・ノート記録</div>
+          <div class="stage-title">重石注釈の直書き・ノート中心記録</div>
+          <div class="stage-desc">重石目安に条件文を直接記載し、仕込みノートとグラフ凡例を初期形態で運用。</div>
+        </div>
+        <div class="stage">
+          <div class="stage-step">第2段階：UI・凡例・重石 ⓘ 改良</div>
+          <div class="stage-title">重石 ⓘ 吹き出し化・凡例横線バー＆色反映</div>
+          <div class="stage-desc">重石条件を丸型 ⓘ 吹き出しへ移行し、グラフ凡例吹き出しの線色・横線バー表示へ修正。</div>
+        </div>
+        <div class="stage">
+          <div class="stage-step">第3段階：当日タイムライン＆保存分離</div>
+          <div class="stage-title">工程タイムライン・写真圧縮・IDB/LS分離</div>
+          <div class="stage-desc">工程・時刻・簡潔表示＋展開詳細、1項目1写真・miso+日付整理、設定・画像保存の分離へ拡張。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

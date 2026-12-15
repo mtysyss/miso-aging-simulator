@@ -1,0 +1,188 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 820" width="1240" height="820" font-family="&#39;Hiragino Sans&#39;, &#39;Yu Gothic&#39;, &#39;Meiryo&#39;, sans-serif">
+  <defs>
+    <style>
+      .diagram-title { font-size: 16px; font-weight: 800; fill: #1f2428; }
+      .diagram-sub { font-size: 11px; fill: #4a5568; }
+      .part-title { font-size: 13px; font-weight: 800; fill: #1f2428; }
+      .part-sub { font-size: 10.5px; fill: #4a5568; }
+      .act-label { font-size: 11.5px; font-weight: 700; fill: #1a202c; }
+      .act-sub { font-size: 10px; fill: #4a5568; }
+      .guard { font-size: 10px; font-weight: 700; fill: #1a202c; }
+      .partition-bg { fill: #ffffff; stroke: #718096; stroke-width: 1.4; }
+      .partition-hdr { fill: #edf2f7; stroke: #718096; stroke-width: 1.4; }
+      .action { fill: #f7fafc; stroke: #2d3748; stroke-width: 1.6; rx: 12; ry: 12; }
+      .decision { fill: #fffaf0; stroke: #2d3748; stroke-width: 1.6; }
+      .fork-join { fill: #1a202c; }
+      .flow { stroke: #1a202c; stroke-width: 1.6; fill: none; marker-end: url(#uml-arrow); }
+    </style>
+    <marker id="uml-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#1a202c" />
+    </marker>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1240" height="820" fill="#f8fafc" />
+
+  
+  <rect x="16" y="14" width="1208" height="44" fill="#ffffff" stroke="#718096" stroke-width="1.4" />
+  <text x="28" y="34" class="diagram-title">act [手前味噌熟成シミュレーター] Feature統合・丸型ⓘ吹き出し制御 アクティビティ図</text>
+  <text x="28" y="49" class="diagram-sub">パーティション：初期化・ローカル保存（main.js / storage.js）／ 吹き出し状態制御（ui-common.js / base.css）／ Feature連携（経験レベル・記録・音声・計算）</text>
+
+  
+  <rect x="16" y="66" width="360" height="738" class="partition-bg" />
+  <rect x="16" y="66" width="360" height="38" class="partition-hdr" />
+  <text x="196" y="83" text-anchor="middle" class="part-title">index.html / main.js / storage.js</text>
+  <text x="196" y="97" text-anchor="middle" class="part-sub">エントリー・ローカル保存・同期初期化</text>
+
+  
+  <rect x="376" y="66" width="488" height="738" class="partition-bg" />
+  <rect x="376" y="66" width="488" height="38" class="partition-hdr" />
+  <text x="620" y="83" text-anchor="middle" class="part-title">js/features/ui-common.js &amp; css/base.css</text>
+  <text x="620" y="97" text-anchor="middle" class="part-sub">丸型ⓘ 状態遷移・閉じる・抑止・位置制御</text>
+
+  
+  <rect x="864" y="66" width="360" height="738" class="partition-bg" />
+  <rect x="864" y="66" width="360" height="38" class="partition-hdr" />
+  <text x="1044" y="83" text-anchor="middle" class="part-title">Feature群（経験レベル・記録・音声・計算）</text>
+  <text x="1044" y="97" text-anchor="middle" class="part-sub">UI切替・当日タイムライン・音声入力・予測描画</text>
+
+  
+  <circle cx="196" cy="132" r="9" fill="#1a202c" />
+  <line x1="196" y1="141" x2="196" y2="166" class="flow" />
+
+  
+  <rect x="56" y="166" width="280" height="44" class="action" />
+  <text x="196" y="185" text-anchor="middle" class="act-label">index.html から ./js/main.js 読込</text>
+  <text x="196" y="199" text-anchor="middle" class="act-sub">css/base.css をスタイル主系として適用</text>
+  <line x1="196" y1="210" x2="196" y2="236" class="flow" />
+
+  
+  <rect x="56" y="236" width="280" height="48" class="action" />
+  <text x="196" y="256" text-anchor="middle" class="act-label">ローカル設定・記録の復元</text>
+  <text x="196" y="272" text-anchor="middle" class="act-sub">localStorage / IndexedDB（通信ゼロ・フォールバック）</text>
+  <line x1="196" y1="284" x2="196" y2="310" class="flow" />
+
+  
+  <rect x="66" y="310" width="260" height="7" class="fork-join" />
+  
+  <line x1="196" y1="317" x2="196" y2="352" class="flow" />
+  
+  <path d="M 326 313 L 406 313 L 406 188 L 446 188" class="flow" />
+  
+  <path d="M 326 313 L 368 313 L 368 134 L 914 134 L 914 166" class="flow" />
+
+  
+  <rect x="56" y="352" width="280" height="48" class="action" />
+  <text x="196" y="372" text-anchor="middle" class="act-label">アコーディオン初期閉鎖の確定</text>
+  <text x="196" y="388" text-anchor="middle" class="act-sub">全 details.accordion-panel を閉鎖状態で起動</text>
+
+  
+  <rect x="894" y="166" width="300" height="52" class="action" />
+  <text x="1044" y="186" text-anchor="middle" class="act-label">経験レベル4段階UIの反映</text>
+  <text x="1044" y="202" text-anchor="middle" class="act-sub">初めて / 2,3回目 / 慣れたもの / ベテラン・プロ</text>
+  <line x1="1044" y1="218" x2="1044" y2="246" class="flow" />
+
+  <rect x="894" y="246" width="300" height="52" class="action" />
+  <text x="1044" y="266" text-anchor="middle" class="act-label">仕込み当日タイムライン・ノートの連携</text>
+  <text x="1044" y="282" text-anchor="middle" class="act-sub">工程・時刻・作業内容・コメント・写真（上限/圧縮）</text>
+  <line x1="1044" y1="298" x2="1044" y2="326" class="flow" />
+
+  <rect x="894" y="326" width="300" height="52" class="action" />
+  <text x="1044" y="346" text-anchor="middle" class="act-label">音声入力支援（プレビュー確認・手入力切替）</text>
+  <text x="1044" y="362" text-anchor="middle" class="act-sub">コメント／数値パラメータ反映・非対応時フォールバック</text>
+  <line x1="1044" y1="378" x2="1044" y2="406" class="flow" />
+
+  <rect x="894" y="406" width="300" height="52" class="action" />
+  <text x="1044" y="426" text-anchor="middle" class="act-label">熟成計算・予測KPI・グラフ描画の同期</text>
+  <text x="1044" y="442" text-anchor="middle" class="act-sub">既存計算コア保護・ポップオーバー／パネル連動</text>
+
+  
+  <rect x="446" y="164" width="348" height="48" class="action" />
+  <text x="620" y="184" text-anchor="middle" class="act-label">initUiCommon() ＆ 閉じるボタン補完</text>
+  <text x="620" y="200" text-anchor="middle" class="act-sub">ensureTipCloseButtons() / 単一イベント委任登録</text>
+  <line x1="620" y1="212" x2="620" y2="236" class="flow" />
+
+  
+  <polygon points="620,236 634,248 620,260 606,248" class="decision" />
+  <line x1="620" y1="260" x2="620" y2="282" class="flow" />
+
+  
+  <rect x="470" y="282" width="300" height="40" class="action" />
+  <text x="620" y="306" text-anchor="middle" class="act-label">状態: closed（.is-open なし / 非表示）</text>
+  <line x1="620" y1="322" x2="620" y2="346" class="flow" />
+
+  
+  <polygon points="620,346 750,382 620,418 490,382" class="decision" />
+  <text x="620" y="379" text-anchor="middle" class="act-label">端末・操作判定</text>
+  <text x="620" y="393" text-anchor="middle" class="act-sub">タッチ/狭幅 vs PC hover/click</text>
+
+  
+  <path d="M 750 382 L 824 382 L 824 446 L 735 446" class="flow" />
+  <text x="756" y="375" class="guard">[PC &amp; mouseover &amp; !suppressed]</text>
+
+  
+  <rect x="495" y="426" width="240" height="40" class="action" />
+  <text x="615" y="450" text-anchor="middle" class="act-label">状態: hover（一時ホバー表示）</text>
+
+  
+  <path d="M 495 446 L 404 446 L 404 248 L 606 248" class="flow" />
+  <text x="410" y="439" class="guard">[pointerleave]</text>
+
+  
+  <line x1="615" y1="466" x2="615" y2="496" class="flow" />
+  <text x="622" y="485" class="guard">[click]</text>
+
+  
+  <path d="M 555 400 L 555 496" class="flow" />
+  <text x="438" y="416" class="guard">[タッチ/狭幅タップ 或いは PC click]</text>
+
+  
+  <polygon points="585,496 599,508 585,520 571,508" class="decision" />
+  <line x1="585" y1="520" x2="585" y2="542" class="flow" />
+
+  
+  <rect x="435" y="542" width="350" height="46" class="action" />
+  <text x="610" y="561" text-anchor="middle" class="act-label">状態: pinned（.is-open 付与・×ボタン表示）</text>
+  <text x="610" y="576" text-anchor="middle" class="act-sub">PC: 右端はみ出し補正 / スマホ: 中央固定・流れる動き抑止</text>
+  <line x1="610" y1="588" x2="610" y2="612" class="flow" />
+
+  
+  <polygon points="610,612 735,648 610,684 485,648" class="decision" />
+  <text x="610" y="645" text-anchor="middle" class="act-label">pinned 中の操作</text>
+  <text x="610" y="659" text-anchor="middle" class="act-sub">本文 / ×ボタン / 外側・Esc</text>
+
+  
+  <path d="M 735 648 L 842 648 L 842 565 L 785 565" class="flow" />
+  <text x="742" y="641" class="guard">[本文クリック]</text>
+  <text x="778" y="608" class="guard">pinned維持</text>
+
+  
+  <line x1="560" y1="669" x2="520" y2="706" class="flow" />
+  <text x="458" y="694" class="guard">[× クリック]</text>
+
+  <rect x="392" y="706" width="206" height="44" class="action" />
+  <text x="495" y="725" text-anchor="middle" class="act-label">closeTipWrap(wrap, {suppressHover:true})</text>
+  <text x="495" y="739" text-anchor="middle" class="act-sub">data-tip-suppressed="1" 付与・フォーカス解除</text>
+
+  
+  <line x1="660" y1="669" x2="710" y2="706" class="flow" />
+  <text x="676" y="694" class="guard">[外側・Esc・他操作]</text>
+
+  <rect x="612" y="706" width="206" height="44" class="action" />
+  <text x="715" y="725" text-anchor="middle" class="act-label">closeAllPopups(false)</text>
+  <text x="715" y="739" text-anchor="middle" class="act-sub">他要素の suppressed は保持・背景同期</text>
+
+  
+  <polygon points="605,766 619,778 605,790 591,778" class="decision" />
+  <line x1="495" y1="750" x2="591" y2="778" class="flow" />
+  <line x1="715" y1="750" x2="619" y2="778" class="flow" />
+
+  
+  <path d="M 591 778 L 388 778 L 388 248 L 606 248" class="flow" />
+  <text x="394" y="771" class="guard">→ closed</text>
+
+  
+  <circle cx="1044" cy="516" r="11" fill="none" stroke="#1a202c" stroke-width="1.8" />
+  <circle cx="1044" cy="516" r="6" fill="#1a202c" />
+  <line x1="1044" y1="458" x2="1044" y2="505" class="flow" />
+</svg>

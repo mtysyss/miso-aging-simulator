@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>開発プロセス・AI協働の教訓まとめ（miso-aging-simulator スレッド振り返り）</title>
+<style>
+  :root {
+    --bg: #f5f2eb;
+    --paper: #ffffff;
+    --ink: #2c241d;
+    --muted: #5f5043;
+    --line: #dfd4c5;
+    --brand: #7c441e;
+    --brand-soft: #f7ede2;
+    --teal: #1f5f6b;
+    --teal-soft: #e7f3f5;
+    --red: #a82828;
+    --red-soft: #fdf0f0;
+    --sage: #266141;
+    --sage-soft: #eaf5ef;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 24px 16px 56px;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+    line-height: 1.7;
+    font-size: 14.5px;
+  }
+  .container {
+    max-width: 1020px;
+    margin: 0 auto;
+  }
+  header {
+    background: linear-gradient(135deg, #5a3114 0%, #864d24 60%, #245763 100%);
+    color: #ffffff;
+    border-radius: 14px;
+    padding: 28px 28px 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 6px 20px rgba(44, 36, 29, 0.12);
+  }
+  .tag {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 999px;
+    padding: 2px 12px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  header h1 {
+    margin: 0 0 8px;
+    font-size: 1.5rem;
+    line-height: 1.35;
+  }
+  header p {
+    margin: 0;
+    font-size: 0.92rem;
+    color: #f3ece4;
+  }
+  section.card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 22px 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(44, 36, 29, 0.04);
+  }
+  h2 {
+    margin: 0 0 14px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--brand-soft);
+    color: var(--brand);
+    font-size: 1.16rem;
+  }
+  .lesson-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(295px, 1fr));
+    gap: 14px;
+  }
+  .lesson-item {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 15px 16px;
+    background: #fcfaf7;
+  }
+  .lesson-num {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 800;
+    color: var(--teal);
+    background: var(--teal-soft);
+    padding: 2px 9px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+  .lesson-item h3 {
+    margin: 0 0 6px;
+    font-size: 0.98rem;
+    color: var(--ink);
+  }
+  .lesson-item p {
+    margin: 0 0 8px;
+    font-size: 0.87rem;
+    color: var(--muted);
+  }
+  .rule-box {
+    background: var(--sage-soft);
+    border-left: 3.5px solid var(--sage);
+    padding: 7px 10px;
+    border-radius: 5px;
+    font-size: 0.83rem;
+    color: #1c4730;
+    font-weight: 600;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+    font-size: 0.86rem;
+  }
+  th, td {
+    border: 1px solid var(--line);
+    padding: 9px 11px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--brand-soft);
+    color: var(--brand);
+    font-weight: 800;
+  }
+  tr:nth-child(even) td {
+    background: #fcfaf7;
+  }
+  .pill-bad {
+    display: inline-block;
+    background: var(--red-soft);
+    color: var(--red);
+    font-weight: 700;
+    font-size: 0.76rem;
+    padding: 1px 7px;
+    border-radius: 4px;
+    margin-bottom: 3px;
+  }
+  .pill-good {
+    display: inline-block;
+    background: var(--sage-soft);
+    color: var(--sage);
+    font-weight: 700;
+    font-size: 0.76rem;
+    padding: 1px 7px;
+    border-radius: 4px;
+    margin-bottom: 3px;
+  }
+  code {
+    background: #f2ece3;
+    color: #6b3612;
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.86em;
+  }
+  ul.checklist {
+    margin: 0;
+    padding-left: 20px;
+  }
+  ul.checklist li {
+    margin-bottom: 7px;
+  }
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.82rem;
+    margin-top: 24px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="tag">LESSONS LEARNED &amp; GOVERNANCE SUMMARY</div>
+    <h1>手前味噌熟成シミュレーター：スレッド振り返り＆開発・AI協働の教訓</h1>
+    <p>対象プロジェクト：<code>miso-aging-simulator</code>｜作成日：2026年12月10日｜再発防止と次スレッドでの完全一本化に向けた実務指針</p>
+  </header>
+
+  <section class="card">
+    <h2>1. 本スレッドで得られた7つの重要教訓</h2>
+    <div class="lesson-grid">
+      <div class="lesson-item">
+        <span class="lesson-num">教訓 01｜ディスク・検索事故防止</span>
+        <h3>出力先ディレクトリを走査対象に含めると自己参照で無限肥大化する</h3>
+        <p><code>terminal_output/</code> へリダイレクトしながら親ディレクトリ（<code>..</code>）全体を再帰検索したため、出力ファイル自身を検索・追記し続け、1ファイルで133GB（全体142.8GB）まで肥大化した。</p>
+        <div class="rule-box">対策：検索は現役ソース・仕様・テストのホワイトリスト指定に限定し、出力先・履歴・仮想環境を必ず除外する。</div>
+      </div>
+
+      <div class="lesson-item">
+        <span class="lesson-num">教訓 02｜過度な絞り込みの回避</span>
+        <h3>全体を巻き込むのも1ファイルだけに絞るのも危険</h3>
+        <p>無差別検索は容量爆発を招く一方、極端に1ファイルだけへ限定するとプロジェクト全体の配線や重複が見えなくなる。Eclipseのプロジェクトツリー等から現役フォルダを適切に指定する必要がある。</p>
+        <div class="rule-box">対策：<code>index.html</code>・<code>css/</code>・<code>js/</code>・<code>docs/</code>・検証本体を過不足なく対象に含める。</div>
+      </div>
+
+      <div class="lesson-item">
+        <span class="lesson-num">教訓 03｜履歴保全と削除の切り分け</span>
+        <h3>過去の試行スクリプトやバックアップを安易に削除しない</h3>
+        <p>個人開発では過去の試行・失敗スクリプトや <code>_backup/</code> に経緯が保存されており、容量整理のつもりでまとめて消すと復旧や経緯追跡ができなくなる。</p>
+        <div class="rule-box">対策：容量肥大の真因を <code>du</code> で特定し、不要な肥大ログのみをピンポイントで処理する。</div>
+      </div>
+
+      <div class="lesson-item">
+        <span class="lesson-num">教訓 04｜構造整合性と一本化の徹底</span>
+        <h3>「大枠OK・リスクあり」のまま配線や実装へ進まない</h3>
+        <p>丸型 <code>ⓘ</code> 吹き出しの制御を <code>ui-common.js</code> へ寄せたものの、<code>index.html</code> に <code>&lt;script type="module" src="./js/main.js"&gt;</code> の配線がなく、さらに <code>index.html</code> 側の重複CSSやJS側のインラインスタイル直書きが残っていた。</p>
+        <div class="rule-box">対策：SSOT（スタイルは <code>base.css</code>、状態はDOMクラス／属性）への一本化を完全に固めてから配線・検証へ進む。</div>
+      </div>
+
+      <div class="lesson-item">
+        <span class="lesson-num">教訓 05｜推測排除と1対1対応</span>
+        <h3>機能単位の集約ではなく、全ファイルを1対1で照合する</h3>
+        <p>設計図や整理表で複数ファイルを「機能・責務単位」に丸めると、「このファイルがこの役割のはず」という推測が入り込む余地が生まれる。</p>
+        <div class="rule-box">対策：実装対象ファイル一覧（全22ファイル）を1対1で明示し、未確認事項は実コードで確認してから記載する。</div>
+      </div>
+
+      <div class="lesson-item">
+        <span class="lesson-num">教訓 06｜仕様の変遷と抜け漏れ防止</span>
+        <h3>直近の課題に集中すると過去の確定仕様が抜け落ちやすい</h3>
+        <p>吹き出しやモジュール配線の議論に集中すると、初期確定していた「買い物メモコピー」「酒粕段取りチェック」「安心チェックバナー」「CSV出力」「JSONバックアップ」「<code>.misonavi_meta.json</code> 連番判定」「1手Undo」等が要約から漏れやすい。</p>
+        <div class="rule-box">対策：1206時点・1209時点・現時点の変遷を台帳で突合し、全Featureの抜けを補完して維持する。</div>
+      </div>
+
+      <div class="lesson-item">
+        <span class="lesson-num">教訓 07｜図表・出力形式の厳密遵守</span>
+        <h3>正式なUML記法と指示された出力形式をそのまま守る</h3>
+        <p>注釈メモ入りの概念図ではなく正式なUML（アクティビティ図・シーケンス図・状態遷移図）が求められ、また画像生成の日本語文字化け時には指示通りSVGコードをテキストでそのまま出力することが重要。</p>
+        <div class="rule-box">対策：指示された形式・記法・出力手段以外の余計な処理を行わない。</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>2. 失敗パターンと改善後の運用ルール対比表</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:180px;">観点</th>
+          <th>本スレッドで起きた問題（Before）</th>
+          <th>確立した改善ルール（After）</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>コマンド・検索対象</strong></td>
+          <td><span class="pill-bad">NG</span> <code>grep -rnE ... .. &gt; ../terminal_output/log.txt</code> で出力先まで再帰走査し133GB化。</td>
+          <td><span class="pill-good">OK</span> 現役コード・仕様・テストパスを明示指定し、出力先・<code>_backup</code>・<code>.venv</code> を除外。</td>
+        </tr>
+        <tr>
+          <td><strong>実装の進め方</strong></td>
+          <td><span class="pill-bad">NG</span> 重複CSS・JS直書き・責務混在を残したままモジュール配線だけ先に進めようとした。</td>
+          <td><span class="pill-good">OK</span> 設計整合・SSOT一本化（重複撤去・状態クラス統一・単一エントリー配線）をセットで完結。</td>
+        </tr>
+        <tr>
+          <td><strong>吹き出し状態遷移</strong></td>
+          <td><span class="pill-bad">NG</span> PCホバーとクリック固定が競合し、<code>×</code> で閉じない・閉じる際に流れる・再表示される。</td>
+          <td><span class="pill-good">OK</span> PC（3状態）とスマホ（2状態）を分離し、<code>×</code> 時は対象閉鎖＋<code>data-tip-suppressed="1"</code>・流れ防止。</td>
+        </tr>
+        <tr>
+          <td><strong>設計図・網羅性</strong></td>
+          <td><span class="pill-bad">NG</span> 複数ファイルを機能名で集約し、個別ファイルや過去確定仕様に抜け・推測の余地が残った。</td>
+          <td><span class="pill-good">OK</span> 全実装ファイル1対1対応・過去版との変遷突合・正式UML図と統合仕様書で網羅。</td>
+        </tr>
+        <tr>
+          <td><strong>開発プロセス</strong></td>
+          <td><span class="pill-bad">NG</span> 場当たり的な修正やロールバックで機能が消えたり混在したりした。</td>
+          <td><span class="pill-good">OK</span> 小さな反復検証（アジャイルの良さ）に、事前確認・SSOT・非破壊統制を組み合わせる。</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>3. 次スレッドでの実行チェックリスト（完全一本化フェーズ）</h2>
+    <ul class="checklist">
+      <li><strong>実コード確認（読み取り専用）：</strong> <code>index.html</code> 内の重複 <code>.miso-tip-*</code> CSS該当行、<code>css/base.css</code>、<code>js/features/ui-common.js</code> を対象限定で確認する。</li>
+      <li><strong>完全一本化スクリプトの適用：</strong> ①<code>index.html</code> の重複スタイル撤去、②<code>ui-common.js</code> の状態クラス／属性主導（<code>closeTipWrap</code> 分離・インライン直書き排除）への統一、③<code>index.html</code> 末尾への <code>&lt;script type="module" src="./js/main.js"&gt;&lt;/script&gt;</code> 配線を一括で整合させる。</li>
+      <li><strong>検証ゲートの通過：</strong> シンボルインデックス更新・静的検証、ブラウザE2Eテスト（特に丸型 <code>ⓘ</code> 開閉・<code>×</code> 閉鎖・390px収まりを含む全シナリオ）、PC／スマホ実画面での状態遷移（流れる動きなし・再ホバー抑止）を確認する。</li>
+      <li><strong>既存機能・履歴の保護：</strong> <code>js/core/</code> の計算ロジック、オフライン・通信ゼロ原則、および <code>pys/_backup/</code> 等の過去履歴ファイルを破壊しない。</li>
+    </ul>
+  </section>
+
+  <footer>
+    手前味噌熟成シミュレーター（miso-aging-simulator）— スレッド教訓・開発ガバナンスまとめ（2026-12-10）
+  </footer>
+</div>
+</body>
+</html>

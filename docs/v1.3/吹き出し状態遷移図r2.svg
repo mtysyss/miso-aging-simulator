@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 660" width="1160" height="660" role="img" aria-label="丸型i情報アイコン状態遷移仕様図（PC 3状態・スマホ 2状態）">
+  <rect x="0" y="0" width="1160" height="660" rx="16" fill="#faf7f2" />
+
+  
+  <text x="32" y="38" font-family="sans-serif" font-size="20" font-weight="bold" fill="#4a2a12">丸型 ⓘ 情報アイコン＆吹き出し：確定状態遷移仕様図</text>
+  <text x="32" y="60" font-family="sans-serif" font-size="13" fill="#6b5848">PC（3状態：待機／一時ホバー／クリック固定）とスマホ・タッチ端末（2状態：待機／固定）の分離および「流れる」動き防止</text>
+
+  
+  <rect x="28" y="78" width="1104" height="245" rx="14" fill="#ffffff" stroke="#d9c7b2" stroke-width="1.5" />
+  <rect x="44" y="92" width="176" height="24" rx="12" fill="#8c5327" />
+  <text x="132" y="108" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="bold" fill="#ffffff">PC・ポインタ端末（3状態）</text>
+  <text x="232" y="109" font-family="sans-serif" font-size="14" font-weight="bold" fill="#5c3a21">クリックした瞬間に「一時ホバー」を解除して「クリック固定」へ切替</text>
+
+  
+  <rect x="52" y="142" width="190" height="82" rx="10" fill="#faf7f2" stroke="#8c5327" stroke-width="1.8" />
+  <text x="147" y="170" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#4a2a12">① 待機（closed）</text>
+  <text x="147" y="190" text-anchor="middle" font-family="sans-serif" font-size="11.5" fill="#6b5848">吹き出し：非表示</text>
+  <text x="147" y="208" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#6b5848">固定：なし / ホバー抑止：なし</text>
+
+  
+  <line x1="242" y1="183" x2="346" y2="183" stroke="#8c5327" stroke-width="2.2" />
+  <polygon points="346,178 355,183 346,188" fill="#8c5327" />
+  <text x="298" y="172" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="bold" fill="#8c5327">マウスオーバー</text>
+
+  
+  <rect x="355" y="142" width="215" height="82" rx="10" fill="#fef6e7" stroke="#b45309" stroke-width="2" />
+  <text x="462" y="170" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#92400e">② 一時ホバー（hover）</text>
+  <text x="462" y="190" text-anchor="middle" font-family="sans-serif" font-size="11.5" fill="#92400e">カーソルが ⓘ 上にある間だけ表示</text>
+  <text x="462" y="208" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#92400e">固定状態（.is-open）：OFF</text>
+
+  
+  <path d="M 385 142 C 340 116, 210 116, 172 137" stroke="#2c5f6b" stroke-width="1.8" fill="none" />
+  <polygon points="177,140 167,141 171,132" fill="#2c5f6b" />
+  <text x="278" y="128" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="bold" fill="#2c5f6b">カーソル離脱（mouseleave）</text>
+
+  
+  <line x1="570" y1="183" x2="684" y2="183" stroke="#2f612b" stroke-width="2.4" />
+  <polygon points="684,178 693,183 684,188" fill="#2f612b" />
+  <text x="631" y="166" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="bold" fill="#2f612b">クリック</text>
+  <text x="631" y="180" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="bold" fill="#2f612b">（一時ホバー解除）</text>
+
+  
+  <rect x="693" y="142" width="225" height="82" rx="10" fill="#e6f4ea" stroke="#2f612b" stroke-width="2.2" />
+  <text x="805" y="170" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1e4620">③ クリック固定（pinned）</text>
+  <text x="805" y="190" text-anchor="middle" font-family="sans-serif" font-size="11.5" fill="#2f612b">一時ホバー解除 → 固定表示</text>
+  <text x="805" y="208" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#2f612b">.is-open：ON / 位置固定</text>
+
+  
+  <path d="M 805 224 C 805 304, 147 304, 147 231" stroke="#2f612b" stroke-width="2.2" fill="none" />
+  <polygon points="142,232 147,223 152,232" fill="#2f612b" />
+  <rect x="330" y="274" width="360" height="32" rx="8" fill="#f3faf3" stroke="#a7d3a6" stroke-width="1.2" />
+  <text x="510" y="294" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="bold" fill="#1e4620">× ボタン／外側クリック／Esc → 固定＆ホバー解除して ① 待機へ</text>
+
+  
+  <rect x="938" y="136" width="174" height="142" rx="10" fill="#fdf6ed" stroke="#d9c7b2" stroke-width="1.2" />
+  <text x="1025" y="158" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#5c3a21">PC 挙動のポイント</text>
+  <text x="950" y="180" font-family="sans-serif" font-size="11" fill="#4a2a12">・クリックで固定モードへ</text>
+  <text x="960" y="195" font-family="sans-serif" font-size="11" fill="#4a2a12">一本化し、ホバー残存を防止</text>
+  <text x="950" y="217" font-family="sans-serif" font-size="11" fill="#4a2a12">・× 押下時は即時クローズ</text>
+  <text x="960" y="232" font-family="sans-serif" font-size="11" fill="#4a2a12">し、他ハンドラで再表示しない</text>
+  <text x="950" y="254" font-family="sans-serif" font-size="11" fill="#4a2a12">・閉鎖時に横方向へ流れない</text>
+
+  
+  <rect x="28" y="342" width="1104" height="290" rx="14" fill="#ffffff" stroke="#c8dbe0" stroke-width="1.5" />
+  <rect x="44" y="356" width="212" height="24" rx="12" fill="#2c5f6b" />
+  <text x="150" y="372" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="bold" fill="#ffffff">スマホ・タッチ端末（2状態）</text>
+  <text x="268" y="373" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1e4650">ホバー状態は使わず「待機」と「画面中央の固定表示」の2状態のみで制御</text>
+
+  
+  <rect x="52" y="408" width="220" height="88" rx="10" fill="#f4f9fa" stroke="#2c5f6b" stroke-width="1.8" />
+  <text x="162" y="436" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1e4650">① 待機（closed）</text>
+  <text x="162" y="456" text-anchor="middle" font-family="sans-serif" font-size="11.5" fill="#2c5f6b">吹き出し：非表示</text>
+  <text x="162" y="476" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#2c5f6b">タップ時の擬似ホバーでは開かない</text>
+
+  
+  <line x1="272" y1="452" x2="430" y2="452" stroke="#2c5f6b" stroke-width="2.4" />
+  <polygon points="430,447 439,452 430,457" fill="#2c5f6b" />
+  <text x="355" y="440" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2c5f6b">ⓘ アイコンをタップ</text>
+
+  
+  <rect x="439" y="408" width="265" height="88" rx="10" fill="#e6f4ea" stroke="#2f612b" stroke-width="2.2" />
+  <text x="571" y="436" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1e4620">② 固定表示（pinned / 中央配置）</text>
+  <text x="571" y="456" text-anchor="middle" font-family="sans-serif" font-size="11.5" fill="#2f612b">画面中央に固定表示（.is-open）</text>
+  <text x="571" y="476" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#2f612b">中央座標を維持し、流れ・左飛びなし</text>
+
+  
+  <path d="M 571 496 C 571 582, 162 582, 162 504" stroke="#2f612b" stroke-width="2.2" fill="none" />
+  <polygon points="157,505 162,496 167,505" fill="#2f612b" />
+  <rect x="210" y="550" width="330" height="32" rx="8" fill="#f3faf3" stroke="#a7d3a6" stroke-width="1.2" />
+  <text x="375" y="570" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="bold" fill="#1e4620">× ボタンタップ／外側・背景タップ → 即座に ① 待機へ</text>
+
+  
+  <rect x="734" y="402" width="378" height="202" rx="10" fill="#f4f9fa" stroke="#c8dbe0" stroke-width="1.2" />
+  <text x="923" y="426" text-anchor="middle" font-family="sans-serif" font-size="13.5" font-weight="bold" fill="#1e4650">PC・スマホ 共通の「流れる」防止ルール</text>
+  <text x="748" y="452" font-family="sans-serif" font-size="11.5" fill="#2d3b3e">1. 閉じるときは transform（位置・拡大縮小）を変化させない</text>
+  <text x="748" y="476" font-family="sans-serif" font-size="11.5" fill="#2d3b3e">2. 閉鎖時に left / right / transform の座標を途中経過で</text>
+  <text x="762" y="492" font-family="sans-serif" font-size="11.5" fill="#2d3b3e">切り替えない（中央揃えから左へ流れる動きを遮断）</text>
+  <text x="748" y="518" font-family="sans-serif" font-size="11.5" fill="#2d3b3e">3. 「×」ボタンのクローズ処理を最優先し、確実に非表示化</text>
+  <text x="748" y="544" font-family="sans-serif" font-size="11.5" fill="#2d3b3e">4. 判定条件：タッチ／狭幅（hover:none / pointer:coarse / ≤640px）</text>
+  <text x="762" y="560" font-family="sans-serif" font-size="11.5" fill="#2d3b3e">では2状態、マウス＆広幅（hover:hover かつ &gt;640px）では3状態</text>
+</svg>

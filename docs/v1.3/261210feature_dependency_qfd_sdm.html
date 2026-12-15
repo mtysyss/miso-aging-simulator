@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>手前味噌熟成シミュレーター Feature依存関係 QFD・DSM(SDM)分析図</title>
+<style>
+  :root {
+    --bg: #faf7f2;
+    --panel: #ffffff;
+    --border: #dfd3c3;
+    --brown-dark: #5c3a21;
+    --brown-main: #8c5327;
+    --brown-light: #fdf6ed;
+    --blue-main: #2c5f6b;
+    --blue-light: #f0f7f9;
+    --green-main: #34612f;
+    --green-light: #f1f8f0;
+    --amber-main: #b45309;
+    --amber-light: #fef3c7;
+    --red-main: #b91c1c;
+    --red-light: #fee2e2;
+    --text: #2d241e;
+    --muted: #6b5b4e;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 20px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+    line-height: 1.5;
+  }
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  header {
+    background: linear-gradient(135deg, #683b19, #8c5327);
+    color: #fff;
+    padding: 20px 24px;
+    border-radius: 14px;
+    box-shadow: 0 4px 14px rgba(92, 58, 33, 0.15);
+  }
+  header h1 {
+    margin: 0 0 6px;
+    font-size: 1.35rem;
+  }
+  header p {
+    margin: 0;
+    font-size: 0.88rem;
+    opacity: 0.92;
+  }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+  }
+  .card h2 {
+    margin: 0 0 8px;
+    font-size: 1.12rem;
+    color: var(--brown-dark);
+    border-left: 5px solid var(--brown-main);
+    padding-left: 10px;
+  }
+  .card .desc {
+    margin: 0 0 14px;
+    font-size: 0.86rem;
+    color: var(--muted);
+  }
+  .table-wrap {
+    overflow-x: auto;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 8px 10px;
+    text-align: center;
+    vertical-align: middle;
+  }
+  th {
+    background: var(--brown-light);
+    color: var(--brown-dark);
+    font-weight: 700;
+  }
+  td.left, th.left {
+    text-align: left;
+  }
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .b-p1 { background: var(--red-light); color: var(--red-main); }
+  .b-p2 { background: var(--amber-light); color: var(--amber-main); }
+  .b-p3 { background: var(--blue-light); color: var(--blue-main); }
+  .b-p4 { background: var(--green-light); color: var(--green-main); }
+  .b-base { background: #ede7df; color: #5c4e42; }
+
+  /* QFD symbols */
+  .qfd-strong { color: #b91c1c; font-weight: 900; font-size: 1.05rem; }
+  .qfd-mid { color: #b45309; font-weight: 700; font-size: 0.95rem; }
+  .qfd-weak { color: #2c5f6b; font-size: 0.9rem; }
+  .qfd-none { color: #d1c7bc; }
+  .qfd-score { background: #fdf6ed; font-weight: 700; color: var(--brown-dark); }
+
+  /* DSM / SDM Matrix */
+  .dsm-diag {
+    background: #5c3a21;
+    color: #fff;
+    font-weight: 700;
+  }
+  .dsm-lower {
+    background: #eef7ee;
+    color: #2f612b;
+    font-weight: 700;
+  }
+  .dsm-upper {
+    background: #fee2e2;
+    color: #b91c1c;
+    font-weight: 700;
+  }
+  .dsm-empty {
+    color: #ccc2b6;
+  }
+  .legend-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 12px;
+    font-size: 0.8rem;
+  }
+  .legend-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: #fff;
+  }
+  .swatch {
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+    display: inline-block;
+  }
+  .flow-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 12px;
+  }
+  .flow-step {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    background: #fcfaf7;
+  }
+  .flow-step h3 {
+    margin: 0 0 6px;
+    font-size: 0.92rem;
+    color: var(--brown-dark);
+  }
+  .flow-step p {
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>手前味噌熟成シミュレーター：Feature依存関係 QFD / DSM(SDM) 分析図</h1>
+    <p>ロールバック後の現行ベースライン（r14復元時点・E2E 9項目合格）を基準とした品質機能展開（QFD）および依存構造マトリクス（DSM/SDM）による対応順・モジュール設計</p>
+  </header>
+
+  <!-- 1. QFD（品質機能展開マトリクス） -->
+  <section class="card">
+    <h2>1. QFD（品質機能展開：利用者要求 × 技術モジュール・改修対象）</h2>
+    <p class="desc">利用者体験上の要望・不具合解消（What）と、コードベース上の実装・修正対象（How）の相関強度（◎=9点 / ○=3点 / △=1点）から重要度と優先度を定量化しています。</p>
+    <div class="legend-row">
+      <span class="legend-chip"><span class="qfd-strong">◎</span> 強い直接依存（9点）</span>
+      <span class="legend-chip"><span class="qfd-mid">○</span> 中程度の連動（3点）</span>
+      <span class="legend-chip"><span class="qfd-weak">△</span> 軽微な影響・回帰確認（1点）</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="left" style="min-width:210px;">利用者要求 / 解決課題 (What)</th>
+            <th>重要度<br>(1〜5)</th>
+            <th>対象ID</th>
+            <th>ui-common.js<br>base.css<br>(ポップアップ/状態)</th>
+            <th>forecast-chart.js<br>forecast.css<br>(描画/凡例色)</th>
+            <th>storage.js<br>設定モーダル<br>(利用者設定)</th>
+            <th>voice-helper.js<br>main.js<br>(浮動音声/統合)</th>
+            <th>index.html<br>(DOM/読込/開閉)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="left"><strong>R1. 既存E2E・一括開閉の非破壊維持</strong><br><span style="color:#6b5b4e;font-size:0.76rem;">「全部開く」・初期閉鎖・9テスト合格の維持</span></td>
+            <td>5</td>
+            <td><span class="badge b-base">F-SYS-01/03</span></td>
+            <td><span class="qfd-mid">○</span></td>
+            <td><span class="qfd-weak">△</span></td>
+            <td><span class="qfd-weak">△</span></td>
+            <td><span class="qfd-strong">◎</span></td>
+            <td><span class="qfd-strong">◎</span></td>
+          </tr>
+          <tr>
+            <td class="left"><strong>R2. ⓘ吹き出しの遷移と閉じ挙動の改善</strong><br><span style="color:#6b5b4e;font-size:0.76rem;">×閉じるでホバー解除・左飛び解消</span></td>
+            <td>5</td>
+            <td><span class="badge b-p1">F-SYS-04/05</span></td>
+            <td><span class="qfd-strong">◎</span></td>
+            <td><span class="qfd-weak">△</span></td>
+            <td><span class="qfd-weak">△</span></td>
+            <td><span class="qfd-none">・</span></td>
+            <td><span class="qfd-mid">○</span></td>
+          </tr>
+          <tr>
+            <td class="left"><strong>R3. グラフ凡例・吹き出しの線色正常化</strong><br><span style="color:#6b5b4e;font-size:0.76rem;">グレー一色の解消・各系列色の正確な表示</span></td>
+            <td>5</td>
+            <td><span class="badge b-p2">F-OUT-03/04</span></td>
+            <td><span class="qfd-weak">△</span></td>
+            <td><span class="qfd-strong">◎</span></td>
+            <td><span class="qfd-none">・</span></td>
+            <td><span class="qfd-none">・</span></td>
+            <td><span class="qfd-mid">○</span></td>
+          </tr>
+          <tr>
+            <td class="left"><strong>R4. 各種アプリ利用者設定の整理・保存</strong><br><span style="color:#6b5b4e;font-size:0.76rem;">経験Lv・音声ON/OFF・保存量・重複解消</span></td>
+            <td>4</td>
+            <td><span class="badge b-p3">F-LOG-05/設定</span></td>
+            <td><span class="qfd-strong">◎</span></td>
+            <td><span class="qfd-none">・</span></td>
+            <td><span class="qfd-strong">◎</span></td>
+            <td><span class="qfd-mid">○</span></td>
+            <td><span class="qfd-mid">○</span></td>
+          </tr>
+          <tr>
+            <td class="left"><strong>R5. 浮動音声ボタンのアイコンのみ常時表示</strong><br><span style="color:#6b5b4e;font-size:0.76rem;">設定ON連動・「🎙️」のみ・4スコープ反映</span></td>
+            <td>4</td>
+            <td><span class="badge b-p4">F-HLP/音声支援</span></td>
+            <td><span class="qfd-weak">△</span></td>
+            <td><span class="qfd-none">・</span></td>
+            <td><span class="qfd-strong">◎</span></td>
+            <td><span class="qfd-strong">◎</span></td>
+            <td><span class="qfd-mid">○</span></td>
+          </tr>
+          <tr>
+            <td class="left" colspan="3" style="background:#fdf6ed;font-weight:700;">技術重要度スコア（加重合計）</td>
+            <td class="qfd-score">106</td>
+            <td class="qfd-score">50</td>
+            <td class="qfd-score">77</td>
+            <td class="qfd-score">93</td>
+            <td class="qfd-score">96</td>
+          </tr>
+          <tr>
+            <td class="left" colspan="3" style="background:#fdf6ed;font-weight:700;">技術影響度ランク</td>
+            <td class="qfd-score">1位（共通UI基盤）</td>
+            <td class="qfd-score">5位（独立描画）</td>
+            <td class="qfd-score">4位（設定基盤）</td>
+            <td class="qfd-score">3位（統合・音声）</td>
+            <td class="qfd-score">2位（HTML骨格）</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 2. DSM / SDM（依存構造マトリクス） -->
+  <section class="card">
+    <h2>2. DSM / SDM（依存構造マトリクス：パーティショニング後の実行順序）</h2>
+    <p class="desc">行要素が列要素から入力・状態を受け取る依存関係（行 ← 列）を表します。下三角（緑）に依存を集約し、上三角（赤）の逆流・循環依存をゼロにする順序で実装します。</p>
+    <div class="legend-row">
+      <span class="legend-chip"><span class="swatch" style="background:#5c3a21;"></span> 対角要素（対象Featureブロック）</span>
+      <span class="legend-chip"><span class="swatch" style="background:#eef7ee;border:1px solid #2f612b;"></span> 下三角（順方向依存：先行完了済みの前提を利用）</span>
+      <span class="legend-chip"><span class="swatch" style="background:#fee2e2;border:1px solid #b91c1c;"></span> 上三角（フィードバック/競合リスク：要隔離）</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="left" style="min-width:240px;">ブロック / Feature（行 ← 列に依存）</th>
+            <th>B0</th>
+            <th>B1</th>
+            <th>B2</th>
+            <th>B3</th>
+            <th>B4</th>
+            <th>B5</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="left"><strong>B0: ベースライン基盤</strong> (F-SYS-01/03, F-ENG)</td>
+            <td class="dsm-diag">B0</td>
+            <td class="dsm-empty">・</td>
+            <td class="dsm-empty">・</td>
+            <td class="dsm-empty">・</td>
+            <td class="dsm-empty">・</td>
+            <td class="dsm-upper" title="main.js二重登録による開閉競合リスク">⚠</td>
+          </tr>
+          <tr>
+            <td class="left"><strong>B1: 丸型ⓘ吹き出し遷移・閉じ修正</strong> (F-SYS-04/05)</td>
+            <td class="dsm-lower">●</td>
+            <td class="dsm-diag">B1</td>
+            <td class="dsm-empty">・</td>
+            <td class="dsm-empty">・</td>
+            <td class="dsm-empty">・</td>
+            <td class="dsm-empty">・</td>
+          </tr>
+          <tr>
+            <td class="left"><strong>B2: グラフ凡例・吹き出し線色修正</strong> (F-OUT-03/04)</td>
+            <td class="dsm-lower">●</td>
+            <td class="dsm-lower">○</td>
+            <td class="dsm-diag">B2</td>
+            <td class="dsm-empty">・</td>
+            <td class="dsm-empty">・</td>
+            <td class="dsm-empty">・</td>
+          </tr>
+          <tr>
+            <td class="left"><strong>B3: アプリ利用者設定の整理・確定</strong> (F-LOG-05/設定)</td>
+            <td class="dsm-lower">●</td>
+            <td class="dsm-lower">○</td>
+            <td class="dsm-empty">・</td>
+            <td class="dsm-diag">B3</td>
+            <td class="dsm-empty">・</td>
+            <td class="dsm-empty">・</td>
+          </tr>
+          <tr>
+            <td class="left"><strong>B4: 浮動音声ボタン・4スコープ統合</strong> (F-HLP/音声支援)</td>
+            <td class="dsm-lower">●</td>
+            <td class="dsm-lower">○</td>
+            <td class="dsm-empty">・</td>
+            <td class="dsm-lower">●</td>
+            <td class="dsm-diag">B4</td>
+            <td class="dsm-empty">・</td>
+          </tr>
+          <tr>
+            <td class="left"><strong>B5: 拡張機能群</strong> (Seq-3タイムライン/写真・F-WTH-05)</td>
+            <td class="dsm-lower">●</td>
+            <td class="dsm-empty">・</td>
+            <td class="dsm-lower">○</td>
+            <td class="dsm-lower">●</td>
+            <td class="dsm-lower">○</td>
+            <td class="dsm-diag">B5</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 3. 決定した実装・修正ロードマップ -->
+  <section class="card">
+    <h2>3. DSMパーティショニングに基づく推奨実装シーケンス</h2>
+    <div class="flow-grid">
+      <div class="flow-step">
+        <h3>Step 1（B1）：丸型ⓘ吹き出し修正</h3>
+        <p><strong>対象：</strong>ui-common.js / base.css / index.html<br>バックドロップ・ポップアップ閉鎖の共通関数（closeAllPopups）と位置リセット順序を先に確定します。</p>
+      </div>
+      <div class="flow-step">
+        <h3>Step 2（B2）：グラフ凡例・吹き出し線色</h3>
+        <p><strong>対象：</strong>forecast-chart.js / forecast.css / base.css<br>Step 1のポップアップ閉鎖基準に合わせつつ、スウォッチ色の上書き競合（グレー化）を解消します。</p>
+      </div>
+      <div class="flow-step">
+        <h3>Step 3（B3）：アプリ利用者設定の整理</h3>
+        <p><strong>対象：</strong>storage.js / ui-common.js / index.html<br>重複している設定モーダル・保存処理を統合し、音声ON/OFF・経験レベル等の設定値を確定させます。</p>
+      </div>
+      <div class="flow-step">
+        <h3>Step 4（B4）：浮動音声ボタン統合</h3>
+        <p><strong>対象：</strong>voice-helper.js / main.js / index.html<br>Step 3の設定値を参照してアイコン「🎙️」のみ表示・4スコープ反映を行い、一括開閉E2Eの非破壊を検証します。</p>
+      </div>
+    </div>
+  </section>
+</div>
+</body>
+</html>

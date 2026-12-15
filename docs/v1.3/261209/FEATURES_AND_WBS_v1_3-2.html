@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="googlebot" content="noindex, nofollow">
+  <meta name="doc-generated-at" content="2026-12-08 20:14 JST">
+  <title>フィーチャー整理・QFD/SDM分析・WBS・作業シーケンス（v1.3 教訓反映版）｜手前味噌ナビ</title>
+  <style>
+    :root {
+      --bg-kinari: #faf6f0;
+      --card-bg: #ffffff;
+      --miso-dark: #5c3a21;
+      --miso-mid: #8b5a2b;
+      --miso-light: #f3e8d8;
+      --border-soft: #e2d5c3;
+      --text-main: #2c241d;
+      --text-sub: #66584c;
+      --teal: #2c6674;
+      --teal-soft: #eaf4f6;
+      --amber-bg: #fffbeb;
+      --amber-bd: #fde68a;
+      --amber-fg: #78350f;
+      --green-bg: #f0fdf4;
+      --green-bd: #bbf7d0;
+      --green-fg: #166534;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0 16px 48px;
+      background: var(--bg-kinari);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      line-height: 1.68;
+    }
+    .container { max-width: 1040px; margin: 0 auto; }
+    header.doc-header {
+      position: relative;
+      background: linear-gradient(135deg, #5c3a21 0%, #7c4d2b 100%);
+      color: #fff;
+      padding: 44px 28px 28px;
+      border-radius: 0 0 16px 16px;
+      box-shadow: 0 4px 16px rgba(92, 58, 33, 0.16);
+    }
+    .issued-badge {
+      position: absolute;
+      top: 12px;
+      right: 16px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 3px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .doc-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 2px 10px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      letter-spacing: 0.04em;
+    }
+    header.doc-header h1 { margin: 0 0 8px; font-size: 1.54rem; line-height: 1.35; }
+    header.doc-header p { margin: 0; opacity: 0.92; font-size: 0.93rem; }
+    section.card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 22px 24px;
+      margin: 20px 0;
+      box-shadow: 0 2px 8px rgba(92, 58, 33, 0.05);
+    }
+    h2 {
+      margin: 0 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--miso-light);
+      color: var(--miso-dark);
+      font-size: 1.15rem;
+    }
+    p { margin: 0 0 10px; font-size: 0.92rem; }
+    ul, ol { margin: 6px 0 12px 22px; font-size: 0.91rem; }
+    li { margin-bottom: 6px; }
+    table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 0.88rem; }
+    th, td { border: 1px solid var(--border-soft); padding: 9px 11px; text-align: left; vertical-align: top; }
+    th { background: var(--miso-light); color: var(--miso-dark); font-weight: 700; }
+    tr:nth-child(even) td { background: #fcfaf7; }
+    .pill {
+      display: inline-block; padding: 2px 8px; border-radius: 6px;
+      font-size: 0.75rem; font-weight: 700; white-space: nowrap;
+    }
+    .pill-ll { background: var(--teal-soft); color: var(--teal); border: 1px solid #bdd9e0; }
+    .pill-fixed { background: var(--green-bg); color: var(--green-fg); border: 1px solid var(--green-bd); }
+    .pill-poc { background: var(--amber-bg); color: var(--amber-fg); border: 1px solid var(--amber-bd); }
+    .callout {
+      background: var(--amber-bg); border: 1px solid var(--amber-bd);
+      border-left: 5px solid #d97706; border-radius: 10px;
+      padding: 12px 16px; margin: 12px 0; font-size: 0.89rem; color: var(--amber-fg);
+    }
+    .callout-note {
+      background: #f8fafc; border: 1px solid #cbd5e1;
+      border-left: 5px solid #64748b; border-radius: 10px;
+      padding: 12px 16px; margin: 12px 0; font-size: 0.85rem; color: #334155;
+    }
+    code {
+      background: #f3ece2; color: #6e3710; padding: 1px 5px; border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85em;
+    }
+    footer.doc-footer { text-align: center; color: var(--text-sub); font-size: 0.82rem; margin-top: 28px; }
+    @media (max-width: 640px) { .issued-badge { position: static; display: inline-block; margin-bottom: 10px; } }
+</style>
+</head>
+<body>
+  <div class="container">
+    <header class="doc-header">
+      <div class="issued-badge">発行日時: 2026-12-08 20:14 JST</div>
+      <div class="doc-tag">FEATURES / QFD / SDM / SEQUENCE WBS — v1.3</div>
+      <h1>フィーチャー整理・QFD/SDM分析・WBS・作業シーケンス（v1.3 教訓反映版）</h1>
+      <p>過去の教訓（LL-01〜LL-07）を反映した Seq-1〜Seq-6 実行計画・保護境界</p>
+    </header>
+    
+    <section class="card">
+      <h2>過去の教訓（LL-01〜LL-07）の反映一覧 <span class="pill pill-ll">過去経緯から抽出・反映</span></h2>
+      <div class="callout-note">
+        <strong>参照範囲の注記：</strong> <code>https://www.pccpmdev.jp/apps/miso-simulator/docs/LESSONS_LEARNED.html</code> は直接閲覧できないため、本ノートブックに収録された過去の議論・設計・検証経緯から抽出した教訓（<code>LL-01〜LL-07</code>）を反映しています。
+      </div>
+      <table>
+        <thead>
+          <tr><th style="width:80px;">教訓ID</th><th style="width:130px;">領域</th><th style="width:230px;">教訓テーマ</th><th>本改良プロジェクト（v1.3）での適用ルール</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>LL-01</strong></td><td><span class='pill pill-ll'>推測パッチ禁止・Read-Before-Write徹底</span></td><td><strong>プロセス・品質</strong></td><td>実物のコードやUI状態を確認せずに推測でパッチ当てを繰り返すと、連続失敗・手戻り・トークン浪費を招く。変更前に必ず対象箇所・依存・DOM/IDを確認してから更新する。</td></tr>
+<tr><td><strong>LL-02</strong></td><td><span class='pill pill-ll'>モジュール分割・単方向依存と逆依存ゼロ</span></td><td><strong>アーキテクチャ</strong></td><td>単一ファイル肥大化や双方向結合を避け、計算コア（aging-engine.js / threshold.js / weather.js）や既存予測表示（forecast-kpi.js / forecast-chart.js）を破壊しない単方向・疎結合設計を維持する。</td></tr>
+<tr><td><strong>LL-03</strong></td><td><span class='pill pill-ll'>E2Eアサーション追加と回帰ゲートの維持</span></td><td><strong>品質保証・テスト</strong></td><td>UI・表示・状態切替を追加・修正する際は、単なるクラス有無だけでなく実際の表示内容・フォールバック・既存動作（3色アコーディオン、初期閉鎖、F-SYS-05中央モーダル、cooking-locked）の回帰を確認する。</td></tr>
+<tr><td><strong>LL-04</strong></td><td><span class='pill pill-ll'>完全オフライン基盤 × 明示的オプトイン外部連携</span></td><td><strong>プライバシー・通信</strong></td><td>基本のシミュレーション・ローカル保存はサーバー通信ゼロで完結させ、外部通信を伴う機能（オプトインAI音声応答等）は既定OFFの明示的オプトインとし、通信不可・非対応時も手動/平年値へ安全にフォールバックする。</td></tr>
+<tr><td><strong>LL-05</strong></td><td><span class='pill pill-ll'>個人情報を扱わない設計（データ最小化・非識別化）</span></td><td><strong>法務・プライバシー</strong></td><td>氏名・住所・連絡先・アカウント登録を不要とし、位置情報や入力メモ・共有機能でも個人特定情報をサーバー集約しない最小限・非識別化設計を徹底する。</td></tr>
+<tr><td><strong>LL-06</strong></td><td><span class='pill pill-ll'>初心者〜プロの二層体験と日常語翻訳・折りたたみ</span></td><td><strong>UX・UI設計</strong></td><td>初めて〜ベテラン/プロの4段階経験レベルや二層体験に合わせ、専門用語は分かりやすい表現やⓘ吹き出しへ逃がし、詳細・理論項目は折りたたむことで画面の圧迫と迷いを減らす。</td></tr>
+<tr><td><strong>LL-07</strong></td><td><span class='pill pill-ll'>Web版とネイティブ展開を見据えたデータ保全</span></td><td><strong>データ保全・展開</strong></td><td>localStorage と容量の大きい画像/履歴向けの IndexedDB 併用・フォールバック、および既存ストレージ関数・キーの互換性を維持し、容量逼迫や機種変更・移行時のデータ損失を防ぐ。</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>1. フィーチャー＆WBS・シーケンスへの教訓反映（Seq-1〜Seq-6）</h2>
+      <table>
+        <thead>
+          <tr><th style="width:80px;">Seq</th><th style="width:140px;">関連教訓</th><th>作業内容・教訓反映ポイント</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Seq-1</strong></td><td><code>LL-02, LL-07</code></td><td><code>js/core/storage.js</code> の既存関数互換維持、設定スキーマ追加、<code>IndexedDB</code> 併用＋フォールバック</td></tr>
+          <tr><td><strong>Seq-2</strong></td><td><code>LL-03, LL-06</code></td><td>経験レベル4段階UI切替、日常語・折りたたみ配慮、アプリ利用設定UI（PoC 4-1, 4-4）</td></tr>
+          <tr><td><strong>Seq-3</strong></td><td><code>LL-05, LL-07</code></td><td>仕込み当日タイムライン・環境/整合メタ・写真リサイズ圧縮＆上限管理（PoC 4-2）</td></tr>
+          <tr><td><strong>Seq-4</strong></td><td><code>LL-01, LL-04, LL-06</code></td><td>音声入力支援（コメント＋数値・確定前プレビュー・再試行/手入力切替・非対応フォールバック・PoC 4-3）</td></tr>
+          <tr><td><strong>Seq-5</strong></td><td><code>LL-04, LL-05</code></td><td>オプトインAI音声応答（既定OFF・選択AI起動・画面/TTS応答・フォールバック・PoC 4-4）</td></tr>
+          <tr><td><strong>Seq-6</strong></td><td><code>LL-01, LL-02, LL-03</code></td><td>同期初期化・既存UI/計算の非破壊・<code>pys/</code> 回帰観点確認・最終文書同期</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <footer class="doc-footer">
+      手前味噌 熟成・食べ頃シミュレーター（miso-aging-simulator）— v1.3 教訓反映版（2026-12-08 20:14 JST）
+    </footer>
+  </div>
+</body>
+</html>

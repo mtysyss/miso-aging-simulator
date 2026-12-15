@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="googlebot" content="noindex, nofollow">
+  <meta name="app-version" content="v1_3">
+  <meta name="doc-revision" content="v1_3_r2">
+  <meta name="generated-at" content="2026-12-09T15:47:00+09:00">
+  <title>Feature追加・再分析レポート（QFD/SDM・WBS） v1.3 r2 — 手前味噌ナビ</title>
+  <style>
+:root {
+  --bg-kinari: #fbf8f3;
+  --card-bg: #ffffff;
+  --miso-dark: #4a2e16;
+  --miso-main: #8c5327;
+  --miso-sub: #6b4c35;
+  --border-warm: #e5d8c5;
+  --accent-teal: #2c6674;
+  --accent-green: #2e6f40;
+  --accent-amber: #b45309;
+  --badge-done-bg: #e6f4ea;
+  --badge-done-fg: #1e7e34;
+  --badge-wip-bg: #fef3c7;
+  --badge-wip-fg: #92400e;
+  --badge-plan-bg: #e0f2fe;
+  --badge-plan-fg: #075985;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 20px 16px 48px;
+  background: var(--bg-kinari);
+  color: var(--miso-dark);
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  line-height: 1.65;
+}
+.doc-wrap {
+  max-width: 980px;
+  margin: 0 auto;
+  position: relative;
+}
+.issued-badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: #f3e8d8;
+  color: var(--miso-dark);
+  border: 1px solid #d4b895;
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+header.doc-header {
+  padding-top: 30px;
+  border-bottom: 2px solid var(--miso-main);
+  padding-bottom: 14px;
+  margin-bottom: 20px;
+}
+.doc-kicker {
+  display: inline-block;
+  background: var(--miso-main);
+  color: #fff;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 6px;
+  margin-bottom: 6px;
+}
+h1 {
+  margin: 4px 0 8px;
+  font-size: 1.55rem;
+  color: var(--miso-dark);
+}
+.doc-lead {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--miso-sub);
+}
+.meta-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px;
+  background: #f6efe4;
+  border: 1px solid var(--border-warm);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin: 16px 0 22px;
+  font-size: 0.82rem;
+}
+.meta-bar div strong { display: block; color: var(--miso-main); font-size: 0.74rem; }
+section.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-warm);
+  border-radius: 12px;
+  padding: 18px 20px;
+  margin-bottom: 18px;
+  box-shadow: 0 2px 6px rgba(74, 46, 22, 0.04);
+}
+h2 {
+  margin: 0 0 12px;
+  font-size: 1.15rem;
+  color: var(--miso-main);
+  border-left: 4px solid var(--miso-main);
+  padding-left: 10px;
+}
+h3 {
+  margin: 14px 0 8px;
+  font-size: 0.98rem;
+  color: var(--miso-dark);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+  margin: 10px 0;
+}
+th, td {
+  border: 1px solid var(--border-warm);
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  background: #f5ece0;
+  color: var(--miso-dark);
+  font-weight: 700;
+}
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.b-done { background: var(--badge-done-bg); color: var(--badge-done-fg); }
+.b-wip { background: var(--badge-wip-bg); color: var(--badge-wip-fg); }
+.b-plan { background: var(--badge-plan-bg); color: var(--badge-plan-fg); }
+ul, ol { margin: 6px 0 10px 20px; padding: 0; font-size: 0.88rem; }
+li { margin-bottom: 4px; }
+code {
+  background: #f4ede3;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.82rem;
+}
+.doc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+}
+.doc-item {
+  border: 1px solid var(--border-warm);
+  border-radius: 10px;
+  padding: 14px;
+  background: #fffdf9;
+}
+.doc-item a {
+  color: var(--miso-main);
+  font-weight: 700;
+  text-decoration: none;
+  font-size: 1rem;
+}
+.doc-item a:hover { text-decoration: underline; }
+.doc-item p { margin: 6px 0 0; font-size: 0.83rem; color: var(--miso-sub); }
+.note-box {
+  background: #f4f8f9;
+  border-left: 4px solid var(--accent-teal);
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  margin: 10px 0;
+}
+footer.doc-footer {
+  margin-top: 24px;
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--miso-sub);
+}
+</style>
+</head>
+<body>
+<div class="doc-wrap">
+  <div class="issued-badge">発行日時: 2026-12-09 15:47 JST</div>
+  <header class="doc-header">
+    <span class="doc-kicker">RE-ANALYSIS / QFD &amp; SDM &amp; WBS / v1.3 r2</span>
+    <h1>Feature追加・再分析レポート（Seq-3完了・Seq-4浮動モジュール化・Seq-5統合）</h1>
+    <p class="doc-lead">作業状態の記録と、実機検証に基づく音声入力支援の浮動モジュール再設計およびオプトインAI音声応答の依存境界分析</p>
+  </header>
+
+  <div class="meta-bar">
+    <div><strong>対象フェーズ</strong>v1.3 実装中盤（Seq-3完了 → Seq-4再設計）</div>
+    <div><strong>改訂番号</strong>v1.3 r2</div>
+    <div><strong>アーキテクチャ影響</strong>新規モジュール <code>js/features/voice-helper.js</code> 追加予定</div>
+    <div><strong>コア逆依存</strong>0件（<code>js/core/</code> へのDOM・UI依存なし）</div>
+  </div>
+
+  <section class="card">
+    <h2>1. 作業状態の記録（2026-12-09 時点マイルストーン）</h2>
+    <table>
+      <thead>
+        <tr><th>区分</th><th>確認済み事項・到達状態</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>ストレージ・設定基盤（Seq-1）</strong></td><td><code>js/core/storage.js</code> にてアプリ利用設定（経験レベル・写真・音声・オプトインAI既定OFF）、IndexedDB写真保存、容量集計、<code>miso+日付</code> フォルダ命名・タイムライン正規化を実装・検証完了。</td></tr>
+        <tr><td><strong>経験レベルUI・設定モーダル（Seq-2）</strong></td><td>4段階経験レベル切替・バッジ表示、アプリ利用設定モーダル、<code>pickSaveDirectoryOrFallback()</code> によるフォルダ選択導線を実装・検証完了。</td></tr>
+        <tr><td><strong>仕込み工程タイムライン（Seq-3）</strong></td><td>仕込みノートカード（<code>.log-card</code>）内への4段階タイムライン描画、1項目1枚写真（標準1024px / Q0.78自動リサイズ）、未入力非表示、タップ詳細展開、「✏️ 編集」による上部フォーム反映＆上書き更新（＋キャンセル）、「削除」ボタン、リロード永続化をブラウザ実機で確認完了。</td></tr>
+        <tr><td><strong>音声入力支援（Seq-4 段階1）</strong></td><td>仕込みノートカード内への音声入力バー・意図パーサー・確定前プレビューを実装し E2E 全9シナリオ通過。実機確認において、①初期描画タイミングによる表示安定化の必要性、②仕込みノートだけでなくレシピ・気温・ヘルパー全セクションで使いたい要望が明確化。</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>2. Feature追加・再分析（QFD / SDM / リスク評価）</h2>
+    <h3>2.1 再分析の核心：なぜ「仕込みノート先行確認 → 浮動モジュール化」とするか</h3>
+    <div class="note-box">
+      <strong>設計判断（SDM疎結合原則）：</strong> 音声認識（<code>SpeechRecognition</code>）・確定前プレビュー・オプトインAI音声応答（TTS）を <code>logbook.js</code> に直書きしたまま各セクションへ複製すると、DOM生成タイミングのズレやコード重複が発生する。まず <code>logbook.js</code> 上で表示安定化と実機挙動を確立したうえで、独立した浮動UIモジュール（<code>js/features/voice-helper.js</code>）へ切り出し、各セクション（<code>recipe-ui.js</code> / <code>weather-ui.js</code> / <code>prep-helper.js</code> / <code>logbook.js</code>）とはコールバックと既存入力要素イベントのみで接続する。
+    </div>
+
+    <h3>2.2 拡張Feature × モジュール対応マトリクス（QFD / SDM）</h3>
+    <table>
+      <thead>
+        <tr><th>要求 / Feature</th><th><code>storage.js</code><br>(Core)</th><th><code>voice-helper.js</code><br>(新規浮動UI)</th><th><code>logbook.js</code></th><th><code>prep-helper.js</code><br><code>recipe-ui.js</code><br><code>weather-ui.js</code></th><th><code>ui-common.js</code></th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>工程タイムライン・写真1枚・編集上書き</strong> (Seq-3 済)</td><td>◎ スキーマ・正規化</td><td>—</td><td>◎ 描画・編集・削除</td><td>—</td><td>—</td></tr>
+        <tr><td><strong>音声入力：文字起こし主体・確定前プレビュー</strong> (Seq-4)</td><td>○ 音声設定参照</td><td>◎ 認識・解析・浮動プレビューUI</td><td>○ メモ・タイムライン反映</td><td>○ 数値パラメータ・段取り反映</td><td>—</td></tr>
+        <tr><td><strong>オプトインAI音声応答（既定OFF・TTS切替）</strong> (Seq-5)</td><td>◎ AI設定保持（既定OFF）</td><td>◎ AI問合せ起動・画面/TTS応答</td><td>—</td><td>○ 作業中Q&amp;A導線</td><td>◎ 設定モーダル（AI選択・応答様式）</td></tr>
+      </tbody>
+    </table>
+
+    <h3>2.3 再分析で特定したリスクと対策</h3>
+    <table>
+      <thead>
+        <tr><th>リスク事象</th><th>原因・背景</th><th>再分析に基づく対策</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>再描画時の音声UI欠落</strong></td><td><code>DOMContentLoaded</code> 後の単発タイマー（<code>setTimeout</code>）のみに依存すると、ノート一覧再描画後に要素が消える。</td><td><code>renderLogbook</code> / タイムライン再描画フックと連動させ、さらに浮動モジュール化後は画面共通の浮動ランチャー／パネルとして再描画から独立させる。</td></tr>
+        <tr><td><strong>認識失敗時の誤操作・原因不明</strong></td><td><code>onerror</code> 時に「✓ 確定して反映」ボタンが残っていると混乱を招き、権限拒否と無音・非対応の区別がつきにくい。</td><td>エラー／空テキスト状態では「✓ 確定して反映」を非表示・無効化し、エラー種別に応じた案内と「↻ やり直す」「⌨️ 手入力」のみを提示する。</td></tr>
+        <tr><td><strong>他セクション数値への誤爆</strong></td><td>全パラメータを常時対象にすると、メモ発話中の数字でレシピ値が意図せず変わる恐れがある。</td><td>浮動モジュールに対象スコープ（現在開いているセクション／指定対象）と確定前プレビュー（「〇〇をXXに変更します」）を必須化する。</td></tr>
+        <tr><td><strong>オプトインAIの通信・衛生リスク</strong></td><td>Web無償版の通信ゼロ原則との混在、および発酵・衛生判断への過信。</td><td><code>optInAiSettings.enabled === false</code> 既定OFFを厳守し、応答表示時に「発酵・食品衛生の最終判断は現物の見た目・匂いで行うこと」の注意文を常時併記する。</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>3. 今後の実行段取り（Seq-4 完了 → Seq-5 → Seq-6）</h2>
+    <ol>
+      <li><strong>Seq-4 ステップA（仕込みノートでの音声入力安定化＆Chrome実機確認）：</strong> 再描画追従・エラー時確定ボタン制御・エラー種別表示を仕込みノートで仕上げ、Chrome で文字起こし→プレビュー→確定／取消／手入力の挙動を確認する。</li>
+      <li><strong>Seq-4 ステップB（浮動モジュール化：<code>js/features/voice-helper.js</code>）：</strong> 検証済み音声UIを浮動モジュールへ切り出し、仕込みヘルパー・レシピ・気温設定・仕込みノートの全セクションから利用できる共通音声支援へ拡張する。</li>
+      <li><strong>Seq-5（オプトインAI音声応答対応）：</strong> 設定モーダル（既定OFF）で有効化・AI選択（ChatGPT / Gemini / Copilot / カスタム）・応答スタイル（画面表示／音声応答TTS）を設定した際のみ起動するAI問合せ・応答フローを接続する。</li>
+      <li><strong>Seq-6（統合回帰検証・文書最終化）：</strong> <code>build_symbol_index.py</code> と <code>./verify_env_and_e2e.sh</code> の全通過を確認し、プロジェクト文書一式および公開案内索引 <code>docs/index.html</code> を最終版へ更新する。</li>
+    </ol>
+  </section>
+
+  <footer class="doc-footer">手前味噌 熟成・食べ頃シミュレーター（miso-aging-simulator v1.3）— Feature追加・再分析レポート（限定公開 / noindex）</footer>
+</div>
+</body>
+</html>

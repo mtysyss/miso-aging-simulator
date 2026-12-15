@@ -1,0 +1,222 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 980" width="1320" height="980" font-family="&#39;Hiragino Sans&#39;, &#39;Hiragino Kaku Gothic ProN&#39;, &#39;Yu Gothic&#39;, &#39;Meiryo&#39;, sans-serif">
+  <defs>
+    <style>
+      .title { font-size: 16px; font-weight: 800; fill: #1a202c; }
+      .sub { font-size: 11px; fill: #4a5568; }
+      .tier-title { font-size: 13.5px; font-weight: 800; fill: #1a202c; }
+      .tier-sub { font-size: 10.5px; fill: #4a5568; }
+      .state-title { font-size: 11.5px; font-weight: 800; fill: #1a202c; }
+      .state-body { font-size: 10px; fill: #2d3748; }
+      .trans-lbl { font-size: 9.8px; font-weight: 700; fill: #1a202c; }
+      .tier-box { fill: #ffffff; stroke: #4a5568; stroke-width: 1.5; }
+      .state-box { fill: #f7fafc; stroke: #2d3748; stroke-width: 1.6; rx: 12; ry: 12; }
+      .state-active { fill: #ebf8ff; stroke: #2b6cb0; stroke-width: 1.8; rx: 12; ry: 12; }
+      .state-suppressed { fill: #fff5f5; stroke: #c53030; stroke-width: 1.6; rx: 12; ry: 12; }
+      .arrow { stroke: #2d3748; stroke-width: 1.5; fill: none; marker-end: url(#st-arr); }
+      .arrow-dash { stroke: #4a5568; stroke-width: 1.3; stroke-dasharray: 4,3; fill: none; marker-end: url(#st-arr-g); }
+    </style>
+    <marker id="st-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.4 L 10 5 L 0 8.6 z" fill="#2d3748" />
+    </marker>
+    <marker id="st-arr-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.4 L 10 5 L 0 8.6 z" fill="#4a5568" />
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1320" height="980" fill="#f1f5f9" />
+
+  
+  <rect x="16" y="14" width="1288" height="46" rx="6" fill="#ffffff" stroke="#4a5568" stroke-width="1.4" />
+  <text x="30" y="34" class="title">手前味噌熟成シミュレーター：階層別 状態遷移図（利用者目線 ／ 実装Feature全体 ／ モジュール状態）</text>
+  <text x="30" y="50" class="sub">階層1: 利用者体験・知覚状態 ／ 階層2: 実装Feature全体状態（経験レベル・当日記録・音声入力・ローカル保存・ⓘ吹き出し） ／ 階層3: モジュール・DOM状態（SSOT）</text>
+
+  
+  <rect x="16" y="72" width="1288" height="216" rx="8" class="tier-box" />
+  <rect x="16" y="72" width="230" height="216" rx="8" fill="#edf2f7" stroke="#4a5568" stroke-width="1.4" />
+  <text x="28" y="96" class="tier-title">階層1：利用者目線</text>
+  <text x="28" y="113" class="tier-sub">画面の見え方・操作感・安心感</text>
+  <text x="28" y="138" class="state-body">• 自分の経験に合った情報量</text>
+  <text x="28" y="154" class="state-body">• ⓘをタップ/クリックして確認</text>
+  <text x="28" y="170" class="state-body">• 「×」や外側操作で迷わず閉じる</text>
+  <text x="28" y="186" class="state-body">• 閉じるときに「流れない」</text>
+  <text x="28" y="202" class="state-body">• 手荒れ時も音声・手入力で記録</text>
+  <text x="28" y="218" class="state-body">• オフライン端末保存の安心感</text>
+
+  
+  <circle cx="282" cy="152" r="7" fill="#1a202c" />
+  <line x1="289" y1="152" x2="314" y2="152" class="arrow" />
+
+  <rect x="314" y="114" width="215" height="76" class="state-box" />
+  <text x="421" y="134" text-anchor="middle" class="state-title">① 画面閲覧・設定中</text>
+  <text x="421" y="150" text-anchor="middle" class="state-body">経験レベル別の画面構成で</text>
+  <text x="421" y="164" text-anchor="middle" class="state-body">仕込み条件・予測・記録を確認</text>
+  <text x="421" y="178" text-anchor="middle" class="state-body">（ⓘ吹き出しは非表示）</text>
+
+  <line x1="529" y1="138" x2="594" y2="138" class="arrow" />
+  <text x="561" y="132" text-anchor="middle" class="trans-lbl">PCホバー</text>
+
+  <rect x="594" y="102" width="205" height="66" class="state-box" />
+  <text x="696" y="121" text-anchor="middle" class="state-title">② 一時補足閲覧中</text>
+  <text x="696" y="137" text-anchor="middle" class="state-body">カーソルを乗せている間だけ</text>
+  <text x="696" y="151" text-anchor="middle" class="state-body">ⓘの補足説明を軽く参照</text>
+
+  <path d="M 696 168 L 696 184 L 421 184 L 421 190" class="arrow-dash" />
+  <text x="560" y="198" text-anchor="middle" class="trans-lbl">カーソル離脱で即座に元へ戻る</text>
+
+  <line x1="799" y1="138" x2="854" y2="138" class="arrow" />
+  <path d="M 529 170 L 560 224 L 854 224" class="arrow" />
+  <text x="826" y="132" text-anchor="middle" class="trans-lbl">クリック/タップ</text>
+  <text x="690" y="218" text-anchor="middle" class="trans-lbl">スマホタップ / PCクリックで固定表示へ</text>
+
+  <rect x="854" y="108" width="225" height="136" class="state-active" />
+  <text x="966" y="128" text-anchor="middle" class="state-title">③ 補足固定・精読中</text>
+  <text x="966" y="145" text-anchor="middle" class="state-body">吹き出しが固定表示され</text>
+  <text x="966" y="160" text-anchor="middle" class="state-body">右上「×」ボタンが見える</text>
+  <text x="966" y="175" text-anchor="middle" class="state-body">PC: 右端はみ出し防止</text>
+  <text x="966" y="190" text-anchor="middle" class="state-body">スマホ: 中央表示・見切れなし</text>
+  <text x="966" y="205" text-anchor="middle" class="state-body">本文タップ・クリック中は維持</text>
+  <text x="966" y="220" text-anchor="middle" class="state-body">「×」押下で流さず即座に消える</text>
+
+  <path d="M 1079 160 L 1118 160 L 1118 262 L 421 262 L 421 190" class="arrow" />
+  <text x="1194" y="152" text-anchor="middle" class="trans-lbl">「×」/ 外側 / Esc</text>
+  <text x="1194" y="166" text-anchor="middle" class="trans-lbl">→ 流れず閉鎖</text>
+
+  
+  <rect x="16" y="302" width="1288" height="330" rx="8" class="tier-box" />
+  <rect x="16" y="302" width="230" height="330" rx="8" fill="#ebf8ff" stroke="#4a5568" stroke-width="1.4" />
+  <text x="28" y="326" class="tier-title">階層2：実装Feature全体</text>
+  <text x="28" y="343" class="tier-sub">主要5機能・連携の振る舞い状態</text>
+  <text x="28" y="368" class="state-body">F1: 丸型ⓘ吹き出し開閉・閉鎖</text>
+  <text x="28" y="384" class="state-body">F2: 経験レベル4段階UI切替</text>
+  <text x="28" y="400" class="state-body">F3: 当日タイムライン・写真記録</text>
+  <text x="28" y="416" class="state-body">F4: 音声入力支援（確認・手入力）</text>
+  <text x="28" y="432" class="state-body">F5: ローカル保存（LS / IDB）</text>
+  <text x="28" y="448" class="state-body">F6: 熟成計算・KPI・グラフ同期</text>
+
+  
+  <rect x="266" y="320" width="210" height="84" class="state-box" />
+  <text x="371" y="339" text-anchor="middle" class="state-title">[F1] Tip: Closed（閉鎖）</text>
+  <text x="371" y="355" text-anchor="middle" class="state-body">非固定・非表示状態</text>
+  <text x="371" y="370" text-anchor="middle" class="state-body">通常 / 「×」抑止中(suppressed)</text>
+  <text x="371" y="385" text-anchor="middle" class="state-body">中央寄せ・流れなし</text>
+
+  <rect x="520" y="320" width="210" height="84" class="state-box" />
+  <text x="625" y="339" text-anchor="middle" class="state-title">[F1] Tip: Hover（一時表示）</text>
+  <text x="625" y="355" text-anchor="middle" class="state-body">PC広幅・非タッチのみ有効</text>
+  <text x="625" y="370" text-anchor="middle" class="state-body">suppressed≠"1" 時のみ表示</text>
+  <text x="625" y="385" text-anchor="middle" class="state-body">離脱で Closed へ遷移</text>
+
+  <rect x="774" y="320" width="226" height="84" class="state-active" />
+  <text x="887" y="339" text-anchor="middle" class="state-title">[F1] Tip: Pinned（クリック固定）</text>
+  <text x="887" y="355" text-anchor="middle" class="state-body">固定表示・右上「×」有効</text>
+  <text x="887" y="370" text-anchor="middle" class="state-body">PC右端補正 / スマホ中央配置</text>
+  <text x="887" y="385" text-anchor="middle" class="state-body">「×」押下で Closed＋抑止付与</text>
+
+  <line x1="476" y1="348" x2="520" y2="348" class="arrow" />
+  <text x="498" y="342" text-anchor="middle" class="trans-lbl">hover</text>
+  <path d="M 625 404 L 625 416 L 371 416 L 371 404" class="arrow-dash" />
+  <text x="498" y="427" text-anchor="middle" class="trans-lbl">leave / 抑止中</text>
+  <line x1="730" y1="355" x2="774" y2="355" class="arrow" />
+  <path d="M 371 404 L 340 428 L 774 428 L 774 388" class="arrow" />
+  <text x="752" y="349" text-anchor="middle" class="trans-lbl">click</text>
+  <text x="650" y="440" text-anchor="middle" class="trans-lbl">click / tap（他openはクローズ）</text>
+  <path d="M 887 404 L 887 452 L 266 452 L 266 375" class="arrow" />
+  <text x="1145" y="350" class="trans-lbl">× → Closed + 抑止</text>
+  <text x="1145" y="365" class="trans-lbl">外側/Esc → Closed</text>
+  <line x1="1000" y1="356" x2="1062" y2="356" class="arrow" />
+
+  
+  <rect x="266" y="468" width="236" height="68" class="state-box" />
+  <text x="384" y="487" text-anchor="middle" class="state-title">[F2] 経験レベルUI状態（4段階）</text>
+  <text x="384" y="503" text-anchor="middle" class="state-body">初めて / 2,3回目 / 慣れたもの / プロ</text>
+  <text x="384" y="518" text-anchor="middle" class="state-body">設定変更時に表示密度・詳細を同期</text>
+
+  <rect x="526" y="468" width="246" height="68" class="state-box" />
+  <text x="649" y="487" text-anchor="middle" class="state-title">[F3] 当日記録・写真管理状態</text>
+  <text x="649" y="503" text-anchor="middle" class="state-body">工程タイムライン・コメント・写真添付</text>
+  <text x="649" y="518" text-anchor="middle" class="state-body">上限・リサイズ/圧縮プリセット適用</text>
+
+  <rect x="796" y="468" width="244" height="68" class="state-box" />
+  <text x="918" y="487" text-anchor="middle" class="state-title">[F4] 音声入力支援状態</text>
+  <text x="918" y="503" text-anchor="middle" class="state-body">待機 → 聴取中 → プレビュー確認</text>
+  <text x="918" y="518" text-anchor="middle" class="state-body">確定反映 / やり直し / 手入力切替</text>
+
+  <rect x="266" y="550" width="380" height="68" class="state-box" />
+  <text x="456" y="569" text-anchor="middle" class="state-title">[F5] ローカル永続化状態（オフライン・通信ゼロ）</text>
+  <text x="456" y="585" text-anchor="middle" class="state-body">localStorage: 設定・経験レベル・レシピ・ノート</text>
+  <text x="456" y="600" text-anchor="middle" class="state-body">IndexedDB（＋フォールバック）: 圧縮画像・容量監視</text>
+
+  <rect x="670" y="550" width="370" height="68" class="state-box" />
+  <text x="855" y="569" text-anchor="middle" class="state-title">[F6] 計算・予測・グラフ描画状態</text>
+  <text x="855" y="585" text-anchor="middle" class="state-body">熟成エンジン・閾値・気象データからKPI/グラフ算出</text>
+  <text x="855" y="600" text-anchor="middle" class="state-body">入力変更・設定更新・パネル開閉と連動再描画</text>
+
+  <line x1="502" y1="502" x2="526" y2="502" class="arrow-dash" />
+  <line x1="772" y1="502" x2="796" y2="502" class="arrow-dash" />
+  <path d="M 384 536 L 384 550" class="arrow" />
+  <path d="M 649 536 L 649 550" class="arrow" />
+  <path d="M 918 536 L 918 543 L 855 543 L 855 550" class="arrow" />
+
+  
+  <rect x="16" y="646" width="1288" height="316" rx="8" class="tier-box" />
+  <rect x="16" y="646" width="230" height="316" rx="8" fill="#f0fff4" stroke="#4a5568" stroke-width="1.4" />
+  <text x="28" y="670" class="tier-title">階層3：モジュール・DOM</text>
+  <text x="28" y="687" class="tier-sub">SSOT責務・クラス/属性・データ層</text>
+  <text x="28" y="712" class="state-body">• index.html: 単一モジュール読込</text>
+  <text x="28" y="728" class="state-body">  （重複スクリプト/CSS撤去）</text>
+  <text x="28" y="746" class="state-body">• css/base.css: 吹き出し状態CSS</text>
+  <text x="28" y="762" class="state-body">• js/main.js: 初期化・連携ハブ</text>
+  <text x="28" y="780" class="state-body">• ui-common.js: 状態遷移・設定UI</text>
+  <text x="28" y="798" class="state-body">• logbook/prep/voice: 記録・音声</text>
+  <text x="28" y="816" class="state-body">• core/storage.js: 永続化層</text>
+  <text x="28" y="834" class="state-body">• core/*.js / forecast-*.js: 計算</text>
+
+  <rect x="266" y="664" width="244" height="122" class="state-box" />
+  <text x="388" y="683" text-anchor="middle" class="state-title">index.html ＆ js/main.js</text>
+  <text x="388" y="700" text-anchor="middle" class="state-body">DOMContentLoaded 同期初期化順序</text>
+  <text x="388" y="716" text-anchor="middle" class="state-body">1. 設定復元 → 2. 各Feature init</text>
+  <text x="388" y="732" text-anchor="middle" class="state-body">3. 初回計算・描画 → 4. 詳細閉鎖</text>
+  <text x="388" y="748" text-anchor="middle" class="state-body">onPanelOpened / onSettingsChanged</text>
+  <text x="388" y="764" text-anchor="middle" class="state-body">音声スコープ反映ルーティング</text>
+
+  <rect x="530" y="664" width="256" height="122" class="state-active" />
+  <text x="658" y="683" text-anchor="middle" class="state-title">ui-common.js ＆ css/base.css</text>
+  <text x="658" y="700" text-anchor="middle" class="state-body">DOM状態: .is-open / data-tip-suppressed</text>
+  <text x="658" y="716" text-anchor="middle" class="state-body">closeTipWrap(wrap, {suppressHover, clearFocus})</text>
+  <text x="658" y="732" text-anchor="middle" class="state-body">closeAllPopups()（他要素の抑止は保持）</text>
+  <text x="658" y="748" text-anchor="middle" class="state-body">CSS側で :hover / .is-open / 抑止を制御</text>
+  <text x="658" y="764" text-anchor="middle" class="state-body">経験レベル属性・設定モーダル制御</text>
+
+  <rect x="806" y="664" width="240" height="122" class="state-box" />
+  <text x="926" y="683" text-anchor="middle" class="state-title">logbook / prep-helper / voice</text>
+  <text x="926" y="700" text-anchor="middle" class="state-body">当日工程タイムライン・ノート管理</text>
+  <text x="926" y="716" text-anchor="middle" class="state-body">写真リサイズ・圧縮・枚数上限制御</text>
+  <text x="926" y="732" text-anchor="middle" class="state-body">音声認識・数値正規化・手入力切替</text>
+  <text x="926" y="748" text-anchor="middle" class="state-body">入力要素へ反映し input/change 発火</text>
+  <text x="926" y="764" text-anchor="middle" class="state-body">既存計算ロジックとは疎結合を維持</text>
+
+  <rect x="1066" y="664" width="222" height="122" class="state-box" />
+  <text x="1177" y="683" text-anchor="middle" class="state-title">core/storage.js ＆ 計算/描画</text>
+  <text x="1177" y="700" text-anchor="middle" class="state-body">localStorage: 設定・レシピ・履歴</text>
+  <text x="1177" y="716" text-anchor="middle" class="state-body">IndexedDB: 圧縮画像・容量フォールバック</text>
+  <text x="1177" y="732" text-anchor="middle" class="state-body">aging-engine / threshold / weather</text>
+  <text x="1177" y="748" text-anchor="middle" class="state-body">forecast-kpi / forecast-chart</text>
+  <text x="1177" y="764" text-anchor="middle" class="state-body">外部通信ゼロ・検証スクリプト準拠</text>
+
+  
+  <path d="M 421 190 L 421 296 L 371 296 L 371 320" class="arrow-dash" />
+  <path d="M 966 244 L 966 296 L 887 296 L 887 320" class="arrow-dash" />
+  <path d="M 658 632 L 658 664" class="arrow-dash" />
+  <path d="M 388 632 L 388 664" class="arrow-dash" />
+  <path d="M 926 632 L 926 664" class="arrow-dash" />
+  <path d="M 1177 632 L 1177 664" class="arrow-dash" />
+
+  
+  <rect x="266" y="804" width="1022" height="142" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.3" />
+  <text x="282" y="826" class="state-title">階層間の整合性ルール（完全一本化スクリプトの前提）</text>
+  <text x="282" y="846" class="state-body">1. 利用者目線の「流れずに閉じる」「×で確実に閉じる」「スマホでも見切れない」は、階層2の Closed / Hover / Pinned 遷移と階層3の DOM 状態（.is-open, data-tip-suppressed）に1対1で対応。</text>
+  <text x="282" y="865" class="state-body">2. 吹き出しの表示/非表示・抑止時非表示は css/base.css と ui-common.js の状態操作に一本化し、index.html 側の重複 CSS・重複スクリプトおよび JS 側のスタイル直書きを排除。</text>
+  <text x="282" y="884" class="state-body">3. 経験レベル4段階・仕込み当日タイムライン＆写真・音声入力・ローカル保存は main.js をハブとして疎結合に連携し、既存の熟成計算コアやオフライン・通信ゼロ原則を保護。</text>
+  <text x="282" y="903" class="state-body">4. 変更後は現役コード・仕様書・テスト（verify_all_features.py / test_e2e_browser.py）を対象に検証し、シナリオ7（丸型ⓘ開閉・×閉鎖・390px収まり）を含む全項目を実確認。</text>
+  <text x="282" y="922" class="state-body">5. 過去のバックアップ（_backup）や試行スクリプト群は履歴として保全し、調査・検索時は出力ディレクトリや履歴領域を除外して容量肥大化を防止。</text>
+</svg>

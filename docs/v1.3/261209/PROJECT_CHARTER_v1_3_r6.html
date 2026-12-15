@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="generated-at" content="2026-12-09T20:52:00+09:00">
+<title>プロジェクトマネジメント憲章（PROJECT_CHARTER v1.4）｜手前味噌ナビ</title>
+<style>
+  :root {
+    --bg: #faf7f2;
+    --card: #ffffff;
+    --ink: #2c241e;
+    --muted: #695849;
+    --border: #e3d8ca;
+    --primary: #8c5327;
+    --primary-dark: #683b19;
+    --teal: #2c6674;
+    --ok-bg: #f0fdf4;
+    --ok-fg: #166534;
+    --ok-bd: #bbf7d0;
+    --warn-bg: #fffbeb;
+    --warn-fg: #92400e;
+    --warn-bd: #fde68a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.68;
+    padding: 24px 16px 56px;
+  }
+  .container { max-width: 1020px; margin: 0 auto; }
+  header {
+    position: relative;
+    background: linear-gradient(135deg, #683b19 0%, #8c5327 100%);
+    color: #fff;
+    border-radius: 16px;
+    padding: 28px 26px 24px;
+    margin-bottom: 22px;
+    border-bottom: 4px solid #d49b63;
+  }
+  .issued-badge {
+    position: absolute;
+    top: 16px;
+    right: 18px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    color: #fff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 99px;
+  }
+  .doc-tag {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.2);
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+  }
+  header h1 { font-size: 1.48rem; line-height: 1.35; margin-bottom: 6px; padding-right: 210px; }
+  header p { font-size: 0.9rem; opacity: 0.92; }
+  section.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px 24px;
+    margin-bottom: 20px;
+  }
+  h2 {
+    font-size: 1.12rem;
+    color: var(--primary-dark);
+    border-bottom: 2px dashed var(--border);
+    padding-bottom: 8px;
+    margin-bottom: 14px;
+  }
+  h3 { font-size: 0.98rem; color: var(--teal); margin: 14px 0 6px; }
+  p { font-size: 0.9rem; margin-bottom: 10px; }
+  ul.clean { margin-left: 20px; font-size: 0.89rem; display: flex; flex-direction: column; gap: 6px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.84rem; margin-top: 8px; }
+  th, td { border: 1px solid #dfd4c5; padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #f5efe6; color: var(--primary-dark); font-weight: 800; }
+  tr:nth-child(even) td { background: #fcfaf7; }
+  code {
+    background: #f3ece2;
+    color: #7a3e13;
+    padding: 1px 6px;
+    border-radius: 5px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.81rem;
+    font-weight: 600;
+  }
+  pre.box {
+    background: #1e1b18;
+    color: #f8f1e7;
+    padding: 14px 16px;
+    border-radius: 10px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.8rem;
+    line-height: 1.55;
+    overflow-x: auto;
+    margin-top: 8px;
+  }
+  footer { text-align: center; font-size: 0.8rem; color: var(--muted); margin-top: 24px; }
+  @media (max-width: 640px) {
+    .issued-badge { position: static; display: inline-block; margin-bottom: 10px; }
+    header h1 { padding-right: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="issued-badge">発行日時: 2026-12-09 20:52 JST</div>
+    <div class="doc-tag">PROJECT_CHARTER v1.4（大幅アーキテクチャ変更・骨格再構築対応版）</div>
+    <h1>プロジェクトマネジメント憲章（PROJECT_CHARTER v1.4）</h1>
+    <p>手前味噌 熟成・食べ頃シミュレーター（miso-aging-simulator）｜ガバナンス・依存境界・開発規約</p>
+  </header>
+
+  <section class="card">
+    <h2>1. 改訂背景とプロジェクト基本方針（v1.3 → v1.4 大幅変更点）</h2>
+    <p>これまでのインライン <code>&lt;script&gt;</code> 継ぎ足しとフォールバック復元に伴う導線断絶・手戻りを根絶するため、プロジェクト憲章を <strong>v1.4</strong> へ改訂します。</p>
+    <ul class="clean">
+      <li><strong>手戻りリスク削減の優先（骨格再構築の許容）：</strong> 既存インラインJSや古い関数名・HTML骨格との後方互換性維持よりも、将来の手戻りリスクを最小化するクリーンな構造・単方向依存・責務ベース命名を最優先とし、必要に応じて <code>index.html</code> 骨格も再構築します。</li>
+      <li><strong>単一モジュールエントリ原則：</strong> <code>index.html</code> は画面骨格と最小限のDOMフックのみを保持し、<code>&lt;script type="module" src="js/main.js"&gt;</code> を起点としたES Modules構成へ一本化します。</li>
+      <li><strong>コア計算・永続化層の完全純粋化：</strong> <code>js/core/</code>（<code>aging-engine.js</code>, <code>weather.js</code>, <code>koji-presets.js</code>, <code>threshold.js</code>, <code>storage.js</code>）は DOM（<code>document</code> / <code>window</code>）非依存・上位UI非依存を維持します。</li>
+      <li><strong>オフライン・通信ゼロ・誤操作防止原則：</strong> 基本機能はローカル完結・通信ゼロとし、音声入力は文字起こし主体（録音バイナリ非保存）・反映前プレビュー確認・非対応時フォールバックを必須とします。オプトインAIは既定OFFとします。</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>2. スコープ・制約・変更管理ルール</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>管理項目</th>
+          <th>規定内容</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>インスコープ</strong></td>
+          <td>Webアプリ本体（19ファイル＋音声/保存拡張モジュール）、全フィーチャー（基本34種＋拡張 <code>F-ADD-01..07</code>）、自動検証スイート（<code>verify_all_features.py</code> / <code>test_e2e_browser.py</code> / <code>symbol_index.json</code>）。</td>
+        </tr>
+        <tr>
+          <td><strong>アウトオブスコープ</strong></td>
+          <td>Node/Webpack等のビルドツール導入（ブラウザ標準 ES Modules のみ使用）、サーバーDB・ユーザー認証基盤、音声録音ファイル（バイナリ）の保存、EU/EEA域内向け配信。</td>
+        </tr>
+        <tr>
+          <td><strong>パッチ適用3原則</strong></td>
+          <td>① 変更前に必ず「1. 方針 / 2. コード / 3. 確認ポイント / 4. 段取り」を提示して合意を得る。<br>② スクリプトは <code>pys/</code> に保存し、<code>pys/_backup/</code> 自動バックアップ・対象文字列 <code>count == 1</code> 厳密一致・不一致即停止を徹底する。<br>③ 適用後に <code>build_symbol_index.py</code> と <code>./verify_env_and_e2e.sh</code>（E2E全シナリオ・<code>pageerror</code> 0件）を必ず通過させる。</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>3. 関数名・ID統制規約 ＆ 単方向SDMアーキテクチャ</h2>
+    <ul class="clean">
+      <li><strong>責務ベース命名と一意性：</strong> 曖昧な汎用名や重複ラッパーを廃止し、<code>js/core/*</code> は入出力純粋関数名（<code>simulate*</code> / <code>resolve*</code> / <code>load*</code> / <code>save*</code>）、<code>js/features/*</code> はUI操作・描画名（<code>render*</code> / <code>bind*</code> / <code>open*</code> / <code>close*</code> / <code>create*Controller</code>）、<code>js/main.js</code> は初期化ハブ名に統一します。</li>
+      <li><strong>改修前の <code>symbol_index.json</code> 照合：</strong> HTMLの <code>id</code> やJS関数・フックを変更する際は、事前に <code>pys/symbol_index.json</code> から定義位置・参照元を確認し、ID重複0件を維持します。</li>
+    </ul>
+    <pre class="box">[index.html（画面骨格＋最小IDフック＋単一 &lt;script type="module" src="js/main.js"&gt;）]
+        │
+        ▼
+[js/main.js（初期化順序・グローバル連携ハブ）]
+        ├──▶ [js/features/ui-common.js]    （設定モーダル・経験レベル属性・丸型ⓘポップアップ）
+        ├──▶ [js/features/recipe-ui.js]    （配合・プリセット・スライダー目盛り/[-][+]）
+        ├──▶ [js/features/prep-helper.js]  （4モード逆算・段取り・誤操作ロック）
+        ├──▶ [js/features/forecast-*.js]   （KPIカード・4タブCanvasグラフ）
+        ├──▶ [js/features/logbook.js]      （仕込みノート・工程タイムライン・マイ基準）
+        └──▶ [js/features/voice-helper.js] （浮動音声入力アシスタント・確認プレビュー）
+                │
+                ▼  ※確定済みデータ／インテントのみ伝達（UI相互直結を禁止）
+[js/core/*（storage.js / weather.js / aging-engine.js / koji-presets.js / threshold.js）]
+        └── DOM（document / window）参照 0件・純粋関数／永続化層</pre>
+  </section>
+
+  <footer>
+    手前味噌 熟成・食べ頃シミュレーター（miso-aging-simulator）— プロジェクトマネジメント憲章 v1.4｜2026-12-09 20:52 JST
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,272 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1360 1120" width="1360" height="1120" font-family="&#39;Hiragino Sans&#39;, &#39;Hiragino Kaku Gothic ProN&#39;, &#39;Yu Gothic&#39;, &#39;Meiryo&#39;, sans-serif">
+  <defs>
+    <style>
+      .title { font-size: 16px; font-weight: 800; fill: #1a202c; }
+      .sub { font-size: 11px; fill: #4a5568; }
+      .band-title { font-size: 13.5px; font-weight: 800; fill: #1a202c; }
+      .band-sub { font-size: 10.5px; fill: #4a5568; }
+      .ll-title { font-size: 11.5px; font-weight: 800; fill: #1a202c; }
+      .ll-sub { font-size: 9.8px; fill: #4a5568; }
+      .msg-sync { font-size: 10.2px; font-weight: 700; fill: #1a202c; }
+      .msg-ret { font-size: 9.8px; fill: #2d3748; }
+      .frag-op { font-size: 10.5px; font-weight: 800; fill: #1a202c; }
+      .frag-guard { font-size: 10px; font-weight: 700; fill: #2b6cb0; }
+      .ll-box { fill: #edf2f7; stroke: #2d3748; stroke-width: 1.5; rx: 4; ry: 4; }
+      .ll-dash { stroke: #718096; stroke-width: 1.25; stroke-dasharray: 5,4; }
+      .act { fill: #ffffff; stroke: #2d3748; stroke-width: 1.4; }
+      .frag { fill: none; stroke: #4a5568; stroke-width: 1.35; }
+      .frag-tag { fill: #e2e8f0; stroke: #4a5568; stroke-width: 1.35; }
+      .frag-sep { stroke: #64748b; stroke-width: 1.15; stroke-dasharray: 6,4; }
+      .arr-sync { stroke: #1a202c; stroke-width: 1.45; fill: none; marker-end: url(#m-sync); }
+      .arr-ret { stroke: #4a5568; stroke-width: 1.25; stroke-dasharray: 4,3; fill: none; marker-end: url(#m-ret); }
+    </style>
+    <marker id="m-sync" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.3 L 10 5 L 0 8.7 z" fill="#1a202c" />
+    </marker>
+    <marker id="m-ret" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5" fill="none" stroke="#4a5568" stroke-width="1.6" />
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1360" height="1120" fill="#f1f5f9" />
+
+  
+  <rect x="14" y="12" width="1332" height="44" rx="6" fill="#ffffff" stroke="#4a5568" stroke-width="1.4" />
+  <text x="26" y="31" class="title">sd [手前味噌熟成シミュレーター] 階層分割 シーケンス図（実装Feature全体 ／ モジュール部分階層）</text>
+  <text x="26" y="47" class="sub">上位階層：実装Feature全体シーケンス ／ 下位階層：モジュール部分階層シーケンス（index.html / main.js / ui-common.js・base.css / logbook・prep・voice / storage・core・forecast）</text>
+
+  
+  <rect x="14" y="66" width="1332" height="398" rx="8" fill="#ffffff" stroke="#4a5568" stroke-width="1.5" />
+  <rect x="14" y="66" width="1332" height="34" rx="8" fill="#edf2f7" stroke="#4a5568" stroke-width="1.4" />
+  <text x="26" y="87" class="band-title">上位階層：実装Feature全体シーケンス（起動・丸型ⓘ吹き出し・経験レベルUI・当日記録＆写真・音声入力・ローカル保存＆計算同期）</text>
+
+  
+  
+  <rect x="36" y="108" width="128" height="38" class="ll-box" />
+  <text x="100" y="124" text-anchor="middle" class="ll-title">:利用者</text>
+  <text x="100" y="138" text-anchor="middle" class="ll-sub">PC / スマホ</text>
+  <line x1="100" y1="146" x2="100" y2="452" class="ll-dash" />
+
+  
+  <rect x="220" y="108" width="180" height="38" class="ll-box" />
+  <text x="310" y="124" text-anchor="middle" class="ll-title">起動・設定復元 Feature</text>
+  <text x="310" y="138" text-anchor="middle" class="ll-sub">初期状態・全詳細閉鎖</text>
+  <line x1="310" y1="146" x2="310" y2="452" class="ll-dash" />
+
+  
+  <rect x="450" y="108" width="190" height="38" class="ll-box" />
+  <text x="545" y="124" text-anchor="middle" class="ll-title">丸型ⓘ吹き出し Feature</text>
+  <text x="545" y="138" text-anchor="middle" class="ll-sub">hover / pinned / ×抑止</text>
+  <line x1="545" y1="146" x2="545" y2="452" class="ll-dash" />
+
+  
+  <rect x="685" y="108" width="190" height="38" class="ll-box" />
+  <text x="780" y="124" text-anchor="middle" class="ll-title">経験レベル4段階 Feature</text>
+  <text x="780" y="138" text-anchor="middle" class="ll-sub">初/2-3回/慣れ/プロ・設定</text>
+  <line x1="780" y1="146" x2="780" y2="452" class="ll-dash" />
+
+  
+  <rect x="920" y="108" width="190" height="38" class="ll-box" />
+  <text x="1015" y="124" text-anchor="middle" class="ll-title">当日記録・音声入力 Feature</text>
+  <text x="1015" y="138" text-anchor="middle" class="ll-sub">タイムライン・写真・音声</text>
+  <line x1="1015" y1="146" x2="1015" y2="452" class="ll-dash" />
+
+  
+  <rect x="1145" y="108" width="180" height="38" class="ll-box" />
+  <text x="1235" y="124" text-anchor="middle" class="ll-title">保存・計算描画 Feature</text>
+  <text x="1235" y="138" text-anchor="middle" class="ll-sub">LS/IDB保存・KPI/グラフ</text>
+  <line x1="1235" y1="146" x2="1235" y2="452" class="ll-dash" />
+
+  
+  <rect x="304" y="154" width="12" height="30" class="act" />
+  <line x1="100" y1="158" x2="304" y2="158" class="arr-sync" />
+  <text x="202" y="153" text-anchor="middle" class="msg-sync">F1: アプリ起動</text>
+  <line x1="316" y1="172" x2="1229" y2="172" class="arr-sync" />
+  <text x="772" y="167" text-anchor="middle" class="msg-sync">F2: 保存設定・記録の復元 ＆ 初回計算・描画（全詳細初期閉鎖）</text>
+  <line x1="304" y1="182" x2="100" y2="182" class="arr-ret" />
+  <text x="202" y="193" text-anchor="middle" class="msg-ret">画面表示完了</text>
+
+  
+  <rect x="24" y="200" width="1312" height="244" class="frag" />
+  <polygon points="24,200 72,200 72,215 62,222 24,222" class="frag-tag" />
+  <text x="48" y="214" text-anchor="middle" class="frag-op">alt</text>
+  <text x="82" y="214" class="frag-guard">[F3: 丸型ⓘ吹き出し操作（PC hover/click・スマホ tap・×閉鎖＋抑止・外側/Esc）]</text>
+
+  <rect x="539" y="226" width="12" height="62" class="act" />
+  <line x1="100" y1="230" x2="539" y2="230" class="arr-sync" />
+  <text x="320" y="225" text-anchor="middle" class="msg-sync">F3a: PCホバー / クリック または スマホタップ</text>
+  <line x1="539" y1="248" x2="100" y2="248" class="arr-ret" />
+  <text x="320" y="243" text-anchor="middle" class="msg-ret">hover表示 / pinned固定表示（×表示・流れなし）</text>
+  <line x1="100" y1="264" x2="539" y2="264" class="arr-sync" />
+  <text x="320" y="259" text-anchor="middle" class="msg-sync">F3b: 「×」押下（または外側クリック / Esc / 離脱）</text>
+  <line x1="539" y1="284" x2="100" y2="284" class="arr-ret" />
+  <text x="320" y="279" text-anchor="middle" class="msg-ret">即座に閉鎖（「×」時は再ホバー抑止・流れなし）</text>
+
+  <line x1="24" y1="296" x2="1336" y2="296" class="frag-sep" />
+  <text x="36" y="310" class="frag-guard">[F4: 経験レベル4段階・アプリ利用設定変更]</text>
+
+  <rect x="774" y="316" width="12" height="44" class="act" />
+  <rect x="1229" y="330" width="12" height="24" class="act" />
+  <line x1="100" y1="320" x2="774" y2="320" class="arr-sync" />
+  <text x="437" y="315" text-anchor="middle" class="msg-sync">F4a: 経験レベル（4段階）/ 写真・音声設定を選択・保存</text>
+  <line x1="786" y1="336" x2="1229" y2="336" class="arr-sync" />
+  <text x="1007" y="331" text-anchor="middle" class="msg-sync">F4b: ローカル保存 ＆ 画面表示密度・KPI/グラフ同期</text>
+  <line x1="774" y1="356" x2="100" y2="356" class="arr-ret" />
+  <text x="437" y="351" text-anchor="middle" class="msg-ret">経験レベル別UI反映完了</text>
+
+  <line x1="24" y1="366" x2="1336" y2="366" class="frag-sep" />
+  <text x="36" y="380" class="frag-guard">[F5: 仕込み当日タイムライン記録・写真添付・音声入力支援]</text>
+
+  <rect x="1009" y="386" width="12" height="50" class="act" />
+  <rect x="1229" y="406" width="12" height="24" class="act" />
+  <line x1="100" y1="390" x2="1009" y2="390" class="arr-sync" />
+  <text x="554" y="385" text-anchor="middle" class="msg-sync">F5a: 音声認識 / 当日工程・写真入力 → プレビュー確認・確定（手入力切替可）</text>
+  <line x1="1021" y1="410" x2="1229" y2="410" class="arr-sync" />
+  <text x="1125" y="405" text-anchor="middle" class="msg-sync">F5b: ローカル保存 ＆ 計算/描画連携</text>
+  <line x1="1009" y1="432" x2="100" y2="432" class="arr-ret" />
+  <text x="554" y="427" text-anchor="middle" class="msg-ret">タイムライン・設定・画像反映完了</text>
+
+  
+  <rect x="14" y="476" width="1332" height="632" rx="8" fill="#ffffff" stroke="#4a5568" stroke-width="1.5" />
+  <rect x="14" y="476" width="1332" height="34" rx="8" fill="#e6fffa" stroke="#4a5568" stroke-width="1.4" />
+  <text x="26" y="497" class="band-title">下位階層：モジュール部分階層シーケンス（index.html / js/main.js / ui-common.js・base.css / logbook・prep・voice / storage・core・forecast）</text>
+
+  
+  
+  <rect x="30" y="518" width="140" height="38" class="ll-box" />
+  <text x="100" y="534" text-anchor="middle" class="ll-title">index.html</text>
+  <text x="100" y="548" text-anchor="middle" class="ll-sub">DOM / module読込</text>
+  <line x1="100" y1="556" x2="100" y2="1096" class="ll-dash" />
+
+  
+  <rect x="215" y="518" width="140" height="38" class="ll-box" />
+  <text x="285" y="534" text-anchor="middle" class="ll-title">js/main.js</text>
+  <text x="285" y="548" text-anchor="middle" class="ll-sub">初期化・連携ハブ</text>
+  <line x1="285" y1="556" x2="285" y2="1096" class="ll-dash" />
+
+  
+  <rect x="415" y="518" width="160" height="38" class="ll-box" />
+  <text x="495" y="534" text-anchor="middle" class="ll-title">features/ui-common.js</text>
+  <text x="495" y="548" text-anchor="middle" class="ll-sub">状態遷移・経験レベルUI</text>
+  <line x1="495" y1="556" x2="495" y2="1096" class="ll-dash" />
+
+  
+  <rect x="630" y="518" width="150" height="38" class="ll-box" />
+  <text x="705" y="534" text-anchor="middle" class="ll-title">css/base.css</text>
+  <text x="705" y="548" text-anchor="middle" class="ll-sub">スタイルSSOT・状態CSS</text>
+  <line x1="705" y1="556" x2="705" y2="1096" class="ll-dash" />
+
+  
+  <rect x="840" y="518" width="170" height="38" class="ll-box" />
+  <text x="925" y="534" text-anchor="middle" class="ll-title">logbook / prep / voice</text>
+  <text x="925" y="548" text-anchor="middle" class="ll-sub">当日記録・写真・音声</text>
+  <line x1="925" y1="556" x2="925" y2="1096" class="ll-dash" />
+
+  
+  <rect x="1045" y="518" width="150" height="38" class="ll-box" />
+  <text x="1120" y="534" text-anchor="middle" class="ll-title">core/storage.js</text>
+  <text x="1120" y="548" text-anchor="middle" class="ll-sub">localStorage / IndexedDB</text>
+  <line x1="1120" y1="556" x2="1120" y2="1096" class="ll-dash" />
+
+  
+  <rect x="1215" y="518" width="120" height="38" class="ll-box" />
+  <text x="1275" y="534" text-anchor="middle" class="ll-title">core / forecast</text>
+  <text x="1275" y="548" text-anchor="middle" class="ll-sub">計算コア・KPI/Chart</text>
+  <line x1="1275" y1="556" x2="1275" y2="1096" class="ll-dash" />
+
+  
+  <rect x="94" y="564" width="12" height="120" class="act" />
+  <rect x="279" y="576" width="12" height="104" class="act" />
+  <line x1="106" y1="580" x2="279" y2="580" class="arr-sync" />
+  <text x="192" y="575" text-anchor="middle" class="msg-sync">M1: &lt;script type="module" src="./js/main.js"&gt;</text>
+
+  <rect x="1114" y="592" width="12" height="20" class="act" />
+  <line x1="291" y1="594" x2="1114" y2="594" class="arr-sync" />
+  <text x="702" y="589" text-anchor="middle" class="msg-sync">M2: loadRecipeSettings() / loadMisoLogsState() / loadAppSettings()</text>
+  <line x1="1114" y1="608" x2="291" y2="608" class="arr-ret" />
+  <text x="702" y="604" text-anchor="middle" class="msg-ret">設定・ノート・当日記録データ</text>
+
+  <rect x="489" y="620" width="12" height="26" class="act" />
+  <line x1="291" y1="622" x2="489" y2="622" class="arr-sync" />
+  <text x="390" y="617" text-anchor="middle" class="msg-sync">M3: initUiCommon({ onPanelOpened, onSettingsChanged })</text>
+  <path d="M 501 628 L 528 628 L 528 640 L 501 640" class="arr-sync" />
+  <text x="534" y="636" class="msg-ret">ensureTipCloseButtons() &amp; 委任登録</text>
+
+  <rect x="919" y="650" width="12" height="16" class="act" />
+  <line x1="291" y1="652" x2="919" y2="652" class="arr-sync" />
+  <text x="605" y="647" text-anchor="middle" class="msg-sync">M4: initPrepHelper() / initLogbook() / createVoiceHelperController()</text>
+
+  <rect x="1269" y="668" width="12" height="14" class="act" />
+  <line x1="291" y1="670" x2="1269" y2="670" class="arr-sync" />
+  <text x="780" y="666" text-anchor="middle" class="msg-sync">M5: runFullSimulationAndRender() ＆ 全 details.accordion-panel 初期閉鎖</text>
+
+  
+  <rect x="24" y="692" width="772" height="196" class="frag" />
+  <polygon points="24,692 72,692 72,707 62,714 24,714" class="frag-tag" />
+  <text x="48" y="706" text-anchor="middle" class="frag-op">alt</text>
+  <text x="82" y="706" class="frag-guard">[M6: 丸型ⓘ（ui-common.js 状態操作 ＋ base.css 状態表現）]</text>
+
+  <rect x="489" y="720" width="12" height="32" class="act" />
+  <rect x="699" y="734" width="12" height="16" class="act" />
+  <line x1="100" y1="722" x2="489" y2="722" class="arr-sync" />
+  <text x="294" y="718" text-anchor="middle" class="msg-sync">M6a: PC mouseover（非タッチ/広幅 &amp; suppressed≠"1"）</text>
+  <line x1="501" y1="736" x2="699" y2="736" class="arr-sync" />
+  <text x="600" y="732" text-anchor="middle" class="msg-sync">adjustBubble() &amp; :hover 表示</text>
+
+  <line x1="24" y1="756" x2="796" y2="756" class="frag-sep" />
+  <text x="36" y="770" class="frag-guard">[M6b: click / tap（.miso-tip-wrap）→ pinned 遷移]</text>
+
+  <rect x="489" y="776" width="12" height="34" class="act" />
+  <rect x="699" y="790" width="12" height="16" class="act" />
+  <line x1="100" y1="778" x2="489" y2="778" class="arr-sync" />
+  <text x="294" y="774" text-anchor="middle" class="msg-sync">M6b: 他open要素 closeTipWrap / blur()</text>
+  <line x1="501" y1="792" x2="699" y2="792" class="arr-sync" />
+  <text x="600" y="788" text-anchor="middle" class="msg-sync">classList.add("is-open") &amp; syncPopupBackdrop()</text>
+
+  <line x1="24" y1="814" x2="796" y2="814" class="frag-sep" />
+  <text x="36" y="828" class="frag-guard">[M6c: 「×」押下（closeTipWrap(wrap,{suppressHover:true})）または 外側/Esc/離脱]</text>
+
+  <rect x="489" y="834" width="12" height="46" class="act" />
+  <rect x="699" y="852" width="12" height="22" class="act" />
+  <line x1="100" y1="836" x2="489" y2="836" class="arr-sync" />
+  <text x="294" y="832" text-anchor="middle" class="msg-sync">M6c: ×→対象のみ閉鎖＋suppressed="1" / 外側→closeAllPopups(false)</text>
+  <line x1="501" y1="854" x2="699" y2="854" class="arr-sync" />
+  <text x="600" y="850" text-anchor="middle" class="msg-sync">remove("is-open") / 抑止CSS適用・流れなし</text>
+  <line x1="699" y1="872" x2="489" y2="872" class="arr-ret" />
+  <text x="594" y="868" text-anchor="middle" class="msg-ret">状態確定（他要素suppressed保持）</text>
+
+  
+  <rect x="24" y="896" width="1312" height="192" class="frag" />
+  <polygon points="24,896 72,896 72,911 62,918 24,918" class="frag-tag" />
+  <text x="48" y="910" text-anchor="middle" class="frag-op">alt</text>
+  <text x="82" y="910" class="frag-guard">[M7: 経験レベル4段階・設定保存 → ui-common.js → storage.js → main.js → forecast]</text>
+
+  <rect x="489" y="924" width="12" height="44" class="act" />
+  <rect x="1114" y="932" width="12" height="16" class="act" />
+  <rect x="1269" y="950" width="12" height="16" class="act" />
+  <line x1="100" y1="926" x2="489" y2="926" class="arr-sync" />
+  <text x="294" y="922" text-anchor="middle" class="msg-sync">M7a: 経験レベル / 設定保存操作</text>
+  <line x1="501" y1="936" x2="1114" y2="936" class="arr-sync" />
+  <text x="807" y="932" text-anchor="middle" class="msg-sync">M7b: saveAppSettings(next)（localStorage）</text>
+  <line x1="501" y1="952" x2="285" y2="952" class="arr-sync" />
+  <text x="393" y="948" text-anchor="middle" class="msg-sync">M7c: onSettingsChanged(next)</text>
+  <line x1="291" y1="956" x2="1269" y2="956" class="arr-sync" />
+  <text x="780" y="966" text-anchor="middle" class="msg-sync">M7d: 経験レベル属性反映 ＆ renderForecastKpi() / renderForecastChart()</text>
+
+  <line x1="24" y1="978" x2="1336" y2="978" class="frag-sep" />
+  <text x="36" y="992" class="frag-guard">[M8: 当日タイムライン・写真・音声入力 → logbook/prep/voice → main.js → storage.js / core/forecast]</text>
+
+  <rect x="919" y="1000" width="12" height="76" class="act" />
+  <rect x="1114" y="1032" width="12" height="20" class="act" />
+  <rect x="1269" y="1054" width="12" height="20" class="act" />
+  <line x1="100" y1="1004" x2="919" y2="1004" class="arr-sync" />
+  <text x="510" y="1000" text-anchor="middle" class="msg-sync">M8a: 音声認識 / タイムライン工程・写真入力</text>
+  <path d="M 931 1010 L 958 1010 L 958 1022 L 931 1022" class="arr-sync" />
+  <text x="964" y="1018" class="msg-ret">プレビュー確認・手入力切替</text>
+  <line x1="919" y1="1030" x2="285" y2="1030" class="arr-sync" />
+  <text x="602" y="1026" text-anchor="middle" class="msg-sync">M8b: onApply 反映 ＆ input / change 発火</text>
+  <line x1="291" y1="1040" x2="1114" y2="1040" class="arr-sync" />
+  <text x="702" y="1036" text-anchor="middle" class="msg-sync">M8c: 記録・設定保存（localStorage）＆ 圧縮画像保存（IndexedDB）</text>
+  <line x1="291" y1="1060" x2="1269" y2="1060" class="arr-sync" />
+  <text x="780" y="1056" text-anchor="middle" class="msg-sync">M8d: 必要時 runFullSimulationAndRender()（aging-engine / threshold / forecast）</text>
+</svg>

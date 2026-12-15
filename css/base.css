@@ -381,9 +381,219 @@ header.miso-warm-header .acc-ctrl-btn.is-all-open {
 
 .panel-body { padding: 16px !important; }
 
-.miso-tip-bottom-row { margin-top: 6px !important; display: block; }
+/* === [F-SYS-05_INV-TIP01] 丸型 ⓘ 吹き出し SSOT スタイル === */
+.miso-tip-bottom-row {
+  margin-top: 6px !important;
+  display: block;
+}
 
-.miso-tip-bottom-row .miso-tip-wrap { margin-left: 0 !important; }
+.miso-tip-bottom-row .miso-tip-wrap {
+  margin-left: 0 !important;
+}
+
+.miso-tip-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  margin-left: 6px;
+  vertical-align: middle;
+  cursor: pointer;
+  outline: none;
+}
+
+.miso-tip-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #8c5327;
+  background: #f5ece0;
+  border: 1.5px solid #cba882;
+  line-height: 1;
+  user-select: none;
+  flex-shrink: 0;
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.miso-tip-pin-badge {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: bold;
+  color: #6e3b14;
+  background: #f5eadc;
+  border: 1px solid #d4b494;
+  border-radius: 999px;
+  padding: 1px 7px;
+  margin-bottom: 5px;
+  vertical-align: middle;
+}
+
+.miso-tip-bubble {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 0;
+  width: 270px;
+  max-width: 82vw;
+  z-index: 2610;
+  background: #ffffff;
+  color: #3d3126;
+  border: 1.5px solid #8c5327;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 0.76rem;
+  font-weight: normal;
+  line-height: 1.5;
+  box-shadow: 0 8px 20px rgba(61, 49, 38, 0.18);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(4px);
+  transition: opacity 0.14s ease, transform 0.14s ease, visibility 0.14s ease;
+  pointer-events: none;
+  text-align: left;
+  box-sizing: border-box;
+}
+
+.miso-tip-close {
+  position: sticky;
+  top: 0;
+  float: right;
+  margin-left: 8px;
+  width: 24px;
+  height: 24px;
+  border-radius: 99px;
+  border: 1px solid #d6c7b2;
+  background: #faf6f0;
+  color: #6b533d;
+  font-size: 0.85rem;
+  font-weight: 800;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  z-index: 2615;
+}
+
+.miso-tip-heading {
+  display: block;
+  font-weight: 800;
+  font-size: 0.8rem;
+  color: #8c5327;
+  padding-right: 26px;
+  margin-bottom: 0.45em;
+}
+
+.miso-tip-body {
+  display: block;
+  color: #3d3126;
+}
+
+.miso-tip-wrap.align-right .miso-tip-bubble {
+  left: auto;
+  right: 0;
+}
+
+/* 抑止中（data-tip-suppressed="1"）は hover / focus でも開かない */
+.miso-tip-wrap[data-tip-suppressed="1"] .miso-tip-bubble {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transition: none !important;
+}
+
+/* PC・広幅（vw > 640 かつ hover/fine pointer 有効）：closed -> hover -> pinned(.is-open) */
+@media (min-width: 641px) and (hover: hover) and (pointer: fine) {
+  .miso-tip-wrap:not([data-tip-suppressed="1"]):hover .miso-tip-trigger,
+  .miso-tip-wrap:not([data-tip-suppressed="1"]):focus .miso-tip-trigger {
+    background: #d98a3c;
+    color: #ffffff;
+    border-color: #b86b22;
+    box-shadow: 0 0 0 2px rgba(217, 138, 60, 0.22);
+  }
+
+  .miso-tip-wrap:not([data-tip-suppressed="1"]):hover .miso-tip-bubble,
+  .miso-tip-wrap:not([data-tip-suppressed="1"]):focus .miso-tip-bubble {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .miso-tip-wrap.is-open .miso-tip-trigger,
+  .miso-tip-wrap.is-open:hover .miso-tip-trigger,
+  .miso-tip-wrap.is-open:focus .miso-tip-trigger {
+    background: #6e3b14;
+    color: #ffffff;
+    border-color: #4a2509;
+    box-shadow: 0 0 0 2px rgba(110, 59, 20, 0.28);
+  }
+
+  .miso-tip-wrap.is-open:not([data-tip-suppressed="1"]) .miso-tip-bubble {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+    border-color: #6e3b14;
+    box-shadow: 0 10px 24px rgba(74, 37, 9, 0.24);
+  }
+}
+
+/* スマホ・狭幅（vw <= 640 または (hover: none), (pointer: coarse)）：closed <-> pinned(.is-open) 中央配置 */
+@media (max-width: 640px), (hover: none), (pointer: coarse) {
+  .miso-tip-wrap .miso-tip-trigger {
+    background: #f5ece0;
+    color: #8c5327;
+    border-color: #cba882;
+    box-shadow: none;
+  }
+
+  .miso-tip-wrap.is-open .miso-tip-trigger {
+    background: #6e3b14;
+    color: #ffffff;
+    border-color: #4a2509;
+    box-shadow: 0 0 0 2px rgba(110, 59, 20, 0.28);
+  }
+
+  .miso-tip-wrap .miso-tip-bubble {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    right: auto;
+    bottom: auto;
+    margin: 0;
+    transform: translate(-50%, -50%);
+    transition: none;
+    width: calc(100vw - 32px);
+    max-width: 350px;
+    max-height: 75vh;
+    overflow-y: auto;
+    z-index: 2610;
+    padding: 14px 16px;
+    font-size: 0.84rem;
+    line-height: 1.6;
+    border-width: 2px;
+    border-radius: 14px;
+    box-shadow: 0 12px 30px rgba(45, 34, 24, 0.28);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .miso-tip-wrap.is-open:not([data-tip-suppressed="1"]) .miso-tip-bubble {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translate(-50%, -50%);
+    transition: none;
+  }
+}
 
 .popover-line-swatch {
     width: 20px;
@@ -452,114 +662,6 @@ header.miso-warm-header .acc-ctrl-btn.is-all-open {
 
 .log-badge.aged    { background: #ffedd5; color: #9a3412; }
 
-.miso-tip-wrap {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    margin-left: 6px;
-    vertical-align: middle;
-    cursor: pointer;
-    outline: none;
-  }
-
-.miso-tip-trigger {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    font-family: Georgia, serif;
-    font-style: italic;
-    font-size: 0.75rem;
-    font-weight: 800;
-    color: #8c5327;
-    background: #f5ece0;
-    border: 1.5px solid #cba882;
-    line-height: 1;
-    user-select: none;
-    flex-shrink: 0;
-  }
-
-.miso-tip-wrap:hover .miso-tip-trigger,
-  .miso-tip-wrap:focus .miso-tip-trigger,
-  .miso-tip-wrap.is-open .miso-tip-trigger {
-    background: #8c5327;
-    color: #ffffff;
-    border-color: #8c5327;
-  }
-
-.miso-tip-bubble {
-    position: absolute;
-    bottom: calc(100% + 8px);
-    left: 0;
-    width: 270px;
-    max-width: 82vw;
-    z-index: 60;
-    background: #ffffff;
-    color: #3d3126;
-    border: 1.5px solid #8c5327;
-    border-radius: 10px;
-    padding: 10px 12px;
-    font-size: 0.76rem;
-    font-weight: normal;
-    line-height: 1.5;
-    box-shadow: 0 8px 20px rgba(61, 49, 38, 0.18);
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(4px);
-    transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s;
-    pointer-events: none;
-    text-align: left;
-  }
-
-.miso-tip-close {
-    position: absolute;
-    top: 8px;
-    right: 8px;
-    width: 24px;
-    height: 24px;
-    border-radius: 99px;
-    border: 1px solid #d6c7b2;
-    background: #faf6f0;
-    color: #6b533d;
-    font-size: 0.85rem;
-    font-weight: 800;
-    line-height: 1;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    padding: 0;
-  }
-
-.miso-tip-heading {
-    display: block;
-    font-weight: 800;
-    font-size: 0.8rem;
-    color: #8c5327;
-    padding-right: 26px;
-    margin-bottom: 0.45em;
-  }
-
-.miso-tip-body {
-    display: block;
-    color: #3d3126;
-  }
-
-.miso-tip-wrap.align-right .miso-tip-bubble {
-    left: auto;
-    right: 0;
-  }
-
-.miso-tip-wrap:hover .miso-tip-bubble,
-  .miso-tip-wrap:focus .miso-tip-bubble,
-  .miso-tip-wrap.is-open .miso-tip-bubble {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0);
-    pointer-events: auto;
-  }
 
 .crush-end-labels {
     display: flex;
@@ -738,37 +840,9 @@ details.accordion-panel.sec-result > summary.accordion-header::after {
     pointer-events: auto;
   }
 
-  /* スマホ幅では ⓘ 吹き出しもアイコン位置に依存せず画面中央揃えで表示 */
-  .miso-tip-bubble {
-    position: fixed !important;
-    top: 50% !important;
-    left: 50% !important;
-    right: auto !important;
-    bottom: auto !important;
-    transform: translate(-50%, -48%) scale(0.97) !important;
-    width: calc(100vw - 32px) !important;
-    max-width: 350px !important;
-    max-height: 75vh;
-    overflow-y: auto;
-    z-index: 210 !important;
-    padding: 14px 16px !important;
-    font-size: 0.84rem !important;
-    line-height: 1.6 !important;
-    border-width: 2px !important;
-    border-radius: 14px !important;
-    box-shadow: 0 12px 30px rgba(45, 34, 24, 0.28) !important;
-  }
-  .miso-tip-wrap.is-open .miso-tip-bubble {
-    opacity: 1 !important;
-    visibility: visible !important;
-    pointer-events: auto !important;
-    transform: translate(-50%, -50%) scale(1) !important;
-  }
-  /* スマホではホバー疑似状態だけで画面中央モーダルが誤発火しないよう制御 */
-  .miso-tip-wrap:not(.is-open):hover .miso-tip-bubble,
-  .miso-tip-wrap:not(.is-open):focus .miso-tip-bubble {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-  }
 }
+
+/* DevTools Issues 整理用ユーティリティ（390px横はみ出し防止） */
+html, body { overflow-x: clip; }
+.summary-outside-actions { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; max-width: 100%; margin: 4px 0 6px; }
+.sr-only-label { position: fixed; top: 0; left: 0; width: 1px; height: 1px; padding: 0; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; pointer-events: none; }

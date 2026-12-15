@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="googlebot" content="noindex, nofollow">
+  <meta name="app-version" content="v1_3">
+  <meta name="doc-revision" content="v1_3_r4">
+  <meta name="generated-at" content="2026-12-09T15:47:00+09:00">
+  <title>機能仕様書・実装管理台帳 v1.3 r4 — 手前味噌ナビ</title>
+  <style>
+:root {
+  --bg-kinari: #fbf8f3;
+  --card-bg: #ffffff;
+  --miso-dark: #4a2e16;
+  --miso-main: #8c5327;
+  --miso-sub: #6b4c35;
+  --border-warm: #e5d8c5;
+  --accent-teal: #2c6674;
+  --accent-green: #2e6f40;
+  --accent-amber: #b45309;
+  --badge-done-bg: #e6f4ea;
+  --badge-done-fg: #1e7e34;
+  --badge-wip-bg: #fef3c7;
+  --badge-wip-fg: #92400e;
+  --badge-plan-bg: #e0f2fe;
+  --badge-plan-fg: #075985;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 20px 16px 48px;
+  background: var(--bg-kinari);
+  color: var(--miso-dark);
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  line-height: 1.65;
+}
+.doc-wrap {
+  max-width: 980px;
+  margin: 0 auto;
+  position: relative;
+}
+.issued-badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: #f3e8d8;
+  color: var(--miso-dark);
+  border: 1px solid #d4b895;
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+header.doc-header {
+  padding-top: 30px;
+  border-bottom: 2px solid var(--miso-main);
+  padding-bottom: 14px;
+  margin-bottom: 20px;
+}
+.doc-kicker {
+  display: inline-block;
+  background: var(--miso-main);
+  color: #fff;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 6px;
+  margin-bottom: 6px;
+}
+h1 {
+  margin: 4px 0 8px;
+  font-size: 1.55rem;
+  color: var(--miso-dark);
+}
+.doc-lead {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--miso-sub);
+}
+.meta-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px;
+  background: #f6efe4;
+  border: 1px solid var(--border-warm);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin: 16px 0 22px;
+  font-size: 0.82rem;
+}
+.meta-bar div strong { display: block; color: var(--miso-main); font-size: 0.74rem; }
+section.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-warm);
+  border-radius: 12px;
+  padding: 18px 20px;
+  margin-bottom: 18px;
+  box-shadow: 0 2px 6px rgba(74, 46, 22, 0.04);
+}
+h2 {
+  margin: 0 0 12px;
+  font-size: 1.15rem;
+  color: var(--miso-main);
+  border-left: 4px solid var(--miso-main);
+  padding-left: 10px;
+}
+h3 {
+  margin: 14px 0 8px;
+  font-size: 0.98rem;
+  color: var(--miso-dark);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+  margin: 10px 0;
+}
+th, td {
+  border: 1px solid var(--border-warm);
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  background: #f5ece0;
+  color: var(--miso-dark);
+  font-weight: 700;
+}
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.b-done { background: var(--badge-done-bg); color: var(--badge-done-fg); }
+.b-wip { background: var(--badge-wip-bg); color: var(--badge-wip-fg); }
+.b-plan { background: var(--badge-plan-bg); color: var(--badge-plan-fg); }
+ul, ol { margin: 6px 0 10px 20px; padding: 0; font-size: 0.88rem; }
+li { margin-bottom: 4px; }
+code {
+  background: #f4ede3;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.82rem;
+}
+.doc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+}
+.doc-item {
+  border: 1px solid var(--border-warm);
+  border-radius: 10px;
+  padding: 14px;
+  background: #fffdf9;
+}
+.doc-item a {
+  color: var(--miso-main);
+  font-weight: 700;
+  text-decoration: none;
+  font-size: 1rem;
+}
+.doc-item a:hover { text-decoration: underline; }
+.doc-item p { margin: 6px 0 0; font-size: 0.83rem; color: var(--miso-sub); }
+.note-box {
+  background: #f4f8f9;
+  border-left: 4px solid var(--accent-teal);
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  margin: 10px 0;
+}
+footer.doc-footer {
+  margin-top: 24px;
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--miso-sub);
+}
+</style>
+</head>
+<body>
+<div class="doc-wrap">
+  <div class="issued-badge">発行日時: 2026-12-09 15:47 JST</div>
+  <header class="doc-header">
+    <span class="doc-kicker">FEATURES &amp; TRACEABILITY / v1.3 r4</span>
+    <h1>機能仕様書・実装管理台帳（v1.3 r4）</h1>
+    <p class="doc-lead">既存33機能（CORE-SHARED）＋ v1.3 拡張機能（Seq-1〜Seq-3完了・Seq-4浮動モジュール再設計・Seq-5オプトインAI音声応答）</p>
+  </header>
+
+  <div class="meta-bar">
+    <div><strong>ベースライン機能数</strong>既存33機能 ＋ v1.3拡張7機能</div>
+    <div><strong>シンボルDB状況</strong>19ファイル / 96関数 / 126ID（重複0）</div>
+    <div><strong>文書版数 / 改訂</strong>v1.3 r4（r3 からの正式更新）</div>
+    <div><strong>品質ゲート</strong>静的 ALL PASS / E2E 9/9 PASS</div>
+  </div>
+
+  <section class="card">
+    <h2>1. 既存共通基盤（CORE-SHARED：全33機能・保護対象）</h2>
+    <table>
+      <thead>
+        <tr><th>大分類</th><th>ID範囲</th><th>機能概要</th><th>主要実装ファイル</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>F-SYS</strong> システム共通</td><td>F-SYS-01〜05</td><td>PWA骨格、麻の葉ヘッダー、3色アコーディオン一括開閉・ジャンプ、丸型ⓘ吹き出し位置補正、リセット</td><td><code>index.html</code>, <code>css/base.css</code>, <code>js/main.js</code>, <code>ui-common.js</code></td></tr>
+        <tr><td><strong>F-WTH</strong> 気象・期間</td><td>F-WTH-01〜04</td><td>主要5地点平年値、仕込み日・期間、気象庁CSV手動貼り付け解析、屋内オフセット＆ゆらぎ</td><td><code>js/core/weather.js</code>, <code>js/features/weather-ui.js</code></td></tr>
+        <tr><td><strong>F-RCP</strong> レシピ・麹</td><td>F-RCP-01〜07</td><td>麹種別・合わせ比率、ご当地7種プリセット、スライダー縦棒目盛り＆[-][+]微調整、9%未満低塩警告</td><td><code>js/core/koji-presets.js</code>, <code>js/features/recipe-ui.js</code></td></tr>
+        <tr><td><strong>F-ENG</strong> 理論計算</td><td>F-ENG-01〜04</td><td>ハードル理論安全判定、1日4ステップ（6時間刻み）微分方程式積分、競合理論切替、色調・食べ頃算出</td><td><code>js/core/aging-engine.js</code>, <code>js/core/threshold.js</code></td></tr>
+        <tr><td><strong>F-HLP</strong> 仕込みヘルパー</td><td>F-HLP-01〜04</td><td>4モード材料逆算（杯数/kg/乾燥大豆/当日実測）、買い物メモコピー、酒粕カバー段取り、誤操作ロック</td><td><code>js/features/prep-helper.js</code>, <code>css/helper.css</code></td></tr>
+        <tr><td><strong>F-OUT</strong> 予測出力</td><td>F-OUT-01〜05</td><td>安心チェックバナー、KPIカード＆色見本＆マイ基準目安日、4タブCanvasグラフ、タップ凡例吹き出し、CSV出力</td><td><code>js/features/forecast-kpi.js</code>, <code>forecast-chart.js</code></td></tr>
+        <tr><td><strong>F-LOG</strong> 仕込みノート</td><td>F-LOG-01〜05</td><td>仕込み登録・樽カード、味噌開き日＆3段階評価、マイ基準自動学習、JSON入出力、localStorage自動永続化</td><td><code>js/core/storage.js</code>, <code>js/features/logbook.js</code></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>2. v1.3 拡張機能一覧・実装ステータス（Seq-1 〜 Seq-5）</h2>
+    <table>
+      <thead>
+        <tr><th>Feature ID</th><th>機能名称</th><th>ステータス</th><th>実装仕様・モジュール・検証結果</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>F-LOG-06</strong></td>
+          <td>拡張設定・タイムライン・画像ローカル保存基盤（Seq-1）</td>
+          <td><span class="badge b-done">完了・テスト済</span></td>
+          <td><code>js/core/storage.js</code>：既存キー互換維持のまま <code>pcc_miso_app_settings_v1</code>、IndexedDB（<code>miso_aging_media_v1</code>）分離保存、容量集計、<code>buildMisoDateFolderName</code>、<code>normalizeTimelineEntry</code> を実装（DOM非依存0件）。</td>
+        </tr>
+        <tr>
+          <td><strong>F-SYS-06</strong></td>
+          <td>経験レベル4段階UI切替（Seq-2）</td>
+          <td><span class="badge b-done">完了・テスト済</span></td>
+          <td><code>index.html</code>, <code>js/features/ui-common.js</code>, <code>js/main.js</code>：初めて（<code>beginner</code>）／2、3回目（<code>novice</code>）／慣れたもの（<code>intermediate</code>）／ベテラン・プロ（<code>pro</code>）を <code>document.body.dataset.expLevel</code> とヘッダーバッジへ同期。</td>
+        </tr>
+        <tr>
+          <td><strong>F-SYS-07</strong></td>
+          <td>アプリ利用設定モーダル＆保存先フォルダ選択（Seq-2）</td>
+          <td><span class="badge b-done">完了・テスト済</span></td>
+          <td><code>js/features/ui-common.js</code>：経験レベル・写真プリセット（軽量800px / 標準1024px / 高精細1600px）・上限枚数・音声設定・オプトインAI設定（<strong>既定OFF</strong>）・ローカル保存容量表示・<code>pickSaveDirectoryOrFallback()</code> を実装。</td>
+        </tr>
+        <tr>
+          <td><strong>F-HLP-05<br>F-HLP-06<br>F-LOG-07</strong></td>
+          <td>仕込み工程タイムライン・1項目1枚写真・編集上書き・削除（Seq-3）</td>
+          <td><span class="badge b-done">完了・実機確認済</span></td>
+          <td><code>js/features/logbook.js</code>, <code>css/logbook.css</code>：仕込みノートカード（<code>.log-card</code>）内に4段階工程（計画・調達／前日・当日準備／当日仕込み作業／熟成・天地返し・味噌開き）タイムラインと <code>📁 misoYYYY-MM-DD</code> を表示。1項目1枚写真（標準1024px / Q0.78自動リサイズ）、未入力項目非表示、タップ展開、「✏️ 編集」による上部フォーム反映＆上書き更新（＋キャンセル）、「削除」ボタン、リロード永続化をブラウザ実機で確認完了。</td>
+        </tr>
+        <tr>
+          <td><strong>F-HLP-07<br>（F-VOX-01）</strong></td>
+          <td>音声入力支援（文字起こし主体・録音非保存・確認プレビュー）（Seq-4）</td>
+          <td><span class="badge b-wip">段階1済・浮動モジュール再設計</span></td>
+          <td>
+            <strong>現状：</strong><code>js/features/logbook.js</code> 内に音声入力バー・意图パーサー（塩分・麹・水分・天地返し・熟成期間・オフセット・ゆらぎ＋タイムラインメモ）・確定前プレビュー（✓確定／↻やり直す／✕取消／⌨️手入力）を実装し E2E 通過済み。<br>
+            <strong>再分析後の確定設計（2段階進行）：</strong><br>
+            ① <strong>仕込みノートでの表示安定化と挙動検証：</strong> 再描画時の表示維持・失敗時の誤確定防止・実機（Chrome）マイク動作確認を完了させる。<br>
+            ② <strong>浮動モジュール化（<code>js/features/voice-helper.js</code>）：</strong> 検証済み音声UIを疎結合な浮動モジュールへ切り出し、レシピ・気温設定・仕込みヘルパー・仕込みノートの全セクションからセクション文脈付きで呼び出せる構造へ拡張する。
+          </td>
+        </tr>
+        <tr>
+          <td><strong>F-SYS-07<br>F-HLP-08</strong></td>
+          <td>オプトインAI音声応答対応（Seq-5）</td>
+          <td><span class="badge b-plan">設計確定・未着手</span></td>
+          <td>アプリ利用設定モーダルで明示的にオプトイン（ON）した場合のみ有効化。利用AI（ChatGPT / Gemini / Microsoft Copilot / その他カスタム）および応答スタイル（画面表示のみ／画面表示＋音声応答TTS）を選択可能とし、発酵・衛生の最終判断は現物確認で行う旨の注意書きと通信/非対応フォールバックを備える。</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>3. 改訂履歴（Revision History）</h2>
+    <table>
+      <thead>
+        <tr><th>版数</th><th>発行日時</th><th>主な改訂内容</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>v1.3 r4</td><td>2026-12-09 15:47 JST</td><td>Seq-3（工程タイムライン・写真1枚リサイズ・編集上書き・削除ボタン）完了とブラウザ実機確認反映。Seq-4 の「仕込みノート先行確認 → 浮動モジュール化（<code>voice-helper.js</code>）」再分析方針および Seq-5（オプトインAI音声応答）仕様を最新化。</td></tr>
+        <tr><td>v1.3 r3</td><td>2026-12-09 00:02 JST</td><td>Seq-1（F-LOG-06）・Seq-2（F-SYS-06, 07）完了反映。</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <footer class="doc-footer">手前味噌 熟成・食べ頃シミュレーター（miso-aging-simulator v1.3）— 機能仕様書・実装管理台帳（限定公開 / noindex）</footer>
+</div>
+</body>
+</html>

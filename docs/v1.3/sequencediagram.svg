@@ -1,0 +1,190 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 960" width="1280" height="960" font-family="&#39;Hiragino Sans&#39;, &#39;Hiragino Kaku Gothic ProN&#39;, &#39;Yu Gothic&#39;, &#39;Meiryo&#39;, sans-serif">
+  <defs>
+    <style>
+      .frame-title { font-size: 15px; font-weight: 800; fill: #1a202c; }
+      .frame-sub { font-size: 11px; fill: #4a5568; }
+      .lifeline-title { font-size: 12px; font-weight: 800; fill: #1a202c; }
+      .lifeline-sub { font-size: 10px; fill: #4a5568; }
+      .msg-sync { font-size: 10.5px; font-weight: 700; fill: #1a202c; }
+      .msg-ret { font-size: 10px; fill: #2d3748; }
+      .frag-op { font-size: 11px; font-weight: 800; fill: #1a202c; }
+      .frag-guard { font-size: 10.5px; font-weight: 700; fill: #2b6cb0; }
+      .lifeline-box { fill: #edf2f7; stroke: #2d3748; stroke-width: 1.5; rx: 4; ry: 4; }
+      .lifeline-dash { stroke: #718096; stroke-width: 1.3; stroke-dasharray: 5,4; }
+      .activation { fill: #ffffff; stroke: #2d3748; stroke-width: 1.4; }
+      .frag-box { fill: none; stroke: #4a5568; stroke-width: 1.4; }
+      .frag-pentagon { fill: #e2e8f0; stroke: #4a5568; stroke-width: 1.4; }
+      .frag-div { stroke: #4a5568; stroke-width: 1.2; stroke-dasharray: 6,4; }
+      .arrow-sync { stroke: #1a202c; stroke-width: 1.5; fill: none; marker-end: url(#seq-sync); }
+      .arrow-ret { stroke: #4a5568; stroke-width: 1.3; stroke-dasharray: 4,3; fill: none; marker-end: url(#seq-ret); }
+    </style>
+    <marker id="seq-sync" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.2 L 10 5 L 0 8.8 z" fill="#1a202c" />
+    </marker>
+    <marker id="seq-ret" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5" fill="none" stroke="#4a5568" stroke-width="1.6" />
+    </marker>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1280" height="960" fill="#f8fafc" />
+  <rect x="14" y="12" width="1252" height="934" fill="#ffffff" stroke="#4a5568" stroke-width="1.5" />
+  <polygon points="14,12 490,12 490,30 476,42 14,42" fill="#edf2f7" stroke="#4a5568" stroke-width="1.5" />
+  <text x="24" y="32" class="frame-title">sd [手前味噌熟成シミュレーター] 初期化・丸型ⓘ制御・Feature連携 シーケンス図</text>
+  <text x="504" y="32" class="frame-sub">Single Source of Truth（main.js / ui-common.js / base.css）と各Feature間の時系列連携</text>
+
+  
+  
+  <rect x="30" y="54" width="130" height="42" class="lifeline-box" />
+  <text x="95" y="72" text-anchor="middle" class="lifeline-title">:利用者</text>
+  <text x="95" y="87" text-anchor="middle" class="lifeline-sub">PC / スマホ操作</text>
+  <line x1="95" y1="96" x2="95" y2="932" class="lifeline-dash" />
+
+  
+  <rect x="200" y="54" width="150" height="42" class="lifeline-box" />
+  <text x="275" y="72" text-anchor="middle" class="lifeline-title">index.html</text>
+  <text x="275" y="87" text-anchor="middle" class="lifeline-sub">DOM / base.css 読込</text>
+  <line x1="275" y1="96" x2="275" y2="932" class="lifeline-dash" />
+
+  
+  <rect x="390" y="54" width="150" height="42" class="lifeline-box" />
+  <text x="465" y="72" text-anchor="middle" class="lifeline-title">js/main.js</text>
+  <text x="465" y="87" text-anchor="middle" class="lifeline-sub">同期初期化・連携ハブ</text>
+  <line x1="465" y1="96" x2="465" y2="932" class="lifeline-dash" />
+
+  
+  <rect x="580" y="54" width="150" height="42" class="lifeline-box" />
+  <text x="655" y="72" text-anchor="middle" class="lifeline-title">core/storage.js</text>
+  <text x="655" y="87" text-anchor="middle" class="lifeline-sub">localStorage / IndexedDB</text>
+  <line x1="655" y1="96" x2="655" y2="932" class="lifeline-dash" />
+
+  
+  <rect x="775" y="54" width="160" height="42" class="lifeline-box" />
+  <text x="855" y="72" text-anchor="middle" class="lifeline-title">ui-common.js</text>
+  <text x="855" y="87" text-anchor="middle" class="lifeline-sub">ⓘ状態遷移 / 経験レベルUI</text>
+  <line x1="855" y1="96" x2="855" y2="932" class="lifeline-dash" />
+
+  
+  <rect x="970" y="54" width="150" height="42" class="lifeline-box" />
+  <text x="1045" y="72" text-anchor="middle" class="lifeline-title">logbook / voice</text>
+  <text x="1045" y="87" text-anchor="middle" class="lifeline-sub">当日記録・音声入力支援</text>
+  <line x1="1045" y1="96" x2="1045" y2="932" class="lifeline-dash" />
+
+  
+  <rect x="1140" y="54" width="120" height="42" class="lifeline-box" />
+  <text x="1200" y="72" text-anchor="middle" class="lifeline-title">core / forecast</text>
+  <text x="1200" y="87" text-anchor="middle" class="lifeline-sub">熟成計算・KPI / グラフ</text>
+  <line x1="1200" y1="96" x2="1200" y2="932" class="lifeline-dash" />
+
+  
+  <rect x="269" y="112" width="12" height="190" class="activation" />
+  <line x1="95" y1="118" x2="269" y2="118" class="arrow-sync" />
+  <text x="182" y="113" text-anchor="middle" class="msg-sync">1: 画面表示 (DOMContentLoaded)</text>
+
+  <rect x="459" y="136" width="12" height="160" class="activation" />
+  <line x1="281" y1="138" x2="459" y2="138" class="arrow-sync" />
+  <text x="370" y="133" text-anchor="middle" class="msg-sync">2: モジュール ./js/main.js 起動</text>
+
+  <rect x="649" y="156" width="12" height="24" class="activation" />
+  <line x1="471" y1="158" x2="649" y2="158" class="arrow-sync" />
+  <text x="560" y="153" text-anchor="middle" class="msg-sync">3: 設定・記録の読み込み</text>
+  <line x1="649" y1="178" x2="471" y2="178" class="arrow-ret" />
+  <text x="560" y="173" text-anchor="middle" class="msg-ret">保存済み設定・ログ状態</text>
+
+  <rect x="849" y="196" width="12" height="36" class="activation" />
+  <line x1="471" y1="198" x2="849" y2="198" class="arrow-sync" />
+  <text x="660" y="193" text-anchor="middle" class="msg-sync">4: initUiCommon(コールバック)</text>
+  <path d="M 861 206 L 892 206 L 892 222 L 861 222" class="arrow-sync" />
+  <text x="898" y="217" class="msg-ret">×ボタン補完・単一リスナー登録</text>
+  <line x1="849" y1="230" x2="471" y2="230" class="arrow-ret" />
+
+  <rect x="1039" y="244" width="12" height="20" class="activation" />
+  <line x1="471" y1="246" x2="1039" y2="246" class="arrow-sync" />
+  <text x="755" y="241" text-anchor="middle" class="msg-sync">5: 仕込み記録・音声入力コントローラ初期化</text>
+  <line x1="1039" y1="262" x2="471" y2="262" class="arrow-ret" />
+
+  <rect x="1194" y="274" width="12" height="20" class="activation" />
+  <line x1="471" y1="276" x2="1194" y2="276" class="arrow-sync" />
+  <text x="832" y="271" text-anchor="middle" class="msg-sync">6: 初回計算・描画 ＆ 全詳細パネル初期閉鎖</text>
+  <line x1="1194" y1="292" x2="471" y2="292" class="arrow-ret" />
+
+  
+  <rect x="26" y="314" width="904" height="350" class="frag-box" />
+  <polygon points="26,314 78,314 78,330 68,338 26,338" class="frag-pentagon" />
+  <text x="50" y="330" text-anchor="middle" class="frag-op">alt</text>
+  <text x="90" y="330" class="frag-guard">[PC: マウスオーバー（非タッチ/広幅 かつ 抑止なし）]</text>
+
+  <rect x="849" y="346" width="12" height="32" class="activation" />
+  <line x1="95" y1="348" x2="849" y2="348" class="arrow-sync" />
+  <text x="472" y="343" text-anchor="middle" class="msg-sync">7a: mouseover (.miso-tip-wrap)</text>
+  <line x1="849" y1="374" x2="281" y2="374" class="arrow-sync" />
+  <text x="565" y="369" text-anchor="middle" class="msg-sync">位置調整 → hover表示（base.css :hover）</text>
+
+  <line x1="26" y1="392" x2="930" y2="392" class="frag-div" />
+  <text x="40" y="408" class="frag-guard">[PCクリック または スマホ/狭幅タップ（.miso-tip-wrap）]</text>
+
+  <rect x="849" y="418" width="12" height="58" class="activation" />
+  <line x1="95" y1="420" x2="849" y2="420" class="arrow-sync" />
+  <text x="472" y="415" text-anchor="middle" class="msg-sync">8a: click / tap (.miso-tip-wrap)</text>
+  <path d="M 861 428 L 892 428 L 892 444 L 861 444" class="arrow-sync" />
+  <text x="898" y="439" class="msg-ret">他open要素クローズ・フォーカス解除</text>
+  <line x1="849" y1="456" x2="281" y2="456" class="arrow-sync" />
+  <text x="565" y="451" text-anchor="middle" class="msg-sync">.is-open 付与 ＆ 背景同期</text>
+  <line x1="281" y1="472" x2="95" y2="472" class="arrow-ret" />
+  <text x="188" y="467" text-anchor="middle" class="msg-ret">pinned表示（×ボタン・画面内収まり）</text>
+
+  <line x1="26" y1="486" x2="930" y2="486" class="frag-div" />
+  <text x="40" y="502" class="frag-guard">[閉じるボタン押下（.miso-tip-close）]</text>
+
+  <rect x="849" y="512" width="12" height="58" class="activation" />
+  <line x1="95" y1="514" x2="849" y2="514" class="arrow-sync" />
+  <text x="472" y="509" text-anchor="middle" class="msg-sync">9a: click (.miso-tip-close)</text>
+  <path d="M 861 522 L 892 522 L 892 538 L 861 538" class="arrow-sync" />
+  <text x="898" y="533" class="msg-ret">closeTipWrap(抑止有効)</text>
+  <line x1="849" y1="550" x2="281" y2="550" class="arrow-sync" />
+  <text x="565" y="545" text-anchor="middle" class="msg-sync">.is-open 解除 / 抑止属性付与 / フォーカス解除 / 背景更新</text>
+  <line x1="281" y1="566" x2="95" y2="566" class="arrow-ret" />
+  <text x="188" y="561" text-anchor="middle" class="msg-ret">closed復帰（流れなし・再ホバー抑止）</text>
+
+  <line x1="26" y1="584" x2="930" y2="584" class="frag-div" />
+  <text x="40" y="600" class="frag-guard">[外側クリック / Esc / カーソル離脱（pointerleave）]</text>
+
+  <rect x="849" y="610" width="12" height="44" class="activation" />
+  <line x1="95" y1="612" x2="849" y2="612" class="arrow-sync" />
+  <text x="472" y="607" text-anchor="middle" class="msg-sync">10a: 外側click / Esc / pointerleave</text>
+  <line x1="849" y1="634" x2="281" y2="634" class="arrow-sync" />
+  <text x="565" y="629" text-anchor="middle" class="msg-sync">開いた要素を閉鎖（他要素の抑止は保持）/ 離脱で抑止解除</text>
+  <line x1="281" y1="648" x2="95" y2="648" class="arrow-ret" />
+  <text x="188" y="643" text-anchor="middle" class="msg-ret">closed状態へ復帰</text>
+
+  
+  <rect x="26" y="682" width="1226" height="240" class="frag-box" />
+  <polygon points="26,682 78,682 78,698 68,706 26,706" class="frag-pentagon" />
+  <text x="50" y="698" text-anchor="middle" class="frag-op">alt</text>
+  <text x="90" y="698" class="frag-guard">[経験レベル（4段階）・アプリ利用設定の保存と反映]</text>
+
+  <rect x="849" y="712" width="12" height="62" class="activation" />
+  <line x1="95" y1="714" x2="849" y2="714" class="arrow-sync" />
+  <text x="472" y="709" text-anchor="middle" class="msg-sync">11a: 経験レベル / 写真・音声設定を保存</text>
+  <line x1="849" y1="732" x2="655" y2="732" class="arrow-sync" />
+  <text x="752" y="727" text-anchor="middle" class="msg-sync">saveAppSettings(次設定)</text>
+  <line x1="849" y1="752" x2="465" y2="752" class="arrow-sync" />
+  <text x="657" y="747" text-anchor="middle" class="msg-sync">onSettingsChanged → 経験レベル属性反映</text>
+  <line x1="465" y1="770" x2="1200" y2="770" class="arrow-sync" />
+  <text x="832" y="765" text-anchor="middle" class="msg-sync">予測KPI・グラフの再描画</text>
+
+  <line x1="26" y1="786" x2="1252" y2="786" class="frag-div" />
+  <text x="40" y="802" class="frag-guard">[仕込み当日タイムライン記録・写真添付・音声入力支援（プレビュー確認→反映）]</text>
+
+  <rect x="1039" y="810" width="12" height="96" class="activation" />
+  <line x1="95" y1="812" x2="1039" y2="812" class="arrow-sync" />
+  <text x="567" y="807" text-anchor="middle" class="msg-sync">12a: 音声入力開始 / 当日工程・写真入力</text>
+  <path d="M 1051 820 L 1084 820 L 1084 838 L 1051 838" class="arrow-sync" />
+  <text x="1090" y="832" class="msg-ret">プレビュー表示・手入力切替</text>
+  <line x1="1039" y1="854" x2="465" y2="854" class="arrow-sync" />
+  <text x="752" y="849" text-anchor="middle" class="msg-sync">onApply反映 → input / change イベント発火</text>
+  <line x1="465" y1="874" x2="655" y2="874" class="arrow-sync" />
+  <text x="560" y="869" text-anchor="middle" class="msg-sync">ローカル保存（localStorage / IndexedDB圧縮画像）</text>
+  <line x1="465" y1="894" x2="1200" y2="894" class="arrow-sync" />
+  <text x="832" y="889" text-anchor="middle" class="msg-sync">必要時 runFullSimulationAndRender() 実行</text>
+</svg>

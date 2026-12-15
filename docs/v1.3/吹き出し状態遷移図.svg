@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 620" width="1080" height="620" role="img" aria-label="丸型i情報アイコンと吹き出しの状態遷移図">
+  <rect x="0" y="0" width="1080" height="620" rx="16" fill="#faf7f2" />
+
+  <text x="32" y="40" font-family="sans-serif" font-size="20" font-weight="bold" fill="#4a2a12">丸型 ⓘ 情報アイコン＆吹き出し：状態遷移図（現行の不具合 vs Step 1 改善後）</text>
+  <text x="32" y="62" font-family="sans-serif" font-size="13" fill="#6b5848">「マウスオーバー → クリック固定 → ×ボタン閉鎖」でホバー状態が残る問題と、閉鎖時の左飛びを防ぐ状態設計</text>
+
+  
+  <rect x="28" y="80" width="1024" height="215" rx="14" fill="#fff7f7" stroke="#e5b4b4" stroke-width="1.5" />
+  <rect x="44" y="92" width="120" height="24" rx="12" fill="#b91c1c" />
+  <text x="104" y="108" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#ffffff">現行（不具合あり）</text>
+  <text x="176" y="109" font-family="sans-serif" font-size="15" font-weight="bold" fill="#991b1b">× で閉じた直後に「:hover / :focus」が再発火し、ホバー状態に戻ってしまう</text>
+
+  <rect x="52" y="145" width="175" height="72" rx="10" fill="#ffffff" stroke="#cbbba8" stroke-width="1.5" />
+  <text x="139" y="173" text-anchor="middle" font-family="sans-serif" font-size="13.5" font-weight="bold" fill="#3d3126">① 待機（非表示）</text>
+  <text x="139" y="193" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#6b5b4e">is-open: OFF / hover: OFF</text>
+
+  <line x1="227" y1="181" x2="314" y2="181" stroke="#8c5327" stroke-width="2.2" />
+  <polygon points="314,176 322,181 314,186" fill="#8c5327" />
+  <text x="274" y="171" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="bold" fill="#8c5327">マウスオーバー</text>
+
+  <rect x="322" y="145" width="190" height="72" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+  <text x="417" y="173" text-anchor="middle" font-family="sans-serif" font-size="13.5" font-weight="bold" fill="#92400e">② 一時ホバー表示</text>
+  <text x="417" y="193" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#92400e">CSS :hover で吹き出し表示</text>
+
+  <line x1="512" y1="181" x2="604" y2="181" stroke="#8c5327" stroke-width="2.2" />
+  <polygon points="604,176 612,181 604,186" fill="#8c5327" />
+  <text x="562" y="171" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="bold" fill="#8c5327">クリック</text>
+
+  <rect x="612" y="145" width="205" height="72" rx="10" fill="#fde68a" stroke="#b45309" stroke-width="2" />
+  <text x="714" y="173" text-anchor="middle" font-family="sans-serif" font-size="13.5" font-weight="bold" fill="#78350f">③ クリック固定表示</text>
+  <text x="714" y="193" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#78350f">.is-open ON ＋ :hover/:focus 残存</text>
+
+  <path d="M 714 217 C 714 272, 417 272, 417 225" stroke="#b91c1c" stroke-width="2.4" stroke-dasharray="6,4" fill="none" />
+  <polygon points="412,226 417,217 422,226" fill="#b91c1c" />
+  <rect x="442" y="244" width="256" height="38" rx="8" fill="#fee2e2" stroke="#fca5a5" stroke-width="1" />
+  <text x="570" y="260" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="bold" fill="#b91c1c">× ボタンクリック → .is-open だけ削除</text>
+  <text x="570" y="275" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#991b1b">カーソルが上にあるため即 ② ホバー状態へ逆戻り</text>
+
+  <rect x="838" y="138" width="194" height="135" rx="10" fill="#ffffff" stroke="#e5b4b4" stroke-width="1.2" />
+  <text x="935" y="160" text-anchor="middle" font-family="sans-serif" font-size="13.5" font-weight="bold" fill="#991b1b">発生している問題</text>
+  <text x="850" y="182" font-family="sans-serif" font-size="11" fill="#5c3a21">1. × を押しても閉じた</text>
+  <text x="862" y="198" font-family="sans-serif" font-size="11" fill="#5c3a21">感じにならずホバー残存</text>
+  <text x="850" y="220" font-family="sans-serif" font-size="11" fill="#5c3a21">2. 閉鎖時に中央 transform が</text>
+  <text x="862" y="236" font-family="sans-serif" font-size="11" fill="#5c3a21">先に解けて一瞬左へ飛ぶ</text>
+  <text x="862" y="252" font-family="sans-serif" font-size="11" fill="#5c3a21">アニメーションが発生</text>
+
+  
+  <rect x="28" y="314" width="1024" height="280" rx="14" fill="#f3faf3" stroke="#a7d3a6" stroke-width="1.5" />
+  <rect x="44" y="326" width="134" height="24" rx="12" fill="#2f612b" />
+  <text x="111" y="342" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#ffffff">Step 1 改善後（理想）</text>
+  <text x="190" y="343" font-family="sans-serif" font-size="15" font-weight="bold" fill="#1e4620">「ホバー抑止状態（data-tip-suppressed）」導入で、× 閉鎖時にホバー解除＆左飛びゼロへ</text>
+
+  <rect x="52" y="382" width="175" height="76" rx="10" fill="#ffffff" stroke="#2f612b" stroke-width="2" />
+  <text x="139" y="410" text-anchor="middle" font-family="sans-serif" font-size="13.5" font-weight="bold" fill="#1e4620">① 待機（完全閉鎖）</text>
+  <text x="139" y="429" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#34612f">is-open: OFF / suppressed: OFF</text>
+  <text x="139" y="445" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#34612f">アイコンも通常色に復帰</text>
+
+  <line x1="227" y1="420" x2="314" y2="420" stroke="#2f612b" stroke-width="2.2" />
+  <polygon points="314,415 322,420 314,425" fill="#2f612b" />
+  <text x="274" y="410" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="bold" fill="#2f612b">マウスオーバー</text>
+
+  <rect x="322" y="382" width="190" height="76" rx="10" fill="#ffffff" stroke="#2c5f6b" stroke-width="2" />
+  <text x="417" y="410" text-anchor="middle" font-family="sans-serif" font-size="13.5" font-weight="bold" fill="#2c5f6b">② 一時ホバー表示</text>
+  <text x="417" y="429" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#2c5f6b">:not([data-tip-suppressed])</text>
+  <text x="417" y="445" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#2c5f6b">のときだけ吹き出し表示</text>
+
+  <path d="M 350 382 C 320 356, 220 356, 194 377" stroke="#2c5f6b" stroke-width="1.8" fill="none" />
+  <polygon points="199,379 190,382 193,372" fill="#2c5f6b" />
+  <text x="270" y="356" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="bold" fill="#2c5f6b">カーソル離脱（mouseleave）</text>
+
+  <line x1="512" y1="420" x2="604" y2="420" stroke="#2f612b" stroke-width="2.2" />
+  <polygon points="604,415 612,420 604,425" fill="#2f612b" />
+  <text x="562" y="410" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="bold" fill="#2f612b">クリック</text>
+
+  <rect x="612" y="382" width="205" height="76" rx="10" fill="#fef3c7" stroke="#8c5327" stroke-width="2" />
+  <text x="714" y="410" text-anchor="middle" font-family="sans-serif" font-size="13.5" font-weight="bold" fill="#683b19">③ クリック固定表示</text>
+  <text x="714" y="429" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#683b19">.is-open ON（抑止フラグ解除）</text>
+  <text x="714" y="445" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#683b19">中央／補正位置で安定表示</text>
+
+  <line x1="714" y1="458" x2="714" y2="502" stroke="#2f612b" stroke-width="2.4" />
+  <polygon points="709,502 714,510 719,502" fill="#2f612b" />
+  <text x="822" y="486" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="bold" fill="#2f612b">× ボタン（または外側）クリック</text>
+
+  <rect x="520" y="510" width="388" height="68" rx="10" fill="#e6f4ea" stroke="#2f612b" stroke-width="2.2" />
+  <text x="714" y="534" text-anchor="middle" font-family="sans-serif" font-size="13.5" font-weight="bold" fill="#1e4620">④ 吹き出し即閉鎖 ＆ ホバー強制解除状態</text>
+  <text x="714" y="552" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#2f612b">.is-open 削除 ＋ blur() ＋ data-tip-suppressed="1" 付与</text>
+  <text x="714" y="568" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#2f612b">※位置アニメーション無しで即非表示（左飛び防止）</text>
+
+  <path d="M 520 544 C 310 544, 139 544, 139 466" stroke="#2f612b" stroke-width="2.4" fill="none" />
+  <polygon points="134,467 139,458 144,467" fill="#2f612b" />
+  <rect x="206" y="514" width="264" height="38" rx="8" fill="#ffffff" stroke="#a7d3a6" stroke-width="1.2" />
+  <text x="338" y="530" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="bold" fill="#2f612b">カーソルが ⓘ から離れた瞬間</text>
+  <text x="338" y="545" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#34612f">data-tip-suppressed を解除して ① 待機へ復帰</text>
+
+  <rect x="838" y="376" width="194" height="112" rx="10" fill="#ffffff" stroke="#a7d3a6" stroke-width="1.2" />
+  <text x="935" y="398" text-anchor="middle" font-family="sans-serif" font-size="13.5" font-weight="bold" fill="#1e4620">設計のポイント</text>
+  <text x="850" y="420" font-family="sans-serif" font-size="11" fill="#2f612b">・× 押下直後はカーソルが</text>
+  <text x="862" y="435" font-family="sans-serif" font-size="11" fill="#2f612b">上に残っていても完全消灯</text>
+  <text x="850" y="456" font-family="sans-serif" font-size="11" fill="#2f612b">・閉鎖完了後に座標リセット</text>
+  <text x="862" y="471" font-family="sans-serif" font-size="11" fill="#2f612b">し、左方向への移動を遮断</text>
+</svg>

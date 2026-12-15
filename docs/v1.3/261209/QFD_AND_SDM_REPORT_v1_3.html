@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="googlebot" content="noindex, nofollow">
+  <meta name="app-version" content="v1_3">
+  <meta name="doc-revision" content="v1_3_r2">
+  <meta name="generated-at" content="2026-12-09T16:09:00+09:00">
+  <title>2段階QFD ＆ Structured Design Matrix 統合解析レポート v1.3 — 手前味噌ナビ</title>
+  <style>
+    :root {
+      --bg-kinari: #fbf8f3;
+      --card-bg: #ffffff;
+      --miso-dark: #4a2e16;
+      --miso-main: #8c5327;
+      --miso-sub: #6b4c35;
+      --border-warm: #e5d8c5;
+      --accent-teal: #2c6674;
+      --accent-green: #1e7e34;
+      --accent-amber: #b45309;
+      --muted-bg: #f4f2ee;
+      --muted-fg: #8c8277;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px 16px 52px;
+      background: var(--bg-kinari);
+      color: var(--miso-dark);
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+      line-height: 1.65;
+    }
+    .doc-wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      position: relative;
+    }
+    .issued-badge {
+      position: absolute;
+      top: 0;
+      right: 0;
+      background: #f3e8d8;
+      color: var(--miso-dark);
+      border: 1px solid #d4b895;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+    header.doc-header {
+      padding-top: 30px;
+      border-bottom: 2px solid var(--miso-main);
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+    }
+    .doc-kicker {
+      display: inline-block;
+      background: var(--miso-main);
+      color: #fff;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+    h1 {
+      margin: 4px 0 8px;
+      font-size: 1.55rem;
+      color: var(--miso-dark);
+    }
+    .doc-lead {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--miso-sub);
+    }
+    .meta-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      background: #f6efe4;
+      border: 1px solid var(--border-warm);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin: 16px 0 22px;
+      font-size: 0.82rem;
+    }
+    .meta-bar div strong { display: block; color: var(--miso-main); font-size: 0.74rem; }
+    section.card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-warm);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 6px rgba(74, 46, 22, 0.04);
+    }
+    h2 {
+      margin: 0 0 12px;
+      font-size: 1.15rem;
+      color: var(--miso-main);
+      border-left: 4px solid var(--miso-main);
+      padding-left: 10px;
+    }
+    h3 {
+      margin: 14px 0 8px;
+      font-size: 0.98rem;
+      color: var(--miso-dark);
+    }
+    .scope-split {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 14px;
+    }
+    @media (max-width: 780px) {
+      .scope-split { grid-template-columns: 1fr; }
+    }
+    .scope-active {
+      border: 2px solid var(--miso-main);
+      background: #fffcf7;
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .scope-protected {
+      border: 1px dashed #cfc5b8;
+      background: var(--muted-bg);
+      color: var(--muted-fg);
+      border-radius: 10px;
+      padding: 14px;
+      opacity: 0.86;
+      transition: opacity 0.2s;
+    }
+    .scope-protected:hover { opacity: 1; color: var(--miso-sub); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+      margin: 10px 0;
+    }
+    th, td {
+      border: 1px solid var(--border-warm);
+      padding: 7px 9px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #f5ece0; color: var(--miso-dark); font-weight: 700; }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .b-done { background: #e6f4ea; color: #1e7e34; }
+    .b-wip { background: #fef3c7; color: #92400e; }
+    .b-plan { background: #e0f2fe; color: #075985; }
+    .svg-box {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border-warm);
+      border-radius: 10px;
+      background: #fffdf9;
+      padding: 10px;
+      margin: 10px 0;
+    }
+    code {
+      background: #f4ede3;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.8rem;
+    }
+    .safety-box {
+      background: #f4f8f9;
+      border-left: 4px solid var(--accent-teal);
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      margin: 10px 0;
+    }
+    footer.doc-footer {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--miso-sub);
+    }
+  </style>
+</head>
+<body>
+<div class="doc-wrap">
+  <div class="issued-badge">発行日時: 2026-12-09 16:09 JST</div>
+  <header class="doc-header">
+    <span class="doc-kicker">QFD &amp; STRUCTURED DESIGN MATRIX / v1.3</span>
+    <h1>2段階品質機能展開（QFD）＆ Structured Design Matrix 統合解析書（v1.3 改訂版）</h1>
+    <p class="doc-lead">Seq-1〜Seq-3完了・Seq-4 浮動モジュール化（<code>voice-helper.js</code>）・Seq-5 オプトインAI音声応答に伴う依存境界と安全推進シーケンス検証</p>
+  </header>
+
+  <div class="meta-bar">
+    <div><strong>対象バージョン</strong>miso-aging-simulator v1.3（19 → 20ファイル構成予定）</div>
+    <div><strong>改訂区分</strong>v1.3 改訂版（浮動音声モジュール切り出し反映）</div>
+    <div><strong>コア層逆依存（上三角）</strong>0件（DOM非依存 <code>js/core/</code> 完全保護）</div>
+    <div><strong>安全推进シーケンス</strong>Seq-1〜3済 → Seq-4A → Seq-4B → Seq-5 → Seq-6</div>
+  </div>
+
+  <section class="card">
+    <h2>0. 実装スコープのブロック分離（保護基盤 vs v1.3 拡張・再設計ブロック）</h2>
+    <div class="scope-split">
+      <div class="scope-active">
+        <h3 style="margin-top:0; color:#8c5327;">【今回実装・再設計スコープ】BLK-17 〜 BLK-21</h3>
+        <table>
+          <thead>
+            <tr><th>Block</th><th>対象モジュール</th><th>Feature</th><th>現在状態</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>BLK-18</strong></td><td><code>js/core/storage.js</code></td><td>F-LOG-06</td><td><span class="badge b-done">Seq-1 完了</span></td></tr>
+            <tr><td><strong>BLK-17</strong></td><td><code>index.html</code>, <code>ui-common.js</code>, <code>main.js</code></td><td>F-SYS-06, 07</td><td><span class="badge b-done">Seq-2 完了</span></td></tr>
+            <tr><td><strong>BLK-19</strong></td><td><code>js/features/logbook.js</code>, <code>css/logbook.css</code></td><td>F-HLP-05, 06 / F-LOG-07</td><td><span class="badge b-done">Seq-3 完了</span></td></tr>
+            <tr><td><strong>BLK-20</strong></td><td><code>logbook.js</code> → <code>js/features/voice-helper.js</code>（浮動UI）</td><td>F-HLP-07（F-VOX-01）</td><td><span class="badge b-wip">Seq-4A→4B 再設計</span></td></tr>
+            <tr><td><strong>BLK-21</strong></td><td><code>voice-helper.js</code>, <code>ui-common.js</code>（オプトインAI応答）</td><td>F-SYS-07, F-HLP-08</td><td><span class="badge b-plan">Seq-5 待機</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="scope-protected">
+        <h3 style="margin-top:0;">【以前実装済・保護基盤】BLK-01 〜 BLK-16（CORE-SHARED）</h3>
+        <p style="font-size:0.81rem; margin:4px 0 8px;">既存33機能（F-SYS-01〜05, F-WTH-01〜04, F-RCP-01〜07, F-ENG-01〜04, F-HLP-01〜04, F-OUT-01〜05, F-LOG-01〜05）。新規ブロックからの逆依存・計算改変を禁止。</p>
+        <ul style="font-size:0.8rem; margin:0 0 0 18px; padding:0;">
+          <li>計算コア：<code>aging-engine.js</code>, <code>threshold.js</code>, <code>weather.js</code>, <code>koji-presets.js</code></li>
+          <li>予測出力：<code>forecast-kpi.js</code>, <code>forecast-chart.js</code></li>
+          <li>操作UI：<code>weather-ui.js</code>, <code>recipe-ui.js</code>, <code>prep-helper.js</code></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>1. 2段階品質機能展開（QFD：要求 → Feature → 実装ブロック）</h2>
+    <p style="font-size:0.85rem; margin-top:0;">Stage 1 で現場ユーザーの要求（U-A1〜U-A6）を v1.3 拡張Featureへ展開し、Stage 2 で実装ブロック（BLK-17〜BLK-21）への重要度集中度を可視化します（重み：◎=9, ○=3, △=1）。</p>
+    <div class="svg-box">
+      <svg viewBox="0 0 980 420" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="2段階QFDマトリクス図">
+        <rect x="0" y="0" width="980" height="420" fill="#fffdf9" rx="8"/>
+        <!-- Title bars -->
+        <rect x="16" y="12" width="465" height="28" rx="6" fill="#8c5327"/>
+        <text x="28" y="30" fill="#ffffff" font-size="12" font-weight="bold">Stage 1: ユーザー要求（U-A1〜U-A6） × v1.3 Feature</text>
+        <rect x="498" y="12" width="466" height="28" rx="6" fill="#2c6674"/>
+        <text x="510" y="30" fill="#ffffff" font-size="12" font-weight="bold">Stage 2: v1.3 Feature × 実装ブロック（BLK-17〜BLK-21）</text>
+
+        <!-- Stage 1 Header -->
+        <g font-size="10.5" font-weight="bold" fill="#4a2e16">
+          <text x="24" y="64">ユーザー要求（現場・設定・安全）</text>
+          <text x="235" y="64" text-anchor="middle">F-LOG-06</text>
+          <text x="285" y="64" text-anchor="middle">F-SYS-06</text>
+          <text x="335" y="64" text-anchor="middle">F-SYS-07</text>
+          <text x="385" y="64" text-anchor="middle">F-HLP-05/06</text>
+          <text x="435" y="64" text-anchor="middle">F-HLP-07</text>
+          <text x="472" y="64" text-anchor="middle">F-HLP-08</text>
+        </g>
+        <line x1="16" y1="72" x2="481" y2="72" stroke="#cbbba8" stroke-width="1.2"/>
+
+        <!-- Stage 1 Rows -->
+        <g font-size="11" fill="#4a2e16">
+          <text x="22" y="96">U-A1: 声と写真で作業記録</text>
+          <text x="235" y="96" text-anchor="middle" fill="#8c5327" font-weight="bold">◎</text>
+          <text x="285" y="96" text-anchor="middle">─</text>
+          <text x="335" y="96" text-anchor="middle">△</text>
+          <text x="385" y="96" text-anchor="middle" fill="#8c5327" font-weight="bold">◎</text>
+          <text x="435" y="96" text-anchor="middle" fill="#8c5327" font-weight="bold">◎</text>
+          <text x="472" y="96" text-anchor="middle">○</text>
+
+          <text x="22" y="128">U-A2: 誤認識・誤操作防止</text>
+          <text x="235" y="128" text-anchor="middle">○</text>
+          <text x="285" y="128" text-anchor="middle">○</text>
+          <text x="335" y="128" text-anchor="middle">○</text>
+          <text x="385" y="128" text-anchor="middle">○</text>
+          <text x="435" y="128" text-anchor="middle" fill="#8c5327" font-weight="bold">◎</text>
+          <text x="472" y="128" text-anchor="middle">○</text>
+
+          <text x="22" y="160">U-A3: 全セクションで音声入力</text>
+          <text x="235" y="160" text-anchor="middle">─</text>
+          <text x="285" y="160" text-anchor="middle">△</text>
+          <text x="335" y="160" text-anchor="middle">○</text>
+          <text x="385" y="160" text-anchor="middle">○</text>
+          <text x="435" y="160" text-anchor="middle" fill="#8c5327" font-weight="bold">◎</text>
+          <text x="472" y="160" text-anchor="middle">○</text>
+
+          <text x="22" y="192">U-A4: フォルダ整理・容量管理</text>
+          <text x="235" y="192" text-anchor="middle" fill="#8c5327" font-weight="bold">◎</text>
+          <text x="285" y="192" text-anchor="middle">─</text>
+          <text x="335" y="192" text-anchor="middle" fill="#8c5327" font-weight="bold">◎</text>
+          <text x="385" y="192" text-anchor="middle">○</text>
+          <text x="435" y="192" text-anchor="middle">─</text>
+          <text x="472" y="192" text-anchor="middle">─</text>
+
+          <text x="22" y="224">U-A5: 経験レベル別の表示密度</text>
+          <text x="235" y="224" text-anchor="middle">○</text>
+          <text x="285" y="224" text-anchor="middle" fill="#8c5327" font-weight="bold">◎</text>
+          <text x="335" y="224" text-anchor="middle" fill="#8c5327" font-weight="bold">◎</text>
+          <text x="385" y="224" text-anchor="middle">△</text>
+          <text x="435" y="224" text-anchor="middle">△</text>
+          <text x="472" y="224" text-anchor="middle">○</text>
+
+          <text x="22" y="256">U-A6: オフライン基本・AI既定OFF</text>
+          <text x="235" y="256" text-anchor="middle" fill="#8c5327" font-weight="bold">◎</text>
+          <text x="285" y="256" text-anchor="middle">─</text>
+          <text x="335" y="256" text-anchor="middle" fill="#8c5327" font-weight="bold">◎</text>
+          <text x="385" y="256" text-anchor="middle">○</text>
+          <text x="435" y="256" text-anchor="middle">○</text>
+          <text x="472" y="256" text-anchor="middle" fill="#8c5327" font-weight="bold">◎</text>
+        </g>
+
+        <!-- Stage 1 Importance Bar -->
+        <rect x="16" y="276" width="465" height="32" rx="6" fill="#f5ece0"/>
+        <text x="24" y="296" font-size="10.5" font-weight="bold" fill="#4a2e16">Stage 1 相対重要度 (%)</text>
+        <text x="235" y="296" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e7e34">21%</text>
+        <text x="285" y="296" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e7e34">10%</text>
+        <text x="335" y="296" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e7e34">22%</text>
+        <text x="385" y="296" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e7e34">14%</text>
+        <text x="435" y="296" text-anchor="middle" font-size="11" font-weight="bold" fill="#b45309">21%</text>
+        <text x="472" y="296" text-anchor="middle" font-size="11" font-weight="bold" fill="#075985">12%</text>
+
+        <!-- Stage 2 Header -->
+        <g font-size="10.5" font-weight="bold" fill="#1f3d46">
+          <text x="506" y="64">Feature</text>
+          <text x="625" y="64" text-anchor="middle">BLK-18</text>
+          <text x="690" y="64" text-anchor="middle">BLK-17</text>
+          <text x="755" y="64" text-anchor="middle">BLK-19</text>
+          <text x="830" y="64" text-anchor="middle">BLK-20(浮動)</text>
+          <text x="915" y="64" text-anchor="middle">BLK-21(AI)</text>
+        </g>
+        <line x1="498" y1="72" x2="964" y2="72" stroke="#b5d0d8" stroke-width="1.2"/>
+
+        <!-- Stage 2 Rows -->
+        <g font-size="11" fill="#1f3d46">
+          <text x="506" y="96">F-LOG-06 (保存基盤)</text>
+          <text x="625" y="96" text-anchor="middle" fill="#2c6674" font-weight="bold">◎</text>
+          <text x="690" y="96" text-anchor="middle">○</text>
+          <text x="755" y="96" text-anchor="middle">○</text>
+          <text x="830" y="96" text-anchor="middle">△</text>
+          <text x="915" y="96" text-anchor="middle">△</text>
+
+          <text x="506" y="128">F-SYS-06 (経験4段階)</text>
+          <text x="625" y="128" text-anchor="middle">○</text>
+          <text x="690" y="128" text-anchor="middle" fill="#2c6674" font-weight="bold">◎</text>
+          <text x="755" y="128" text-anchor="middle">△</text>
+          <text x="830" y="128" text-anchor="middle">△</text>
+          <text x="915" y="128" text-anchor="middle">○</text>
+
+          <text x="506" y="160">F-SYS-07 (設定/保存先)</text>
+          <text x="625" y="160" text-anchor="middle" fill="#2c6674" font-weight="bold">◎</text>
+          <text x="690" y="160" text-anchor="middle" fill="#2c6674" font-weight="bold">◎</text>
+          <text x="755" y="160" text-anchor="middle">○</text>
+          <text x="830" y="160" text-anchor="middle">○</text>
+          <text x="915" y="160" text-anchor="middle" fill="#2c6674" font-weight="bold">◎</text>
+
+          <text x="506" y="192">F-HLP-05/06 (工程TL)</text>
+          <text x="625" y="192" text-anchor="middle">○</text>
+          <text x="690" y="192" text-anchor="middle">─</text>
+          <text x="755" y="192" text-anchor="middle" fill="#2c6674" font-weight="bold">◎</text>
+          <text x="830" y="192" text-anchor="middle">○</text>
+          <text x="915" y="192" text-anchor="middle">─</text>
+
+          <text x="506" y="224">F-HLP-07 (浮動音声)</text>
+          <text x="625" y="224" text-anchor="middle">△</text>
+          <text x="690" y="224" text-anchor="middle">△</text>
+          <text x="755" y="224" text-anchor="middle">○</text>
+          <text x="830" y="224" text-anchor="middle" fill="#2c6674" font-weight="bold">◎</text>
+          <text x="915" y="224" text-anchor="middle">○</text>
+
+          <text x="506" y="256">F-HLP-08 (AI音声応答)</text>
+          <text x="625" y="256" text-anchor="middle">△</text>
+          <text x="690" y="256" text-anchor="middle">○</text>
+          <text x="755" y="256" text-anchor="middle">─</text>
+          <text x="830" y="256" text-anchor="middle">○</text>
+          <text x="915" y="256" text-anchor="middle" fill="#2c6674" font-weight="bold">◎</text>
+        </g>
+
+        <!-- Stage 2 Importance Bar -->
+        <rect x="498" y="276" width="466" height="32" rx="6" fill="#eef4f6"/>
+        <text x="506" y="296" font-size="10.5" font-weight="bold" fill="#1f3d46">実装ブロック優先度</text>
+        <text x="625" y="296" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e7e34">24% [済]</text>
+        <text x="690" y="296" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e7e34">20% [済]</text>
+        <text x="755" y="296" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e7e34">16% [済]</text>
+        <text x="830" y="296" text-anchor="middle" font-size="11" font-weight="bold" fill="#b45309">22% [次]</text>
+        <text x="915" y="296" text-anchor="middle" font-size="11" font-weight="bold" fill="#075985">18% [後]</text>
+
+        <!-- Bottom note -->
+        <rect x="16" y="324" width="948" height="80" rx="8" fill="#f6efe4" stroke="#e5d8c5"/>
+        <text x="30" y="346" font-size="11.5" font-weight="bold" fill="#4a2e16">QFD 重要度分析から導かれる優先順位と安全上の示唆：</text>
+        <text x="30" y="368" font-size="11" fill="#5c4633">1. 最上位基盤である BLK-18（storage.js：24%）、BLK-17（ui-common/main：20%）、BLK-19（logbook.js：16%）はすべて実装・実機確認済み。</text>
+        <text x="30" y="388" font-size="11" fill="#5c4633">2. 残課題の最重要ブロックは BLK-20（浮動音声モジュール voice-helper.js：22%）であり、ここを安定化させてから BLK-21（オプトインAI音声応答：18%）を載せる順序が最も安全。</text>
+      </svg>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>2. Structured Design Matrix（境界依存マトリクス・上三角逆依存ゼロ検証）</h2>
+    <p style="font-size:0.85rem; margin-top:0;">行（Row）が列（Col）に依存する関係を示します。<strong>対角線より下（下三角）のみに依存を集約し、上三角（逆方向フィードバック）を0件に保つ</strong>ことで、既存機能へのデグレードや循環依存を構造的に防止します。</p>
+    <div class="svg-box">
+      <svg viewBox="0 0 980 430" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Structured Design Matrix 依存関係図">
+        <rect x="0" y="0" width="980" height="430" fill="#fffdf9" rx="8"/>
+        <rect x="16" y="12" width="948" height="28" rx="6" fill="#4a2e16"/>
+        <text x="28" y="30" fill="#ffffff" font-size="12" font-weight="bold">Structured Design Matrix（下三角単方向アーキテクチャ検証：上三角逆依存 = 0件）</text>
+
+        <!-- Column headers -->
+        <g font-size="10.5" font-weight="bold" fill="#4a2e16" text-anchor="middle">
+          <text x="330" y="64">C1: Core計算</text>
+          <text x="425" y="64">C2: storage.js</text>
+          <text x="520" y="64">C3: ui-common</text>
+          <text x="615" y="64">C4: 各操作UI</text>
+          <text x="720" y="64">C5: voice-helper</text>
+          <text x="830" y="64">C6: オプトインAI</text>
+          <text x="925" y="64">C7: main.js</text>
+        </g>
+        <line x1="16" y1="72" x2="964" y2="72" stroke="#cbbba8" stroke-width="1.2"/>
+
+        <!-- Matrix Grid -->
+        <!-- Row 1: Core計算 -->
+        <text x="24" y="98" font-size="11" font-weight="bold" fill="#6b4c35">R1: Core計算 (aging-engine等)</text>
+        <rect x="295" y="80" width="70" height="26" rx="4" fill="#e5d8c5"/><text x="330" y="97" text-anchor="middle" font-size="11" font-weight="bold">■ 基盤</text>
+        <text x="425" y="97" text-anchor="middle" font-size="11" fill="#1e7e34">0</text>
+        <text x="520" y="97" text-anchor="middle" font-size="11" fill="#1e7e34">0</text>
+        <text x="615" y="97" text-anchor="middle" font-size="11" fill="#1e7e34">0</text>
+        <text x="720" y="97" text-anchor="middle" font-size="11" fill="#1e7e34">0</text>
+        <text x="830" y="97" text-anchor="middle" font-size="11" fill="#1e7e34">0</text>
+        <text x="925" y="97" text-anchor="middle" font-size="11" fill="#1e7e34">0</text>
+
+        <!-- Row 2: storage.js -->
+        <text x="24" y="132" font-size="11" font-weight="bold" fill="#1e7e34">R2: storage.js (Seq-1 済)</text>
+        <text x="330" y="132" text-anchor="middle" font-size="11">─</text>
+        <rect x="390" y="114" width="70" height="26" rx="4" fill="#d4edda"/><text x="425" y="131" text-anchor="middle" font-size="11" font-weight="bold">■ 永続化</text>
+        <text x="520" y="132" text-anchor="middle" font-size="11" fill="#1e7e34">0</text>
+        <text x="615" y="132" text-anchor="middle" font-size="11" fill="#1e7e34">0</text>
+        <text x="720" y="132" text-anchor="middle" font-size="11" fill="#1e7e34">0</text>
+        <text x="830" y="132" text-anchor="middle" font-size="11" fill="#1e7e34">0</text>
+        <text x="925" y="132" text-anchor="middle" font-size="11" fill="#1e7e34">0</text>
+
+        <!-- Row 3: ui-common.js -->
+        <text x="24" y="166" font-size="11" font-weight="bold" fill="#1e7e34">R3: ui-common.js (Seq-2 済)</text>
+        <text x="330" y="166" text-anchor="middle" font-size="11">─</text>
+        <text x="425" y="166" text-anchor="middle" font-size="11" font-weight="bold" fill="#2c6674">● 設定読込</text>
+        <rect x="485" y="148" width="70" height="26" rx="4" fill="#d4edda"/><text x="520" y="165" text-anchor="middle" font-size="11" font-weight="bold">■ 共通UI</text>
+        <text x="615" y="166" text-anchor="middle" font-size="11" fill="#1e7e34">0</text>
+        <text x="720" y="166" text-anchor="middle" font-size="11" fill="#1e7e34">0</text>
+        <text x="830" y="166" text-anchor="middle" font-size="11" fill="#1e7e34">0</text>
+        <text x="925" y="166" text-anchor="middle" font-size="11" fill="#1e7e34">0</text>
+
+        <!-- Row 4: 各操作UI (logbook / helper / recipe / weather) -->
+        <text x="24" y="200" font-size="11" font-weight="bold" fill="#1e7e34">R4: logbook / helper / recipe UI</text>
+        <text x="330" y="200" text-anchor="middle" font-size="11" fill="#2c6674">● 計算呼出</text>
+        <text x="425" y="200" text-anchor="middle" font-size="11" fill="#2c6674">● 履歴/TL</text>
+        <text x="520" y="200" text-anchor="middle" font-size="11" fill="#2c6674">● 吹き出し</text>
+        <rect x="580" y="182" width="70" height="26" rx="4" fill="#d4edda"/><text x="615" y="199" text-anchor="middle" font-size="11" font-weight="bold">■ 画面UI</text>
+        <text x="720" y="200" text-anchor="middle" font-size="11" fill="#1e7e34">0 (疎結合)</text>
+        <text x="830" y="200" text-anchor="middle" font-size="11" fill="#1e7e34">0</text>
+        <text x="925" y="200" text-anchor="middle" font-size="11" fill="#1e7e34">0</text>
+
+        <!-- Row 5: voice-helper.js (Seq-4 浮動モジュール) -->
+        <text x="24" y="234" font-size="11" font-weight="bold" fill="#b45309">R5: voice-helper.js (Seq-4 浮動)</text>
+        <text x="330" y="234" text-anchor="middle" font-size="11">─</text>
+        <text x="425" y="234" text-anchor="middle" font-size="11" fill="#b45309">● 音声設定</text>
+        <text x="520" y="234" text-anchor="middle" font-size="11">─</text>
+        <text x="615" y="234" text-anchor="middle" font-size="11" fill="#b45309">● 確定反映</text>
+        <rect x="675" y="216" width="90" height="26" rx="4" fill="#fef3c7"/><text x="720" y="233" text-anchor="middle" font-size="11" font-weight="bold">■ 浮動音声</text>
+        <text x="830" y="234" text-anchor="middle" font-size="11" fill="#1e7e34">0</text>
+        <text x="925" y="234" text-anchor="middle" font-size="11" fill="#1e7e34">0</text>
+
+        <!-- Row 6: オプトインAI応答 (Seq-5) -->
+        <text x="24" y="268" font-size="11" font-weight="bold" fill="#075985">R6: オプトインAI応答 (Seq-5)</text>
+        <text x="330" y="268" text-anchor="middle" font-size="11">─</text>
+        <text x="425" y="268" text-anchor="middle" font-size="11" fill="#075985">● 既定OFF確認</text>
+        <text x="520" y="268" text-anchor="middle" font-size="11" fill="#075985">● 設定連携</text>
+        <text x="615" y="268" text-anchor="middle" font-size="11">─</text>
+        <text x="720" y="268" text-anchor="middle" font-size="11" fill="#075985">● 応答/TTS表示</text>
+        <rect x="785" y="250" width="90" height="26" rx="4" fill="#e0f2fe"/><text x="830" y="267" text-anchor="middle" font-size="11" font-weight="bold">■ AI応答</text>
+        <text x="925" y="268" text-anchor="middle" font-size="11" fill="#1e7e34">0</text>
+
+        <!-- Row 7: main.js -->
+        <text x="24" y="302" font-size="11" font-weight="bold" fill="#4a2e16">R7: main.js (統合初期化ハブ)</text>
+        <text x="330" y="302" text-anchor="middle" font-size="11" fill="#4a2e16">● 初期化</text>
+        <text x="425" y="302" text-anchor="middle" font-size="11" fill="#4a2e16">● 復元</text>
+        <text x="520" y="302" text-anchor="middle" font-size="11" fill="#4a2e16">● 初期化</text>
+        <text x="615" y="302" text-anchor="middle" font-size="11" fill="#4a2e16">● 初期化</text>
+        <text x="720" y="302" text-anchor="middle" font-size="11" fill="#4a2e16">● 初期化</text>
+        <text x="830" y="302" text-anchor="middle" font-size="11" fill="#4a2e16">● 連携</text>
+        <rect x="890" y="284" width="70" height="26" rx="4" fill="#e5d8c5"/><text x="925" y="301" text-anchor="middle" font-size="11" font-weight="bold">■ 統合</text>
+
+        <!-- Summary Box -->
+        <rect x="16" y="328" width="948" height="86" rx="8" fill="#e6f4ea" stroke="#b7dfc2"/>
+        <text x="30" y="350" font-size="11.5" font-weight="bold" fill="#1e7e34">SDM 境界検証結果（安全性確認）：</text>
+        <text x="30" y="371" font-size="11" fill="#1e4620">・上三角（R1〜R6 の右側列）の逆依存セルは完全に「0件」。下位層（storage.js / ui-common.js / logbook.js 等）が上位の voice-helper.js を直接 import しないため、循環参照が起きない。</text>
+        <text x="30" y="391" font-size="11" fill="#1e4620">・voice-helper.js（R5）は DOM イベント（input/change）とコールバック経由で R4（各画面UI）へ「確定済み入力」のみを渡すため、音声認識エラーや非対応ブラウザでも既存機能が一切停止しない。</text>
+      </svg>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>3. 今後の安全推進シーケンスと各段階のチェックゲート</h2>
+    <div class="safety-box">
+      <strong>設計方針の確定（合意済み）：</strong> いきなり全セクションへ展開せず、<strong>「① 仕込みノートでの音声入力表示安定化・挙動確認（Seq-4 ステップA）」→「② 浮動モジュール js/features/voice-helper.js への切り出しと全セクション展開（Seq-4 ステップB）」→「③ オプトインAI音声応答接続（Seq-5）」→「④ 統合回帰検証・文書同期（Seq-6）」</strong>の順で進めます。
+    </div>
+    <table>
+      <thead>
+        <tr><th>段階</th><th>対象・変更ファイル</th><th>安全性確認（リスク封じ込め条件）</th><th>通過ゲート</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Seq-4 ステップA</strong></td>
+          <td><code>js/features/logbook.js</code></td>
+          <td>
+            ・<code>renderLogbook</code> / タイムライン再描画後に音声入力バーが必ず再接続されること。<br>
+            ・音声認識失敗（<code>onerror</code>）および空文字起こし時は「✓ 確定して反映」ボタンを隠し、エラー種別（権限／無音／ネットワーク等）と「↻ やり直す」「⌨️ 手入力」のみ提示すること。
+          </td>
+          <td><code>./verify_env_and_e2e.sh</code> 全通過 ＋ Chrome 実機での表示・フォールバック確認</td>
+        </tr>
+        <tr>
+          <td><strong>Seq-4 ステップB</strong></td>
+          <td><code>js/features/voice-helper.js</code>（新規）<br><code>index.html</code>, <code>js/main.js</code>, <code>logbook.js</code></td>
+          <td>
+            ・仕込みノート内の音声ロジックを独立した浮動UIモジュールへ切り出し、<code>logbook.js</code> の重複コードを除去。<br>
+            ・全セクション（レシピ・気温・ヘルパー・ノート）から開け、現在対象スコープ制限と確定前プレビューを必須化。<br>
+            ・<code>js/core/</code> への DOM 参照・逆依存 0件を維持。
+          </td>
+          <td><code>build_symbol_index.py</code>（重複ID 0件）＋ <code>./verify_env_and_e2e.sh</code> 全通過</td>
+        </tr>
+        <tr>
+          <td><strong>Seq-5</strong></td>
+          <td><code>js/features/voice-helper.js</code><br><code>js/features/ui-common.js</code></td>
+          <td>
+            ・<code>optInAiSettings.enabled === false</code>（既定OFF）時は外部通信を一切行わない。<br>
+            ・ON時のみ利用AI選択・画面表示／音声応答（TTS）を動作させ、通信不可・非対応時は安全フォールバック＋現物確認注意文を表示。
+          </td>
+          <td>既定OFF無通信検証 ＋ ON時フォールバック検証 ＋ <code>./verify_env_and_e2e.sh</code> 全通過</td>
+        </tr>
+        <tr>
+          <td><strong>Seq-6</strong></td>
+          <td><code>pys/test_e2e_browser.py</code><br><code>docs/*</code> 一式</td>
+          <td>
+            ・v1.3 新機能（設定モーダル・タイムライン編集・浮動音声プレビュー）のE2E検証追加。<br>
+            ・プロジェクト文書一式および <code>docs/index.html</code> の最終版同期。
+          </td>
+          <td>静的 <code>ALL PASS</code> ＋ E2E 全シナリオ <code>ALL PASS</code>（<code>pageerror</code> 0件）</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <footer class="doc-footer">手前味噌 熟成・食べ頃シミュレーター（miso-aging-simulator v1.3）— 2段階QFD ＆ Structured Design Matrix 統合解析書（限定公開 / noindex）</footer>
+</div>
+</body>
+</html>

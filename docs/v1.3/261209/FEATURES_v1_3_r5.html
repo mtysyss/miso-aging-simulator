@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="generated-at" content="2026-12-09T20:52:00+09:00">
+<title>フィーチャー仕様書・実装突合台帳（FEATURES v1.4）｜手前味噌ナビ</title>
+<style>
+  :root {
+    --bg: #faf7f2;
+    --card: #ffffff;
+    --ink: #2c241e;
+    --muted: #695849;
+    --border: #e3d8ca;
+    --primary: #8c5327;
+    --primary-dark: #683b19;
+    --teal: #2c6674;
+    --ok-bg: #f0fdf4;
+    --ok-fg: #166534;
+    --ok-bd: #bbf7d0;
+    --warn-bg: #fffbeb;
+    --warn-fg: #92400e;
+    --warn-bd: #fde68a;
+    --red-bg: #fef2f2;
+    --red-fg: #b91c1c;
+    --red-bd: #fecaca;
+    --info-bg: #eff6ff;
+    --info-fg: #1e40af;
+    --info-bd: #bfdbfe;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.66;
+    padding: 24px 16px 56px;
+  }
+  .container { max-width: 1080px; margin: 0 auto; }
+  header {
+    position: relative;
+    background: linear-gradient(135deg, #2c6674 0%, #8c5327 100%);
+    color: #fff;
+    border-radius: 16px;
+    padding: 28px 26px 24px;
+    margin-bottom: 22px;
+    border-bottom: 4px solid #d49b63;
+  }
+  .issued-badge {
+    position: absolute;
+    top: 16px;
+    right: 18px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    color: #fff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 99px;
+  }
+  .doc-tag {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.2);
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+  }
+  header h1 { font-size: 1.48rem; line-height: 1.35; margin-bottom: 6px; padding-right: 210px; }
+  header p { font-size: 0.9rem; opacity: 0.92; }
+  section.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px 24px;
+    margin-bottom: 20px;
+  }
+  h2 {
+    font-size: 1.12rem;
+    color: var(--primary-dark);
+    border-bottom: 2px dashed var(--border);
+    padding-bottom: 8px;
+    margin-bottom: 14px;
+  }
+  p { font-size: 0.9rem; margin-bottom: 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.83rem; margin-top: 8px; }
+  th, td { border: 1px solid #dfd4c5; padding: 7px 9px; text-align: left; vertical-align: top; }
+  th { background: #f5efe6; color: var(--primary-dark); font-weight: 800; }
+  tr:nth-child(even) td { background: #fcfaf7; }
+  code {
+    background: #f3ece2;
+    color: #7a3e13;
+    padding: 1px 6px;
+    border-radius: 5px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+  .pill {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 99px;
+    font-size: 0.73rem;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .pill-ok { background: var(--ok-bg); color: var(--ok-fg); border: 1px solid var(--ok-bd); }
+  .pill-warn { background: var(--warn-bg); color: var(--warn-fg); border: 1px solid var(--warn-bd); }
+  .pill-red { background: var(--red-bg); color: var(--red-fg); border: 1px solid var(--red-bd); }
+  .pill-info { background: var(--info-bg); color: var(--info-fg); border: 1px solid var(--info-bd); }
+  footer { text-align: center; font-size: 0.8rem; color: var(--muted); margin-top: 24px; }
+  @media (max-width: 640px) {
+    .issued-badge { position: static; display: inline-block; margin-bottom: 10px; }
+    header h1 { padding-right: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="issued-badge">発行日時: 2026-12-09 20:52 JST</div>
+    <div class="doc-tag">FEATURES SPECIFICATION v1.4（全34基盤＋v1.3/v1.4拡張仕様・実装突合版）</div>
+    <h1>フィーチャー仕様書・実装突合台帳（FEATURES v1.4）</h1>
+    <p>手前味噌 熟成・食べ頃シミュレーター（miso-aging-simulator）｜全機能ID・確定仕様・実装先・現状ステータス</p>
+  </header>
+
+  <section class="card">
+    <h2>1. 基盤フィーチャー一覧（F-SYS 〜 F-LOG：全34項目）</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Feature ID</th>
+          <th>フィーチャー名称</th>
+          <th>確定仕様・実装責務</th>
+          <th>実装先モジュール</th>
+          <th>現状状態</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>F-SYS-01..05</code></td><td>基本骨格・PWA・和風麻の葉・3色アコーディオン・丸型<code>ⓘ</code>（右上<code>×</code>・390px収まり）</td><td>全パネル初期閉鎖・一括開閉・吹き出し端見切れ自動補正＆<code>×</code>閉鎖。</td><td><code>index.html</code>, <code>css/base.css</code>, <code>js/features/ui-common.js</code></td><td><span class="pill pill-ok">稼働中（再構築統合対象）</span></td></tr>
+        <tr><td><code>F-WTH-01..04</code></td><td>気象台5地点平年値・開始日/期間・JMA CSV解析・断熱オフセット/ゆらぎ</td><td>日内正弦波補間による日次気温時系列生成（DOM非依存）。</td><td><code>js/core/weather.js</code>, <code>js/features/weather-ui.js</code></td><td><span class="pill pill-ok">稼働中</span></td></tr>
+        <tr><td><code>F-RCP-01..07</code></td><td>4種麹・7種ご当地プリセット・合わせ麹・スライダー目盛り/<code>[-][+]</code>/低塩警告・天地返し・種味噌</td><td>9%未満警告バッジ点灯、<code>[-][+]</code>微調整連動。</td><td><code>css/controls.css</code>, <code>js/core/koji-presets.js</code>, <code>js/features/recipe-ui.js</code></td><td><span class="pill pill-ok">稼働中</span></td></tr>
+        <tr><td><code>F-HLP-01..04</code></td><td>4モード材料逆算（杯数/容器/乾燥大豆/当日実測）・買い物メモ・段取りチェック・誤操作ロック</td><td>作業中の誤タッチ防止ロック（<code>body.cooking-locked</code>）。</td><td><code>css/helper.css</code>, <code>js/features/prep-helper.js</code></td><td><span class="pill pill-ok">稼働中</span></td></tr>
+        <tr><td><code>F-ENG-01..04</code></td><td>競合理論スイッチ・6時間刻み数値積分・ハードル理論安全判定・CIE L*a*b*色調/食べ頃算出</td><td>アレニウス/WLF・酵素失活・2層空間モデルの切替計算。</td><td><code>js/core/aging-engine.js</code>, <code>js/core/threshold.js</code></td><td><span class="pill pill-ok">稼働中</span></td></tr>
+        <tr><td><code>F-OUT-01..05</code></td><td>安心チェックバナー・KPIカード・4タブCanvasグラフ・タップ凡例吹き出し・CSV出力</td><td>理論モデル変更時の即時再計算・グラフ再描画連動。</td><td><code>css/forecast.css</code>, <code>js/features/forecast-kpi.js</code>, <code>forecast-chart.js</code></td><td><span class="pill pill-ok">稼働中</span></td></tr>
+        <tr><td><code>F-LOG-01..05</code></td><td>仕込みノート登録・樽カード一覧・味噌開き日＆3段階評価・マイ基準逆算予測・JSONバックアップ/自動保存</td><td><code>localStorage</code> 永続化・マイ美味しい基準日予測。</td><td><code>css/logbook.css</code>, <code>js/core/storage.js</code>, <code>js/features/logbook.js</code></td><td><span class="pill pill-ok">稼働中</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>2. 拡張フィーチャー仕様・突合台帳（F-ADD-01 〜 F-ADD-07 ＆ 経験レベルUI）</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Feature ID</th>
+          <th>拡張フィーチャー名称</th>
+          <th>最終決定仕様</th>
+          <th>実装先モジュール</th>
+          <th>現状状態（12/09時点）</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>F-ADD-01</code></td><td>音声入力支援（文字起こし主体・作業メモ/数値）</td><td>録音バイナリ非保存。対象項目と変更前→後をプレビュー提示し、確定／やり直し／手入力切替を経て反映。</td><td><code>js/features/voice-helper.js</code>, <code>js/features/logbook.js</code></td><td><span class="pill pill-red">JS残存・HTML導線欠損</span></td></tr>
+        <tr><td><code>F-ADD-02</code></td><td>工程タイムライン（計画〜準備〜当日〜熟成）＆1項目1写真</td><td>時刻・工程・簡潔内容を表示し、ホバー（PC）／タップ（スマホ）で詳細・写真（1024px/Q0.78・1項目1枚）を展開。未入力項目は非表示。</td><td><code>js/core/storage.js</code>, <code>css/logbook.css</code>, <code>js/features/logbook.js</code></td><td><span class="pill pill-red">JS/CSS残存・HTML導線欠損</span></td></tr>
+        <tr><td><code>F-ADD-03</code></td><td>2段階音声操作（①セクション選択 → ②項目設定）＆確認ステート</td><td>モード分離・確認ステップ・取消/Undo・非対応環境での手入力フォールバック。</td><td><code>js/features/voice-helper.js</code>, <code>js/main.js</code></td><td><span class="pill pill-warn">浮動UI枠済・2段階拡張要</span></td></tr>
+        <tr><td><code>F-ADD-04 / 06</code></td><td>ローカルフォルダ保存（<code>misonavi</code> / <code>misoYYYY-MM-DD</code>）＆同名フォルダ判定</td><td>PC既定 <code>Documents/misonavi</code>、スマホ保存先指定＋フォールバック。<code>.misonavi_meta.json</code> で追記／連番（<code>_02</code>）分岐。</td><td><code>js/core/storage.js</code>, <code>js/features/ui-common.js</code></td><td><span class="pill pill-warn">一部実装・実フォルダ仕上げ要</span></td></tr>
+        <tr><td><code>F-SYS-06 / F-ADD-05</code></td><td>経験レベル4段階UI切替 ＆ アプリ利用設定・容量管理</td><td><code>beginner</code> / <code>novice</code> / <code>intermediate</code> / <code>pro</code> でガイド密度切替。保存先・容量内訳表示。</td><td><code>js/core/storage.js</code>, <code>js/features/ui-common.js</code>, <code>index.html</code></td><td><span class="pill pill-warn">枠組み実装済・密度切替未完</span></td></tr>
+        <tr><td><code>F-ADD-07</code></td><td>オプトインAI音声応答（既定OFF）</td><td>明示的有効化時のみ外部通信。画面表示／音声応答切替、通信不可時の無害フォールバックと安全注記。</td><td><code>js/features/ui-common.js</code>, <code>js/features/voice-helper.js</code></td><td><span class="pill pill-info">設定枠のみ・実働未実装</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <footer>
+    手前味噌 熟成・食べ頃シミュレーター（miso-aging-simulator）— フィーチャー仕様書 v1.4｜2026-12-09 20:52 JST
+  </footer>
+</div>
+</body>
+</html>

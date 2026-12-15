@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="googlebot" content="noindex, nofollow">
+  <meta name="generated-at" content="2026-12-09T00:02:00+09:00">
+  <title>プロジェクトマネジメント憲章（v1.3 r4）｜手前味噌ナビ</title>
+  <style>
+    :root {
+      --primary: #8c5327;
+      --primary-dark: #683b19;
+      --teal: #2c6674;
+      --bg: #faf7f2;
+      --card: #ffffff;
+      --text: #362a20;
+      --muted: #695849;
+      --border: #e3d8ca;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.68;
+      padding: 24px 16px 56px;
+    }
+    .container { max-width: 1020px; margin: 0 auto; }
+    header {
+      position: relative;
+      background: linear-gradient(135deg, #8c5327 0%, #683b19 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 28px 26px 24px;
+      margin-bottom: 22px;
+      border-bottom: 4px solid #d49b63;
+    }
+    .issued-badge {
+      position: absolute;
+      top: 16px;
+      right: 18px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 99px;
+    }
+    .doc-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+    header h1 { margin: 0 0 6px; font-size: 1.5rem; padding-right: 190px; }
+    header p { margin: 0; font-size: 0.9rem; opacity: 0.92; }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .meta-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 16px;
+    }
+    .meta-label { font-size: 0.75rem; color: var(--muted); font-weight: 700; }
+    .meta-val { font-size: 1.05rem; font-weight: 800; color: var(--primary-dark); margin-top: 2px; }
+    section.card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+    }
+    h2 {
+      font-size: 1.15rem;
+      color: var(--primary-dark);
+      border-bottom: 2px dashed var(--border);
+      padding-bottom: 8px;
+      margin: 0 0 14px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-top: 8px; }
+    th, td { border: 1px solid #dfd4c5; padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { background: #f5efe6; color: var(--primary-dark); font-weight: 800; }
+    code {
+      background: #f3ece2;
+      color: #7a3e13;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82rem;
+    }
+    ul, ol { margin: 8px 0 8px 20px; font-size: 0.9rem; }
+    li { margin-bottom: 6px; }
+    footer { text-align: center; font-size: 0.8rem; color: var(--muted); margin-top: 24px; }
+    @media (max-width: 640px) {
+      .issued-badge { position: static; display: inline-block; margin-bottom: 10px; }
+      header h1 { padding-right: 0; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="issued-badge">発行日時: 2026-12-09 00:02 JST</div>
+    <div class="doc-tag">PROJECT CHARTER｜v1.3 r4</div>
+    <h1>手前味噌 熟成・食べ頃シミュレーター プロジェクトマネジメント憲章</h1>
+    <p>対象アプリバージョン: v1.3 ｜ 文書改定番号: r4（Seq-1 / Seq-2 適用・E2E全合格反映版）</p>
+  </header>
+
+  <div class="meta-grid">
+    <div class="meta-card">
+      <div class="meta-label">アプリバージョン / 文書版</div>
+      <div class="meta-val">v1.3 / r4</div>
+    </div>
+    <div class="meta-card">
+      <div class="meta-label">構成ファイル数</div>
+      <div class="meta-val">全 19 ファイル（ES Modules）</div>
+    </div>
+    <div class="meta-card">
+      <div class="meta-label">通信・保存ポリシー</div>
+      <div class="meta-val">完全オフライン完結（AI既定OFF）</div>
+    </div>
+    <div class="meta-card">
+      <div class="meta-label">最新検証ステータス</div>
+      <div class="meta-val">静的 PASS / E2E 9/9 PASS</div>
+    </div>
+  </div>
+
+  <section class="card">
+    <h2>1. 改訂履歴（Revision History）</h2>
+    <table>
+      <thead>
+        <tr><th>版数</th><th>日時</th><th>改訂内容</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>v1.0 r1</td><td>2026-12-06</td><td>初版策定（Feature ID体系・4段階協働サイクル・3品質ゲート）</td></tr>
+        <tr><td>v1.1 r2</td><td>2026-12-06</td><td>パッチ方針変更（Read-Before-Write / Fail-Fast / E2Eアサーション＆キャッシュバスター義務）追記</td></tr>
+        <tr><td>v1.2 r3</td><td>2026-12-06</td><td>既存ID/クラス事前0件確認、事後ID一意性検証、実ファイル直接生成原則を補記</td></tr>
+        <tr><td><strong>v1.3 r4</strong></td><td><strong>2026-12-09 00:02 JST</strong></td><td><strong>v1.3拡張（Seq-1: storage.js設定永続化・容量集計、Seq-2: 経験レベル4段階UI・アプリ利用設定モーダル・フォルダ選択導線）および検証合格実績を反映</strong></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>2. プロジェクト目的とスコープ定義</h2>
+    <ul>
+      <li><strong>目的：</strong> 家庭での手前味噌仕込みにおいて、気象条件・配合（麹歩合・塩分・加水）・仕込み当日作業・熟成経過予測・仕込みノート記録をブラウザ単体で完結支援する。</li>
+      <li><strong>Web版スコープ原則：</strong> 外部サーバー通信ゼロ・完全オフライン完結を基本とする。オプトインAI連携（<code>optInAiSettings</code>）は<strong>既定OFF（<code>false</code>）</strong>とし、明示的有効化時のみ扱う。外部気象API自動取得（<code>F-WTH-05</code>）はネイティブアプリ版へ移管済み。</li>
+      <li><strong>保護対象（不変条件）：</strong> 物理化学計算エンジン（<code>js/core/aging-engine.js</code>・<code>threshold.js</code>・<code>weather.js</code>・<code>koji-presets.js</code>）のDOM非依存性（DOM参照 0件）、<code>js/main.js</code> の単一同期初期化順序、全アコーディオン初期閉鎖を維持する。</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>3. 確定アーキテクチャ構成（全19ファイル）</h2>
+    <table>
+      <thead>
+        <tr><th>レイヤー</th><th>ファイル一覧</th><th>責務・制約</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>骨格・アセット</strong><br>(3ファイル)</td>
+          <td><code>index.html</code>, <code>icon-180.png</code>, <code>icon-512.png</code></td>
+          <td>画面骨格・PWAアイコン。ヘッダー操作部に経験レベルバッジ（<code>#currentExpLevelBadge</code>）と設定ボタン（<code>#openAppSettingsBtn</code>）を配置。</td>
+        </tr>
+        <tr>
+          <td><strong>表現層（CSS）</strong><br>(5ファイル)</td>
+          <td><code>css/base.css</code>, <code>controls.css</code>, <code>helper.css</code>, <code>forecast.css</code>, <code>logbook.css</code></td>
+          <td>和風テーマ・3色アコーディオン・中央モーダル・スライダー目盛り・ヘルパー・グラフ・ログブックのスタイル分離。</td>
+        </tr>
+        <tr>
+          <td><strong>コア基盤層（js/core/）</strong><br>(5ファイル)</td>
+          <td><code>storage.js</code>, <code>weather.js</code>, <code>koji-presets.js</code>, <code>aging-engine.js</code>, <code>threshold.js</code></td>
+          <td><strong>DOM参照 0件の純粋関数・永続化層。</strong><code>storage.js</code> にv1.3アプリ利用設定（<code>loadAppSettings</code> / <code>saveAppSettings</code> / <code>getStorageUsageSummary</code>）を実装済。</td>
+        </tr>
+        <tr>
+          <td><strong>UI・統合層（js/features/ + main.js）</strong><br>(8ファイル)</td>
+          <td><code>ui-common.js</code>, <code>weather-ui.js</code>, <code>recipe-ui.js</code>, <code>prep-helper.js</code>, <code>forecast-kpi.js</code>, <code>forecast-chart.js</code>, <code>logbook.js</code>, <code>js/main.js</code></td>
+          <td><code>ui-common.js</code> に経験レベル4段階切替（<code>applyExperienceLevelToDom</code>）・アプリ利用設定モーダル・フォルダ選択導線（<code>pickSaveDirectoryOrFallback</code>）を実装済。</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>4. AI協働・コード改修ルール（厳守事項）</h2>
+    <ol>
+      <li><strong>合意先行プロトコル：</strong> 改修コード出力前に「1. 方針 / 2. コード（設計・影響範囲）/ 3. 確認ポイント / 4. 段取り」を提示し、合意を得てからPython改修スクリプトを出力する。</li>
+      <li><strong>Read-Before-Write ＆ 事前重複確認：</strong> 対象ファイルの該当箇所を実物確認し、新規ID・関数名がファイル内に未存在であることを確認してから更新する。</li>
+      <li><strong>Fail-Fast 厳密一致（<code>count == 1</code>）：</strong> 文字列置換は出現回数 <code>1</code> 件の厳密一致のみ許可し、不一致時は即停止してバックアップを保全する。</li>
+      <li><strong>保存先選択の尊重：</strong> エクスポート・ダウンロード操作時は既定フォルダへの自動保存を強制せず、フォルダ選択ダイアログ（<code>showDirectoryPicker</code> ＋フォールバック）を優先する。</li>
+      <li><strong>品質検証ゲート：</strong> 改修後は <code>verify_all_features.py</code>（静的検証）および <code>test_e2e_browser.py</code>（ブラウザ実操作E2E・<code>pageerror</code> 0件）の全通過を必須とする。</li>
+    </ol>
+  </section>
+
+  <footer>
+    手前味噌 熟成・食べ頃シミュレーター（miso-aging-simulator） プロジェクトマネジメント憲章（v1.3 r4）｜発行: 2026-12-09 00:02 JST
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>手前味噌熟成シミュレーター（miso-aging-simulator）DevOps ＆ 基礎設計文書一式</title>
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --paper: #ffffff;
+    --ink: #1e293b;
+    --muted: #475569;
+    --line: #cbd5e1;
+    --soft: #f8fafc;
+    --brand: #6b3e1e;
+    --brand-bg: #fdf6ee;
+    --brand-bd: #e6c7a8;
+    --accent: #1d4ed8;
+    --accent-bg: #eff6ff;
+    --accent-bd: #bfdbfe;
+    --ok: #15803d;
+    --ok-bg: #f0fdf4;
+    --warn: #b45309;
+    --warn-bg: #fffbeb;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+    line-height: 1.65;
+    font-size: 14px;
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: 270px 1fr;
+    min-height: 100vh;
+  }
+  nav.sidebar {
+    background: #1e293b;
+    color: #f8fafc;
+    padding: 20px 16px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    border-right: 1px solid #334155;
+  }
+  nav.sidebar h2 {
+    font-size: 0.92rem;
+    letter-spacing: 0.04em;
+    color: #fbbf24;
+    margin: 0 0 6px;
+    border: none;
+    padding: 0;
+  }
+  nav.sidebar .meta-note {
+    font-size: 0.76rem;
+    color: #94a3b8;
+    margin-bottom: 16px;
+    line-height: 1.45;
+  }
+  nav.sidebar .nav-group {
+    margin-bottom: 14px;
+  }
+  nav.sidebar .nav-group-title {
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #94a3b8;
+    margin-bottom: 6px;
+    padding-left: 6px;
+  }
+  nav.sidebar a {
+    display: block;
+    color: #e2e8f0;
+    text-decoration: none;
+    font-size: 0.82rem;
+    padding: 5px 8px;
+    border-radius: 6px;
+    margin-bottom: 2px;
+  }
+  nav.sidebar a:hover {
+    background: #334155;
+    color: #ffffff;
+  }
+  main.content {
+    padding: 28px 32px 64px;
+    max-width: 1180px;
+  }
+  .doc-banner {
+    background: linear-gradient(135deg, #4a2c16 0%, #7c4720 55%, #1e3a5f 100%);
+    color: #ffffff;
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.12);
+  }
+  .doc-banner .kicker {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 999px;
+    padding: 2px 10px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .doc-banner h1 {
+    margin: 0 0 8px;
+    font-size: 1.55rem;
+    line-height: 1.35;
+  }
+  .doc-banner p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #f1f5f9;
+  }
+  section.doc-sec {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 22px 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+  }
+  section.doc-sec > h2 {
+    margin: 0 0 14px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--brand-bd);
+    color: var(--brand);
+    font-size: 1.2rem;
+  }
+  h3 {
+    margin: 18px 0 8px;
+    color: #0f172a;
+    font-size: 1rem;
+  }
+  p { margin: 0 0 10px; color: var(--ink); }
+  ul, ol { margin: 0 0 12px; padding-left: 22px; }
+  li { margin-bottom: 4px; }
+  code {
+    background: #f1f5f9;
+    color: #7c2d12;
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.86em;
+  }
+  pre {
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 12px 14px;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    margin: 10px 0 14px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0 16px;
+    font-size: 0.84rem;
+  }
+  th, td {
+    border: 1px solid var(--line);
+    padding: 8px 10px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--soft);
+    color: #0f172a;
+    font-weight: 700;
+  }
+  tr:nth-child(even) td { background: #fcfcfd; }
+  .badge {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .b-ok { background: var(--ok-bg); color: var(--ok); border: 1px solid #bbf7d0; }
+  .b-warn { background: var(--warn-bg); color: var(--warn); border: 1px solid #fde68a; }
+  .b-info { background: var(--accent-bg); color: var(--accent); border: 1px solid var(--accent-bd); }
+  .b-rev { background: var(--brand-bg); color: var(--brand); border: 1px solid var(--brand-bd); }
+  .callout {
+    background: var(--brand-bg);
+    border-left: 4px solid var(--brand);
+    border-radius: 6px;
+    padding: 12px 14px;
+    margin: 12px 0;
+    font-size: 0.88rem;
+  }
+  .diagram-box {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 12px;
+    background: #ffffff;
+    margin: 12px 0 16px;
+    overflow-x: auto;
+  }
+  .diagram-caption {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+    nav.sidebar { position: static; height: auto; }
+    main.content { padding: 18px 14px 48px; }
+  }
+  @media print {
+    nav.sidebar { display: none; }
+    .layout { display: block; }
+    section.doc-sec { break-inside: avoid; box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+  <nav class="sidebar">
+    <h2>DevOps ＆ 設計文書集</h2>
+    <div class="meta-note">
+      対象: <code>miso-aging-simulator</code><br>
+      作成日: 2026-12-10<br>
+      形式: 統合HTMLドキュメント
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">DevOps 標準文書</div>
+      <a href="#sec-charter">1. プロジェクト憲章 (Charter)</a>
+      <a href="#sec-srs">2. 統合要件・機能仕様 (SRS/FRS)</a>
+      <a href="#sec-sop">3. 運用・変更・検証SOP</a>
+      <a href="#sec-risk">4. リスク・障害・容量管理台帳</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">基礎設計文書</div>
+      <a href="#sec-sad">5. 基礎設計書 (SAD / SSOT)</a>
+      <a href="#sec-activity">6. アクティビティ図 (UML)</a>
+      <a href="#sec-sequence">7. シーケンス図 (UML)</a>
+      <a href="#sec-state">8. 状態遷移図 (階層別)</a>
+      <a href="#sec-trace">9. 網羅性・未決事項チェック</a>
+    </div>
+  </nav>
+
+  <main class="content">
+    <div class="doc-banner">
+      <div class="kicker">DEVOPS GOVERNANCE &amp; BASIC DESIGN SPECIFICATION</div>
+      <h1>手前味噌熟成シミュレーター（miso-aging-simulator）統合設計・運用文書集</h1>
+      <p>全Feature仕様の抜け漏れ補完、変遷履歴、DevOps標準運用ルール、および基礎設計図（アクティビティ図・シーケンス図・状態遷移図）を単一HTMLに集約した基準文書。</p>
+    </div>
+
+    <!-- 1. プロジェクト憲章 -->
+    <section id="sec-charter" class="doc-sec">
+      <h2>1. プロジェクト憲章（Project Charter）</h2>
+      <table>
+        <thead><tr><th style="width:220px;">項目</th><th>定義内容</th></tr></thead>
+        <tbody>
+          <tr><td><strong>プロジェクト名</strong></td><td>手前味噌 熟成・食べ頃シミュレーター（手前味噌ナビ）</td></tr>
+          <tr><td><strong>対象リポジトリ</strong></td><td><code>miso-aging-simulator</code>（ローカル基準パス: <code>/Users/matsuyoshiyasushi/git/miso-aging-simulator</code>）</td></tr>
+          <tr><td><strong>目的・ビジョン</strong></td><td>初心者・お子さん・一般家庭層が直感的に仕込みと食べ頃を把握できる体験と、こだわり派・R&amp;D層が理論モデル切替や時系列データで発酵プロセスを比較検証できる体験の両立。</td></tr>
+          <tr><td><strong>アーキテクチャ原則</strong></td><td>ビルドツール非依存の静的Web／ブラウザ構成（HTML / CSS / ES Modules JS）を基本とし、完全オフライン・外部サーバー通信ゼロを原則とする。既存熟成計算コア（<code>js/core/</code>）はDOM非依存・変更最小限を維持する。</td></tr>
+          <tr><td><strong>変更統制原則</strong></td><td>推測に基づく改変を禁止し、対象ファイル／ディレクトリの明確な指定、事前確認、Single Source of Truth（SSOT）への一本化、検証ゲート通過を必須とする。</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 2. 統合要件・機能仕様 -->
+    <section id="sec-srs" class="doc-sec">
+      <h2>2. 統合要件・機能仕様書（全Feature ＆ 抜け漏れ補完版）</h2>
+      <p>過去の仕様書（v1.2 / v1.4）および設計・対話経緯から抽出した全Featureを整理しました。直近の議論で省略されがちだった細部仕様もすべて明記しています。</p>
+
+      <h3>2.1 基盤・計算・出力・ノート機能（F-SYS 〜 F-LOG）</h3>
+      <table>
+        <thead>
+          <tr><th style="width:125px;">ID</th><th style="width:220px;">機能名</th><th>確定仕様・補完要件</th><th style="width:120px;">状態区分</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>F-SYS-01</code></td><td>アプリ統合初期化＆PWAメタ</td><td>単一モジュール読込（<code>&lt;script type="module" src="./js/main.js"&gt;</code>）、同期初期化順序、全詳細パネル初期閉鎖、手動キャッシュ更新（<code>?v=</code>管理）、免責フッター保持。</td><td><span class="badge b-rev">配線統合対象</span></td></tr>
+          <tr><td><code>F-SYS-02</code></td><td>ホーム画面アイコン</td><td><code>icon-180.png</code>・<code>icon-512.png</code> によるiOS/Androidホーム画面追加対応。</td><td><span class="badge b-ok">基準維持</span></td></tr>
+          <tr><td><code>F-SYS-03</code></td><td>麻の葉ヘッダー＆一括開閉・導線</td><td>和風麻の葉ヘッダー、マニュアルリンク（<code>#btnOpenManual</code>）、全アコーディオン一括開閉ボタン（<code>#btnToggleAll</code>）、右下トップへ戻るボタン（<code>#misoBackToTopBtn</code>）。</td><td><span class="badge b-ok">基準維持</span></td></tr>
+          <tr><td><code>F-SYS-04 / 05</code></td><td>3色アコーディオン＆丸型<code>ⓘ</code>吹き出し</td><td>基本（<code>.sec-basic</code>）・理論（<code>.sec-theory</code>）・予測記録（<code>.sec-result</code>）の3色色分け・ジャンプ。PC（641px超・ポインタ可）はホバー／クリック固定・右端補正、スマホ／狭幅（<code>&lt;=640px</code>または粗いポインタ）はタップ固定・中央表示。右上<code>×</code>ボタン（<code>.miso-tip-close</code>）で即閉鎖＋再ホバー抑止（<code>data-tip-suppressed="1"</code>）、閉鎖時の「流れる」動き防止、外部クリック／Escとの整合。</td><td><span class="badge b-rev">一本化・検証中</span></td></tr>
+          <tr><td><code>F-WTH-01..04</code></td><td>気象・期間・CSV・環境設定</td><td>5地点（札幌・仙台・東京・大阪・福岡）平年値、仕込み日・日数、気象庁CSV手動貼り付け解析・欠損補完、保管環境オフセット・温度ゆらぎ。</td><td><span class="badge b-ok">基準維持</span></td></tr>
+          <tr><td><code>F-WTH-05</code></td><td>実測気象API自動取得</td><td>Web版はオフライン・通信ゼロ原則のためスコープアウト（ネイティブ版／別枠拡張として区別）。</td><td><span class="badge b-warn">スコープ分離</span></td></tr>
+          <tr><td><code>F-RCP-01..07</code></td><td>レシピ・麹設定・操作補助</td><td>米・麦・豆・合わせ麹プロファイル、合わせ麹比率、ご当地味噌おまかせ7種、麹歩合・塩分・加水・潰し粒度・天地返し日・種味噌、縦棒目盛り＆<code>[-][+]</code>微調整、9%未満低塩警告。</td><td><span class="badge b-ok">基準維持</span></td></tr>
+          <tr><td><code>F-ENG-01..04</code></td><td>物理化学・発酵計算エンジン</td><td>6時間刻み4ステップ数値積分、競合理論スイッチ（アレニウス/WLF・酵素失活・2層空間）、ハードル理論安全判定、メイラード色調・食べ頃スコア算出。</td><td><span class="badge b-ok">計算コア保護</span></td></tr>
+          <tr><td><code>F-HLP-01..04</code></td><td>仕込みヘルパー（逆算・メモ・段取り・ロック）</td><td>4モード材料逆算（杯数・容器/仕上がり・乾燥大豆・当日実測）＋重石目安横<code>ⓘ</code>吹き出し、<strong>買い物メモワンタップコピー（F-HLP-02）</strong>、<strong>酒粕カバー対応段取りチェックリスト（F-HLP-03）</strong>、誤操作ロック（<code>body.cooking-locked</code>）。</td><td><span class="badge b-rev">一部改定・補完済</span></td></tr>
+          <tr><td><code>F-OUT-01..05</code></td><td>仕上がり・食べ頃予測出力</td><td><strong>安心チェックバナー（F-OUT-01）</strong>、KPIカード・色見本・マイ基準目安日、4タブCanvasグラフ、タップ凡例吹き出し（色付き横線バー反映）、<strong>時系列CSV出力（F-OUT-05）</strong>。</td><td><span class="badge b-rev">凡例線色改定・補完済</span></td></tr>
+          <tr><td><code>F-LOG-01..05</code></td><td>仕込みノート・マイ基準・保存・リセット</td><td>樽カード登録・削除、味噌開き日＆3段階評価（若め/バッチリ/深め）、<code>threshold.js</code>マイ基準逆算予測、<strong>JSONバックアップ書き出し＆復元（F-LOG-04）</strong>、<code>localStorage</code>自動保存・初期値リセット。</td><td><span class="badge b-rev">一部改定・補完済</span></td></tr>
+        </tbody>
+      </table>
+
+      <h3>2.2 拡張機能・変遷仕様（Seq-1 〜 Seq-4 / F-ADD-01 〜 F-ADD-07 / F-NAT）</h3>
+      <table>
+        <thead>
+          <tr><th style="width:125px;">ID / シーケンス</th><th style="width:220px;">機能名</th><th>確定仕様・安全／フォールバック要件</th><th style="width:120px;">状態区分</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>Seq-1 / F-ADD-05</code></td><td>ローカル保存基盤・容量管理</td><td><code>localStorage</code>（設定・経験レベル・レシピ・ノート）と<code>IndexedDB</code>（＋フォールバック）を併用し、保存場所・使用容量内訳を表示。</td><td><span class="badge b-info">拡張仕様</span></td></tr>
+          <tr><td><code>Seq-2 / F-SYS-06</code></td><td>経験レベル4段階UI切替</td><td><code>beginner</code>（初めて）・<code>novice</code>（2,3回目）・<code>intermediate</code>（慣れたもの）・<code>pro</code>（ベテラン・プロ）でガイド露出・詳細展開・入力密度を切替。</td><td><span class="badge b-info">拡張仕様</span></td></tr>
+          <tr><td><code>Seq-3 / F-ADD-02, 04, 06</code></td><td>仕込み当日タイムライン・写真・フォルダ</td><td>計画〜準備〜当日作業〜熟成の工程タイムライン（時刻・工程・簡潔表示＋ホバー/タップ展開、未入力項目非表示）。1項目1写真（1024px/Q0.78圧縮）。<code>misonavi</code> / <code>misoYYYY-MM-DD</code>単位と<code>.misonavi_meta.json</code>による追記／連番（<code>_02</code>）判定。</td><td><span class="badge b-info">拡張仕様</span></td></tr>
+          <tr><td><code>Seq-4 / F-ADD-01, 03</code></td><td>音声入力支援（確認・Undo・手入力）</td><td>文字起こし主体・<strong>録音バイナリ非保存</strong>。作業メモおよび対象数値パラメータ（刻み値丸め）に対応。確定前プレビュー、確定／やり直し／<strong>1手Undo</strong>／手入力切替、非対応環境フォールバック、設定による「直接タイムライン追加」または「上部入力欄反映」選択。</td><td><span class="badge b-info">拡張仕様</span></td></tr>
+          <tr><td><code>F-ADD-07 / F-NAT-*</code></td><td>オプトインAI音声応答・ネイティブ連携</td><td>AI音声応答は<strong>既定OFF</strong>・明示的有効化時のみ通信・通信不可時は通常機能へ無害フォールバック。ネイティブ版ではOS共有シート連携等を上乗せ。</td><td><span class="badge b-warn">オプトイン／別枠</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 3. 運用・変更・検証SOP -->
+    <section id="sec-sop" class="doc-sec">
+      <h2>3. DevOps 運用・変更・検証 SOP</h2>
+      <ol>
+        <li><strong>対象範囲の限定（ホワイトリスト方式）：</strong> 調査・検索・テスト実行時は現役コード・仕様書・テストスクリプトに限定し、過去履歴（<code>_backup</code>、<code>261209</code>、<code>failbackv13</code>、<code>patched</code>）、仮想環境（<code>.venv</code>）、出力先（<code>terminal_output</code>）を走査対象に含めない。</li>
+        <li><strong>Single Source of Truth（SSOT）の維持：</strong> スタイル定義は <code>css/base.css</code> 等のCSS層へ集約し、状態表現はDOMクラス・<code>data-*</code>属性に統一する。JS側でのインラインスタイル直書きや重複イベントハンドラの乱立を避ける。</li>
+        <li><strong>変更前確認とバックアップ：</strong> 変更対象箇所の実コードを確認したうえでバックアップを作成し、1回の修正で目的を明確化する。</li>
+        <li><strong>検証ゲートの実施：</strong> 静的検証、ブラウザE2Eテスト（特に丸型<code>ⓘ</code>の開閉・<code>×</code>閉鎖・390px収まりを含むシナリオ）、およびPC／スマホ実遷移確認を行う。</li>
+      </ol>
+    </section>
+
+    <!-- 4. リスク・障害・容量管理台帳 -->
+    <section id="sec-risk" class="doc-sec">
+      <h2>4. リスク・障害・容量管理台帳</h2>
+      <table>
+        <thead>
+          <tr><th style="width:170px;">リスク／事象</th><th>原因</th><th>対策・再発防止策</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>ログファイル巨大化（133GB級）</strong></td><td>出力先ディレクトリ（<code>terminal_output</code>）を含めた再帰検索により、出力ファイル自身へマッチ行が無限追記されたこと。</td><td>出力先ディレクトリを常に検索対象から除外し、対象パスを明示指定する。巨大一時ログは原因確認後に削除して容量を回復する。</td></tr>
+          <tr><td><strong>丸型<code>ⓘ</code>の「×で閉じない」「流れる」「再表示」</strong></td><td>重複スクリプト／CSSの共存、閉鎖時のトランジション／座標変化、クリック固定後のホバー残存・イベント伝播競合。</td><td><code>ui-common.js</code> と <code>base.css</code> に状態制御を一本化し、<code>×</code>押下時は対象要素を閉じて<code>data-tip-suppressed="1"</code>を付与し、閉鎖時の「流れる」動きを抑止する。</td></tr>
+          <tr><td><strong>モジュール未配線（<code>main.js</code>未読込）</strong></td><td><code>index.html</code> 側で <code>&lt;script type="module" src="./js/main.js"&gt;</code> が欠落し、初期化処理が走らない状態。</td><td><code>index.html</code> から <code>./js/main.js</code> を単一読み込みし、同期初期化順序を担保する。</td></tr>
+          <tr><td><strong>ロールバックによる機能欠損・混在</strong></td><td>バックアップ復元時に後続拡張やUI調整が巻き戻る、または未完の拡張と既存機能が混在する状態。</td><td>基準機能（F-SYS〜F-LOG）と拡張機能（Seq-1〜4 / F-ADD）の到達状況を台帳で明示し、段階的に確定する。</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 5. 基礎設計書 (SAD / SSOT) -->
+    <section id="sec-sad" class="doc-sec">
+      <h2>5. 基礎設計書（System Architecture Design / SSOT）</h2>
+      <p>システムは <code>index.html</code> を起点に <code>js/main.js</code> が同期初期化ハブを担い、<code>js/core/</code>（純粋計算・永続化）と <code>js/features/</code>（UI・操作制御）へ単方向依存で接続する構成とします。</p>
+      <div class="callout">
+        <strong>SSOT（Single Source of Truth）分担ルール：</strong>
+        吹き出しの視覚状態は <code>css/base.css</code> のセレクタ（<code>:hover</code>、<code>.is-open</code>、<code>[data-tip-suppressed="1"]</code>）で表現し、<code>js/features/ui-common.js</code> は状態クラス・属性の切り替え、フォーカス解除、画面端／中央レイアウト整合に専念します。
+      </div>
+    </section>
+
+    <!-- 6. アクティビティ図 (UML) -->
+    <section id="sec-activity" class="doc-sec">
+      <h2>6. 基礎設計図：アクティビティ図（UML）</h2>
+      <p>起動・初期化から丸型<code>ⓘ</code>吹き出し操作、経験レベル／当日記録／音声入力／ローカル保存までの制御フローを示します。</p>
+      <div class="diagram-box">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 660" width="1160" height="660">
+          <rect x="0" y="0" width="1160" height="660" fill="#f8fafc"/>
+          <rect x="12" y="10" width="1136" height="638" fill="#ffffff" stroke="#475569" stroke-width="1.4"/>
+          <text x="24" y="32" font-size="14" font-weight="bold" fill="#0f172a">act [手前味噌熟成シミュレーター] 起動・丸型ⓘ制御・Feature連携 アクティビティ図</text>
+
+          <!-- レーン1 -->
+          <rect x="20" y="46" width="350" height="590" fill="#ffffff" stroke="#94a3b8"/>
+          <rect x="20" y="46" width="350" height="30" fill="#e2e8f0" stroke="#94a3b8"/>
+          <text x="195" y="65" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">1. エントリー・初期化・保存</text>
+
+          <!-- レーン2 -->
+          <rect x="370" y="46" width="420" height="590" fill="#ffffff" stroke="#94a3b8"/>
+          <rect x="370" y="46" width="420" height="30" fill="#dcfce7" stroke="#94a3b8"/>
+          <text x="580" y="65" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">2. 丸型ⓘ 吹き出し状態制御</text>
+
+          <!-- レーン3 -->
+          <rect x="790" y="46" width="350" height="590" fill="#ffffff" stroke="#94a3b8"/>
+          <rect x="790" y="46" width="350" height="30" fill="#eff6ff" stroke="#94a3b8"/>
+          <text x="965" y="65" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">3. Feature連携・計算／描画</text>
+
+          <!-- 初期ノード & 初期化アクション -->
+          <circle cx="195" cy="98" r="7" fill="#0f172a"/>
+          <line x1="195" y1="105" x2="195" y2="128" stroke="#0f172a" stroke-width="1.4"/>
+          <polygon points="195,128 191,120 199,120" fill="#0f172a"/>
+
+          <rect x="55" y="128" width="280" height="44" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="1.4"/>
+          <text x="195" y="147" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">index.html 読込 → ./js/main.js 起動</text>
+          <text x="195" y="162" text-anchor="middle" font-size="10" fill="#475569">css/base.css 適用・設定／記録復元</text>
+
+          <line x1="195" y1="172" x2="195" y2="198" stroke="#0f172a" stroke-width="1.4"/>
+          <polygon points="195,198 191,190 199,190" fill="#0f172a"/>
+
+          <rect x="55" y="198" width="280" height="44" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="1.4"/>
+          <text x="195" y="217" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">initUiCommon() ＆ 全詳細初期閉鎖</text>
+          <text x="195" y="232" text-anchor="middle" font-size="10" fill="#475569">×ボタン補完・単一リスナー登録</text>
+
+          <!-- フォークバー -->
+          <rect x="75" y="264" width="240" height="6" fill="#0f172a"/>
+          <line x1="195" y1="242" x2="195" y2="264" stroke="#0f172a" stroke-width="1.4"/>
+
+          <!-- レーン2 吹き出しフロー -->
+          <path d="M 315 267 L 410 267 L 410 112 L 580 112 L 580 128" fill="none" stroke="#0f172a" stroke-width="1.4"/>
+          <polygon points="580,128 576,120 584,120" fill="#0f172a"/>
+
+          <rect x="440" y="128" width="280" height="40" rx="10" fill="#f0fdf4" stroke="#166534" stroke-width="1.4"/>
+          <text x="580" y="152" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">状態: closed（非表示）</text>
+
+          <line x1="580" y1="168" x2="580" y2="192" stroke="#0f172a" stroke-width="1.4"/>
+          <polygon points="580,192 576,184 584,184" fill="#0f172a"/>
+
+          <polygon points="580,192 680,222 580,252 480,222" fill="#fffbeb" stroke="#334155" stroke-width="1.4"/>
+          <text x="580" y="225" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#0f172a">操作・端末判定</text>
+
+          <line x1="680" y1="222" x2="755" y2="222" stroke="#0f172a" stroke-width="1.4"/>
+          <text x="717" y="216" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0f172a">[PC hover]</text>
+          <rect x="440" y="274" width="280" height="40" rx="10" fill="#f0fdf4" stroke="#166534" stroke-width="1.4"/>
+          <text x="580" y="298" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">状態: hover（一時表示・離脱でclosed）</text>
+          <path d="M 755 222 L 755 294 L 720 294" fill="none" stroke="#0f172a" stroke-width="1.4"/>
+          <polygon points="720,294 728,290 728,298" fill="#0f172a"/>
+
+          <line x1="580" y1="252" x2="580" y2="274" stroke="#0f172a" stroke-width="1.4"/>
+          <line x1="580" y1="314" x2="580" y2="342" stroke="#0f172a" stroke-width="1.4"/>
+          <polygon points="580,342 576,334 584,334" fill="#0f172a"/>
+          <text x="635" y="331" font-size="9.5" font-weight="bold" fill="#0f172a">[click / tap]</text>
+
+          <rect x="425" y="342" width="310" height="48" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+          <text x="580" y="362" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">状態: pinned（.is-open 固定・×表示）</text>
+          <text x="580" y="378" text-anchor="middle" font-size="10" fill="#475569">PC右端補正 / スマホ中央・流れなし</text>
+
+          <line x1="580" y1="390" x2="580" y2="416" stroke="#0f172a" stroke-width="1.4"/>
+          <polygon points="580,416 576,408 584,408" fill="#0f172a"/>
+
+          <polygon points="580,416 675,446 580,476 485,446" fill="#fffbeb" stroke="#334155" stroke-width="1.4"/>
+          <text x="580" y="449" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#0f172a">閉鎖条件</text>
+
+          <rect x="395" y="504" width="175" height="52" rx="10" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.4"/>
+          <text x="482" y="524" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#0f172a">「×」押下</text>
+          <text x="482" y="540" text-anchor="middle" font-size="9.5" fill="#475569">対象閉鎖＋抑止="1"</text>
+
+          <rect x="590" y="504" width="175" height="52" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="1.4"/>
+          <text x="677" y="524" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#0f172a">外側／Esc／他操作</text>
+          <text x="677" y="540" text-anchor="middle" font-size="9.5" fill="#475569">開要素閉鎖・抑止保持</text>
+
+          <line x1="545" y1="466" x2="482" y2="504" stroke="#0f172a" stroke-width="1.4"/>
+          <line x1="615" y1="466" x2="677" y2="504" stroke="#0f172a" stroke-width="1.4"/>
+          <path d="M 482 556 L 482 588 L 385 588 L 385 148 L 440 148" fill="none" stroke="#0f172a" stroke-width="1.3"/>
+          <path d="M 677 556 L 677 588 L 482 588" fill="none" stroke="#0f172a" stroke-width="1.3"/>
+
+          <!-- レーン3 Feature群 -->
+          <path d="M 315 267 L 355 267 L 355 96 L 965 96 L 965 128" fill="none" stroke="#0f172a" stroke-width="1.4"/>
+          <polygon points="965,128 961,120 969,120" fill="#0f172a"/>
+
+          <rect x="815" y="128" width="300" height="56" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="1.4"/>
+          <text x="965" y="148" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">経験レベル4段階UI・アプリ設定</text>
+          <text x="965" y="164" text-anchor="middle" font-size="10" fill="#475569">初/2-3回/慣れ/プロ・容量表示・AI既定OFF</text>
+
+          <line x1="965" y1="184" x2="965" y2="212" stroke="#0f172a" stroke-width="1.4"/>
+          <polygon points="965,212 961,204 969,204" fill="#0f172a"/>
+
+          <rect x="815" y="212" width="300" height="66" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="1.4"/>
+          <text x="965" y="232" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">仕込み当日記録・写真・音声入力支援</text>
+          <text x="965" y="248" text-anchor="middle" font-size="10" fill="#475569">工程タイムライン・1項目1写真・プレビュー/手入力</text>
+          <text x="965" y="263" text-anchor="middle" font-size="10" fill="#475569">買い物メモ・段取りチェック・誤操作ロック</text>
+
+          <line x1="965" y1="278" x2="965" y2="306" stroke="#0f172a" stroke-width="1.4"/>
+          <polygon points="965,306 961,298 969,298" fill="#0f172a"/>
+
+          <rect x="815" y="306" width="300" height="66" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="1.4"/>
+          <text x="965" y="326" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">ローカル永続化＆熟成計算・描画同期</text>
+          <text x="965" y="342" text-anchor="middle" font-size="10" fill="#475569">localStorage / IndexedDB・JSON入出力・CSV出力</text>
+          <text x="965" y="357" text-anchor="middle" font-size="10" fill="#475569">計算コア・KPI・4タブグラフ・凡例横線バー連動</text>
+
+          <line x1="965" y1="372" x2="965" y2="404" stroke="#0f172a" stroke-width="1.4"/>
+          <polygon points="965,404 961,396 969,396" fill="#0f172a"/>
+          <circle cx="965" cy="415" r="10" fill="none" stroke="#0f172a" stroke-width="1.6"/>
+          <circle cx="965" cy="415" r="5" fill="#0f172a"/>
+        </svg>
+        <div class="diagram-caption">図6-1：手前味噌熟成シミュレーター 全体アクティビティ図</div>
+      </div>
+    </section>
+
+    <!-- 7. シーケンス図 (UML) -->
+    <section id="sec-sequence" class="doc-sec">
+      <h2>7. 基礎設計図：シーケンス図（UML）</h2>
+      <p>初期化時および丸型<code>ⓘ</code>操作・経験レベル設定・当日記録／音声入力時のモジュール間メッセージ時系列を示します。</p>
+      <div class="diagram-box">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 560" width="1160" height="560">
+          <rect x="0" y="0" width="1160" height="560" fill="#f8fafc"/>
+          <rect x="12" y="10" width="1136" height="538" fill="#ffffff" stroke="#475569" stroke-width="1.4"/>
+          <polygon points="12,10 420,10 420,26 408,38 12,38" fill="#e2e8f0" stroke="#475569" stroke-width="1.4"/>
+          <text x="22" y="29" font-size="13" font-weight="bold" fill="#0f172a">sd [手前味噌熟成シミュレーター] 初期化・ⓘ制御・Feature連携</text>
+
+          <!-- ライフライン 6本 -->
+          <rect x="35" y="48" width="120" height="34" rx="4" fill="#edf2f7" stroke="#334155"/>
+          <text x="95" y="69" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">:利用者</text>
+          <line x1="95" y1="82" x2="95" y2="532" stroke="#64748b" stroke-dasharray="4,4"/>
+
+          <rect x="210" y="48" width="130" height="34" rx="4" fill="#edf2f7" stroke="#334155"/>
+          <text x="275" y="69" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">index.html / base.css</text>
+          <line x1="275" y1="82" x2="275" y2="532" stroke="#64748b" stroke-dasharray="4,4"/>
+
+          <rect x="395" y="48" width="130" height="34" rx="4" fill="#edf2f7" stroke="#334155"/>
+          <text x="460" y="69" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">js/main.js</text>
+          <line x1="460" y1="82" x2="460" y2="532" stroke="#64748b" stroke-dasharray="4,4"/>
+
+          <rect x="580" y="48" width="140" height="34" rx="4" fill="#edf2f7" stroke="#334155"/>
+          <text x="650" y="69" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">ui-common.js</text>
+          <line x1="650" y1="82" x2="650" y2="532" stroke="#64748b" stroke-dasharray="4,4"/>
+
+          <rect x="775" y="48" width="160" height="34" rx="4" fill="#edf2f7" stroke="#334155"/>
+          <text x="855" y="69" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">logbook / prep / voice</text>
+          <line x1="855" y1="82" x2="855" y2="532" stroke="#64748b" stroke-dasharray="4,4"/>
+
+          <rect x="985" y="48" width="145" height="34" rx="4" fill="#edf2f7" stroke="#334155"/>
+          <text x="1057" y="69" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">storage / core / forecast</text>
+          <line x1="1057" y1="82" x2="1057" y2="532" stroke="#64748b" stroke-dasharray="4,4"/>
+
+          <!-- 初期化メッセージ -->
+          <line x1="95" y1="102" x2="275" y2="102" stroke="#0f172a" stroke-width="1.4"/>
+          <polygon points="275,102 267,98 267,106" fill="#0f172a"/>
+          <text x="185" y="97" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f172a">1: 画面表示</text>
+
+          <line x1="275" y1="120" x2="460" y2="120" stroke="#0f172a" stroke-width="1.4"/>
+          <polygon points="460,120 452,116 452,124" fill="#0f172a"/>
+          <text x="367" y="115" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f172a">2: type="module" 読込</text>
+
+          <line x1="460" y1="138" x2="1057" y2="138" stroke="#0f172a" stroke-width="1.4"/>
+          <polygon points="1057,138 1049,134 1049,142" fill="#0f172a"/>
+          <text x="758" y="133" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f172a">3: 設定・記録復元 ＆ 初回計算・描画</text>
+
+          <line x1="460" y1="156" x2="650" y2="156" stroke="#0f172a" stroke-width="1.4"/>
+          <polygon points="650,156 642,152 642,160" fill="#0f172a"/>
+          <text x="555" y="151" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f172a">4: initUiCommon() ＆ ×補完</text>
+
+          <line x1="460" y1="174" x2="855" y2="174" stroke="#0f172a" stroke-width="1.4"/>
+          <polygon points="855,174 847,170 847,178" fill="#0f172a"/>
+          <text x="657" y="169" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f172a">5: ヘルパー・ノート・音声初期化</text>
+
+          <!-- alt 1: 丸型ⓘ -->
+          <rect x="24" y="192" width="1112" height="162" fill="none" stroke="#475569"/>
+          <polygon points="24,192 64,192 64,206 56,214 24,214" fill="#e2e8f0" stroke="#475569"/>
+          <text x="44" y="206" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f172a">alt</text>
+          <text x="72" y="206" font-size="10" font-weight="bold" fill="#1d4ed8">[丸型ⓘ 操作：PCホバー／クリック／タップ／「×」閉鎖]</text>
+
+          <line x1="95" y1="230" x2="650" y2="230" stroke="#0f172a" stroke-width="1.4"/>
+          <polygon points="650,230 642,226 642,234" fill="#0f172a"/>
+          <text x="372" y="225" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f172a">6: mouseover / click / tap (.miso-tip-wrap)</text>
+
+          <line x1="650" y1="248" x2="275" y2="248" stroke="#0f172a" stroke-width="1.4"/>
+          <polygon points="275,248 283,244 283,252" fill="#0f172a"/>
+          <text x="462" y="243" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f172a">7: 位置補正 / .is-open 付与（base.css 適用）</text>
+
+          <line x1="95" y1="274" x2="650" y2="274" stroke="#0f172a" stroke-width="1.4"/>
+          <polygon points="650,274 642,270 642,278" fill="#0f172a"/>
+          <text x="372" y="269" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f172a">8: 「×」押下（.miso-tip-close）または外側／Esc</text>
+
+          <line x1="650" y1="294" x2="275" y2="294" stroke="#0f172a" stroke-width="1.4"/>
+          <polygon points="275,294 283,290 283,298" fill="#0f172a"/>
+          <text x="462" y="289" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f172a">9: .is-open解除 / 「×」時は抑止="1"・流れなし</text>
+
+          <line x1="275" y1="316" x2="95" y2="316" stroke="#475569" stroke-dasharray="4,3"/>
+          <polyline points="103,312 95,316 103,320" fill="none" stroke="#475569" stroke-width="1.4"/>
+          <text x="185" y="311" text-anchor="middle" font-size="9.5" fill="#334155">状態確定（closed / 抑止）</text>
+
+          <!-- alt 2: Feature連携 -->
+          <rect x="24" y="364" width="1112" height="156" fill="none" stroke="#475569"/>
+          <polygon points="24,364 64,364 64,378 56,386 24,386" fill="#e2e8f0" stroke="#475569"/>
+          <text x="44" y="378" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f172a">alt</text>
+          <text x="72" y="378" font-size="10" font-weight="bold" fill="#1d4ed8">[経験レベルUI・当日タイムライン＆写真・音声入力 → 保存＆再計算]</text>
+
+          <line x1="95" y1="402" x2="650" y2="402" stroke="#0f172a" stroke-width="1.4"/>
+          <polygon points="650,402 642,398 642,406" fill="#0f172a"/>
+          <text x="372" y="397" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f172a">10: 経験レベル4段階・設定変更</text>
+
+          <line x1="95" y1="428" x2="855" y2="428" stroke="#0f172a" stroke-width="1.4"/>
+          <polygon points="855,428 847,424 847,432" fill="#0f172a"/>
+          <text x="475" y="423" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f172a">11: 音声入力（プレビュー/手入力）・当日工程・写真入力</text>
+
+          <line x1="855" y1="454" x2="460" y2="454" stroke="#0f172a" stroke-width="1.4"/>
+          <polygon points="460,454 468,450 468,458" fill="#0f172a"/>
+          <text x="657" y="449" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f172a">12: 確定反映・イベント通知</text>
+
+          <line x1="460" y1="478" x2="1057" y2="478" stroke="#0f172a" stroke-width="1.4"/>
+          <polygon points="1057,478 1049,474 1049,482" fill="#0f172a"/>
+          <text x="758" y="473" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f172a">13: ローカル保存（LS/IDB）＆ 必要時 計算/KPI/グラフ更新</text>
+        </svg>
+        <div class="diagram-caption">図7-1：手前味噌熟成シミュレーター シーケンス図</div>
+      </div>
+    </section>
+
+    <!-- 8. 状態遷移図 (階層別) -->
+    <section id="sec-state" class="doc-sec">
+      <h2>8. 基礎設計図：状態遷移図（利用者目線 ／ Feature全体 ／ モジュールSSOT）</h2>
+      <p>利用者体験・Feature全体の振る舞い・モジュールDOM状態の3階層で状態対応を整理しました。</p>
+      <div class="diagram-box">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 540" width="1160" height="540">
+          <rect x="0" y="0" width="1160" height="540" fill="#f8fafc"/>
+          <rect x="12" y="10" width="1136" height="518" fill="#ffffff" stroke="#475569" stroke-width="1.4"/>
+          <text x="24" y="32" font-size="14" font-weight="bold" fill="#0f172a">stm [手前味噌熟成シミュレーター] 階層別 状態遷移図</text>
+
+          <!-- 階層1 -->
+          <rect x="22" y="46" width="1116" height="142" rx="6" fill="#ffffff" stroke="#64748b"/>
+          <rect x="22" y="46" width="190" height="142" rx="6" fill="#f1f5f9" stroke="#64748b"/>
+          <text x="34" y="68" font-size="12" font-weight="bold" fill="#0f172a">階層1：利用者目線</text>
+          <text x="34" y="86" font-size="10" fill="#475569">見やすさ・操作感・安心感</text>
+
+          <rect x="234" y="72" width="230" height="84" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="1.4"/>
+          <text x="349" y="94" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">通常閲覧・仕込み設定中</text>
+          <text x="349" y="112" text-anchor="middle" font-size="10" fill="#475569">経験レベルUI・記録・予測を確認</text>
+          <text x="349" y="128" text-anchor="middle" font-size="10" fill="#475569">ⓘ吹き出しは非表示</text>
+
+          <rect x="520" y="72" width="240" height="84" rx="10" fill="#f0fdf4" stroke="#166534" stroke-width="1.4"/>
+          <text x="640" y="94" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">一時補足閲覧（PCホバー）</text>
+          <text x="640" y="112" text-anchor="middle" font-size="10" fill="#475569">カーソル乗載中のみ軽く参照</text>
+          <text x="640" y="128" text-anchor="middle" font-size="10" fill="#475569">離脱で即座に元へ戻る</text>
+
+          <rect x="816" y="72" width="300" height="84" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+          <text x="966" y="94" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">固定閲覧・作業反映中</text>
+          <text x="966" y="112" text-anchor="middle" font-size="10" fill="#475569">ⓘ固定表示・右上「×」で流れず閉鎖</text>
+          <text x="966" y="128" text-anchor="middle" font-size="10" fill="#475569">音声プレビュー確認・手入力切替</text>
+
+          <line x1="464" y1="104" x2="520" y2="104" stroke="#0f172a" stroke-width="1.3"/>
+          <polygon points="520,104 512,100 512,108" fill="#0f172a"/>
+          <line x1="760" y1="104" x2="816" y2="104" stroke="#0f172a" stroke-width="1.3"/>
+          <polygon points="816,104 808,100 808,108" fill="#0f172a"/>
+          <path d="M 464 138 L 492 168 L 816 168 L 816 140" fill="none" stroke="#0f172a" stroke-width="1.3"/>
+          <path d="M 966 156 L 966 178 L 349 178 L 349 156" fill="none" stroke="#475569" stroke-dasharray="4,3"/>
+
+          <!-- 階層2 -->
+          <rect x="22" y="200" width="1116" height="150" rx="6" fill="#ffffff" stroke="#64748b"/>
+          <rect x="22" y="200" width="190" height="150" rx="6" fill="#eff6ff" stroke="#64748b"/>
+          <text x="34" y="222" font-size="12" font-weight="bold" fill="#0f172a">階層2：Feature全体</text>
+          <text x="34" y="240" font-size="10" fill="#475569">F-SYS/WTH/RCP/HLP/ENG/OUT/LOG/Seq</text>
+
+          <rect x="234" y="224" width="275" height="106" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="1.4"/>
+          <text x="371" y="244" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">Tip: Closed（通常／抑止中）</text>
+          <text x="371" y="262" text-anchor="middle" font-size="10" fill="#475569">PC 3状態・スマホ 2状態の起点</text>
+          <text x="371" y="278" text-anchor="middle" font-size="10" fill="#475569">「×」後は再ホバー抑止・流れなし</text>
+          <text x="371" y="294" text-anchor="middle" font-size="10" fill="#475569">外側／Esc／離脱で状態復帰</text>
+
+          <rect x="538" y="224" width="275" height="106" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+          <text x="675" y="244" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">Tip: Hover / Pinned（表示中）</text>
+          <text x="675" y="262" text-anchor="middle" font-size="10" fill="#475569">クリック時に一時ホバーを解除し固定</text>
+          <text x="675" y="278" text-anchor="middle" font-size="10" fill="#475569">PC右端補正 / スマホ中央・見切れなし</text>
+          <text x="675" y="294" text-anchor="middle" font-size="10" fill="#475569">凡例吹き出し・アコーディオンと排他連動</text>
+
+          <rect x="842" y="224" width="274" height="106" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="1.4"/>
+          <text x="979" y="244" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">Feature同期・永続化状態</text>
+          <text x="979" y="262" text-anchor="middle" font-size="10" fill="#475569">経験レベル4段階・設定・当日記録／写真</text>
+          <text x="979" y="278" text-anchor="middle" font-size="10" fill="#475569">音声プレビュー→確定/手入力/1手Undo</text>
+          <text x="979" y="294" text-anchor="middle" font-size="10" fill="#475569">LS/IDB保存・計算コア／KPI／グラフ同期</text>
+
+          <line x1="509" y1="264" x2="538" y2="264" stroke="#0f172a" stroke-width="1.3"/>
+          <polygon points="538,264 530,260 530,268" fill="#0f172a"/>
+          <path d="M 538 296 L 509 296" fill="none" stroke="#0f172a" stroke-width="1.3"/>
+          <polygon points="509,296 517,292 517,300" fill="#0f172a"/>
+          <line x1="813" y1="278" x2="842" y2="278" stroke="#475569" stroke-dasharray="4,3"/>
+
+          <!-- 階層3 -->
+          <rect x="22" y="362" width="1116" height="154" rx="6" fill="#ffffff" stroke="#64748b"/>
+          <rect x="22" y="362" width="190" height="154" rx="6" fill="#f0fdf4" stroke="#64748b"/>
+          <text x="34" y="384" font-size="12" font-weight="bold" fill="#0f172a">階層3：モジュールSSOT</text>
+          <text x="34" y="402" font-size="10" fill="#475569">CSS主系・DOM状態・単方向依存</text>
+
+          <rect x="234" y="388" width="275" height="106" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="1.4"/>
+          <text x="371" y="408" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">index.html ＆ js/main.js</text>
+          <text x="371" y="426" text-anchor="middle" font-size="10" fill="#475569">単一モジュール読込・同期初期化順序</text>
+          <text x="371" y="442" text-anchor="middle" font-size="10" fill="#475569">onPanelOpened / onSettingsChanged</text>
+          <text x="371" y="458" text-anchor="middle" font-size="10" fill="#475569">全詳細パネル初期閉鎖・リセット制御</text>
+
+          <rect x="538" y="388" width="275" height="106" rx="10" fill="#f0fdf4" stroke="#166534" stroke-width="1.5"/>
+          <text x="675" y="408" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">ui-common.js ＆ css/base.css</text>
+          <text x="675" y="426" text-anchor="middle" font-size="10" fill="#475569">DOM: .is-open / data-tip-suppressed</text>
+          <text x="675" y="442" text-anchor="middle" font-size="10" fill="#475569">closeTipWrap / closeAllPopups（抑止保持）</text>
+          <text x="675" y="458" text-anchor="middle" font-size="10" fill="#475569">JSスタイル直書き排除・CSS状態表現</text>
+
+          <rect x="842" y="388" width="274" height="106" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="1.4"/>
+          <text x="979" y="408" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">各Feature ＆ storage / core</text>
+          <text x="979" y="426" text-anchor="middle" font-size="10" fill="#475569">logbook / prep / voice / recipe / weather</text>
+          <text x="979" y="442" text-anchor="middle" font-size="10" fill="#475569">forecast-kpi / forecast-chart</text>
+          <text x="979" y="458" text-anchor="middle" font-size="10" fill="#475569">storage.js・aging-engine・threshold</text>
+
+          <line x1="371" y1="330" x2="371" y2="388" stroke="#64748b" stroke-dasharray="4,3"/>
+          <line x1="675" y1="330" x2="675" y2="388" stroke="#64748b" stroke-dasharray="4,3"/>
+          <line x1="979" y1="330" x2="979" y2="388" stroke="#64748b" stroke-dasharray="4,3"/>
+        </svg>
+        <div class="diagram-caption">図8-1：利用者目線・Feature全体・モジュールSSOT 階層別状態遷移図</div>
+      </div>
+    </section>
+
+    <!-- 9. 網羅性・未決事項チェック -->
+    <section id="sec-trace" class="doc-sec">
+      <h2>9. Feature 網羅性・未決事項チェック</h2>
+      <p>直近の議論や要約で抜け落ちやすかった以下の項目も本文書へ統合済みです。</p>
+      <ul>
+        <li><code>F-HLP-02</code>（買い物メモワンタップコピー）および <code>F-HLP-03</code>（酒粕カバー対応段取りチェックリスト）</li>
+        <li><code>F-OUT-01</code>（安心チェックバナー）および <code>F-OUT-05</code>（シミュレーション時系列CSV出力）</li>
+        <li><code>F-LOG-04</code>（JSONバックアップ書き出し＆復元）および <code>F-SYS-01/03</code> の細部（<code>?v=</code>管理・麻の葉ヘッダー・マニュアル導線・トップへ戻るボタン）</li>
+        <li><code>F-ADD-06</code> の <code>.misonavi_meta.json</code> による同名フォルダ判定・連番（<code>_02</code>）分岐</li>
+        <li><code>F-ADD-01 / 03 / 07</code> の安全・フォールバック要件（録音バイナリ非保存・1手Undo・手入力フォールバック・オプトインAI既定OFF・通信不可時の無害フォールバック）</li>
+      </ul>
+      <p><strong>未決事項（実装細部の確定待ち）：</strong> 1バッチあたりの写真保存枚数上限・リサイズプリセット（解像度・JPEG品質）の確定値、同日複数仕込み時の命名／衝突選択UIの詳細、音声入力で直接反映させる数値パラメータ項目の最終一覧。</p>
+    </section>
+  </main>
+</div>
+</body>
+</html>

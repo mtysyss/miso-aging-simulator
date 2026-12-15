@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="googlebot" content="noindex, nofollow">
+  <meta name="app-version" content="v1_3">
+  <meta name="doc-revision" content="v1_3_r2">
+  <meta name="generated-at" content="2026-12-09T15:47:00+09:00">
+  <title>プロジェクト管理文書一覧（docs/index.html） v1.3 r2 — 手前味噌ナビ</title>
+  <style>
+:root {
+  --bg-kinari: #fbf8f3;
+  --card-bg: #ffffff;
+  --miso-dark: #4a2e16;
+  --miso-main: #8c5327;
+  --miso-sub: #6b4c35;
+  --border-warm: #e5d8c5;
+  --accent-teal: #2c6674;
+  --accent-green: #2e6f40;
+  --accent-amber: #b45309;
+  --badge-done-bg: #e6f4ea;
+  --badge-done-fg: #1e7e34;
+  --badge-wip-bg: #fef3c7;
+  --badge-wip-fg: #92400e;
+  --badge-plan-bg: #e0f2fe;
+  --badge-plan-fg: #075985;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 20px 16px 48px;
+  background: var(--bg-kinari);
+  color: var(--miso-dark);
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  line-height: 1.65;
+}
+.doc-wrap {
+  max-width: 980px;
+  margin: 0 auto;
+  position: relative;
+}
+.issued-badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: #f3e8d8;
+  color: var(--miso-dark);
+  border: 1px solid #d4b895;
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+header.doc-header {
+  padding-top: 30px;
+  border-bottom: 2px solid var(--miso-main);
+  padding-bottom: 14px;
+  margin-bottom: 20px;
+}
+.doc-kicker {
+  display: inline-block;
+  background: var(--miso-main);
+  color: #fff;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 6px;
+  margin-bottom: 6px;
+}
+h1 {
+  margin: 4px 0 8px;
+  font-size: 1.55rem;
+  color: var(--miso-dark);
+}
+.doc-lead {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--miso-sub);
+}
+.meta-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px;
+  background: #f6efe4;
+  border: 1px solid var(--border-warm);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin: 16px 0 22px;
+  font-size: 0.82rem;
+}
+.meta-bar div strong { display: block; color: var(--miso-main); font-size: 0.74rem; }
+section.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-warm);
+  border-radius: 12px;
+  padding: 18px 20px;
+  margin-bottom: 18px;
+  box-shadow: 0 2px 6px rgba(74, 46, 22, 0.04);
+}
+h2 {
+  margin: 0 0 12px;
+  font-size: 1.15rem;
+  color: var(--miso-main);
+  border-left: 4px solid var(--miso-main);
+  padding-left: 10px;
+}
+h3 {
+  margin: 14px 0 8px;
+  font-size: 0.98rem;
+  color: var(--miso-dark);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+  margin: 10px 0;
+}
+th, td {
+  border: 1px solid var(--border-warm);
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  background: #f5ece0;
+  color: var(--miso-dark);
+  font-weight: 700;
+}
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.b-done { background: var(--badge-done-bg); color: var(--badge-done-fg); }
+.b-wip { background: var(--badge-wip-bg); color: var(--badge-wip-fg); }
+.b-plan { background: var(--badge-plan-bg); color: var(--badge-plan-fg); }
+ul, ol { margin: 6px 0 10px 20px; padding: 0; font-size: 0.88rem; }
+li { margin-bottom: 4px; }
+code {
+  background: #f4ede3;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.82rem;
+}
+.doc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+}
+.doc-item {
+  border: 1px solid var(--border-warm);
+  border-radius: 10px;
+  padding: 14px;
+  background: #fffdf9;
+}
+.doc-item a {
+  color: var(--miso-main);
+  font-weight: 700;
+  text-decoration: none;
+  font-size: 1rem;
+}
+.doc-item a:hover { text-decoration: underline; }
+.doc-item p { margin: 6px 0 0; font-size: 0.83rem; color: var(--miso-sub); }
+.note-box {
+  background: #f4f8f9;
+  border-left: 4px solid var(--accent-teal);
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  margin: 10px 0;
+}
+footer.doc-footer {
+  margin-top: 24px;
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--miso-sub);
+}
+</style>
+</head>
+<body>
+<div class="doc-wrap">
+  <div class="issued-badge">発行日時: 2026-12-09 15:47 JST</div>
+  <header class="doc-header">
+    <span class="doc-kicker">PROJECT DOCUMENTS INDEX / v1.3 r2</span>
+    <h1>手前味噌 熟成・食べ頃シミュレーター プロジェクト管理文書一覧</h1>
+    <p class="doc-lead">限定公開（noindex, nofollow）— v1.3 改良の最新進捗・仕様書・再分析レポート・課題管理ハブ</p>
+  </header>
+
+  <div class="meta-bar">
+    <div><strong>対象プロジェクト</strong>miso-aging-simulator（手前味噌ナビ v1.3）</div>
+    <div><strong>索引版数</strong>v1.3 r2（2026-12-09 時点同期）</div>
+    <div><strong>公開制御</strong>検索エンジン除外（noindex, nofollow）</div>
+    <div><strong>現在フェーズ</strong>Seq-3 完了 / Seq-4 浮動モジュール再設計</div>
+  </div>
+
+  <section class="card">
+    <h2>1. v1.3 プロジェクト管理文書一式（最新版）</h2>
+    <div class="doc-grid">
+      <div class="doc-item">
+        <span class="badge b-done">最新 v1.3 r5</span><br>
+        <a href="PROJECT_CHARTER_v1_3_r5.html">📋 プロジェクトマネジメント憲章（PROJECT_CHARTER_v1_3_r5.html）</a>
+        <p>不変条件、AI協働4ルール（合意先行・厳密一致Fail-Fast・シンボルDB・E2E検証）、Seq-1〜Seq-6 進捗実績と再設計方針を定義。</p>
+      </div>
+      <div class="doc-item">
+        <span class="badge b-done">最新 v1.3 r4</span><br>
+        <a href="FEATURES_v1_3_r4.html">🧩 機能仕様書・実装管理台帳（FEATURES_v1_3_r4.html）</a>
+        <p>既存33機能（CORE-SHARED）および v1.3 拡張機能（Seq-1〜Seq-3完了、Seq-4浮動モジュール化、Seq-5オプトインAI音声応答）の詳細仕様台帳。</p>
+      </div>
+      <div class="doc-item">
+        <span class="badge b-done">最新 v1.3 r2</span><br>
+        <a href="QFD_SDM_AND_WBS_v1_3_r2.html">📐 Feature追加・再分析レポート（QFD_SDM_AND_WBS_v1_3_r2.html）</a>
+        <p>作業状態の記録と、実機確認を踏まえた「仕込みノート先行確認 → 浮動モジュール化（<code>voice-helper.js</code>）」およびオプトインAI音声応答のQFD/SDM・リスク分析。</p>
+      </div>
+      <div class="doc-item">
+        <span class="badge b-done">最新 v1.3 r2</span><br>
+        <a href="PROJECT_BACKLOG_REPORT_v1_3_r2.html">📌 既知課題・残タスク管理表（PROJECT_BACKLOG_REPORT_v1_3_r2.html）</a>
+        <p>完了済みタスク（TSK-13-01〜04）と、残タスク（TSK-13-05〜08：Seq-4ステップA/B・Seq-5・Seq-6）の優先度・完了ゲート一覧。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>2. ベースライン参照文書（v1.0〜v1.2 確定アーカイブ）</h2>
+    <table>
+      <thead>
+        <tr><th>文書ファイル</th><th>役割・位置づけ</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>ARCHITECTURE_MIGRATION_REPORT.html</code></td><td>単一HTMLから19ファイル ES Modules 構成への移行・リファクタリング総括書</td></tr>
+        <tr><td><code>CODE_AUDIT_REPORT_STEP3.html</code></td><td>19ファイル分割完了時点の静的・構造コード監査レポート</td></tr>
+        <tr><td><code>LESSONS_LEARNED.html</code></td><td>開発プロセス・パッチ失敗防止・E2E検証に関するPM教訓集</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <footer class="doc-footer">手前味噌 熟成・食べ頃シミュレーター（miso-aging-simulator v1.3）— プロジェクト管理文書索引（限定公開 / noindex）</footer>
+</div>
+</body>
+</html>

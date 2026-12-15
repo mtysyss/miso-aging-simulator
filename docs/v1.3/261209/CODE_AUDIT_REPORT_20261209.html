@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="generated-at" content="2026-12-09T20:35:00+09:00">
+<title>コード監査レポート（Feature突合・フォールバック差分・現状ベースライン）｜手前味噌ナビ</title>
+<style>
+  :root {
+    --bg: #faf7f2;
+    --card: #ffffff;
+    --ink: #2c241e;
+    --muted: #695849;
+    --border: #e3d8ca;
+    --primary: #8c5327;
+    --primary-dark: #683b19;
+    --primary-soft: #f7ece1;
+    --teal: #2c6674;
+    --teal-soft: #eaf4f6;
+    --ok-bg: #f0fdf4;
+    --ok-fg: #166534;
+    --ok-bd: #bbf7d0;
+    --warn-bg: #fffbeb;
+    --warn-fg: #92400e;
+    --warn-bd: #fde68a;
+    --red-bg: #fef2f2;
+    --red-fg: #b91c1c;
+    --red-bd: #fecaca;
+    --info-bg: #eff6ff;
+    --info-fg: #1e40af;
+    --info-bd: #bfdbfe;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.66;
+    padding: 24px 16px 56px;
+  }
+  .container { max-width: 1040px; margin: 0 auto; }
+  header {
+    position: relative;
+    background: linear-gradient(135deg, #8c5327 0%, #683b19 100%);
+    color: #fff;
+    border-radius: 16px;
+    padding: 28px 26px 24px;
+    margin-bottom: 22px;
+    border-bottom: 4px solid #d49b63;
+  }
+  .issued-badge {
+    position: absolute;
+    top: 16px;
+    right: 18px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    color: #fff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 99px;
+  }
+  .doc-tag {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.2);
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+    letter-spacing: 0.04em;
+  }
+  header h1 { font-size: 1.48rem; line-height: 1.35; margin-bottom: 6px; padding-right: 195px; }
+  header p { font-size: 0.9rem; opacity: 0.92; }
+
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .stat-label { font-size: 0.76rem; color: var(--muted); font-weight: 700; }
+  .stat-value { font-size: 1.22rem; font-weight: 800; color: var(--ink); margin-top: 2px; }
+  .stat-sub { font-size: 0.78rem; color: var(--teal); margin-top: 2px; font-weight: 700; }
+
+  section.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px 24px;
+    margin-bottom: 20px;
+  }
+  h2 {
+    font-size: 1.12rem;
+    color: var(--primary-dark);
+    border-bottom: 2px dashed var(--border);
+    padding-bottom: 8px;
+    margin-bottom: 14px;
+  }
+  h3 { font-size: 0.98rem; color: var(--teal); margin: 16px 0 8px; }
+  p { font-size: 0.9rem; margin-bottom: 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.84rem; margin-top: 8px; }
+  th, td { border: 1px solid #dfd4c5; padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #f5efe6; color: var(--primary-dark); font-weight: 800; white-space: nowrap; }
+  tr:nth-child(even) td { background: #fcfaf7; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  code {
+    background: #f3ece2;
+    color: #7a3e13;
+    padding: 1px 6px;
+    border-radius: 5px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.81rem;
+    font-weight: 600;
+  }
+  .pill {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 99px;
+    font-size: 0.74rem;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .pill-ok { background: var(--ok-bg); color: var(--ok-fg); border: 1px solid var(--ok-bd); }
+  .pill-warn { background: var(--warn-bg); color: var(--warn-fg); border: 1px solid var(--warn-bd); }
+  .pill-red { background: var(--red-bg); color: var(--red-fg); border: 1px solid var(--red-bd); }
+  .pill-info { background: var(--info-bg); color: var(--info-fg); border: 1px solid var(--info-bd); }
+
+  .finding-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .finding-item {
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 0.88rem;
+  }
+  .finding-red { background: var(--red-bg); border: 1px solid var(--red-bd); color: #7f1d1d; }
+  .finding-warn { background: var(--warn-bg); border: 1px solid var(--warn-bd); color: #5c3208; }
+  .finding-info { background: var(--info-bg); border: 1px solid var(--info-bd); color: #1e3a8a; }
+  .finding-ok { background: var(--ok-bg); border: 1px solid var(--ok-bd); color: var(--ok-fg); }
+  .finding-title { font-weight: 800; margin-bottom: 3px; }
+
+  pre.arch-box {
+    background: #1e1b18;
+    color: #f8f1e7;
+    padding: 14px 16px;
+    border-radius: 10px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.8rem;
+    line-height: 1.55;
+    overflow-x: auto;
+    margin-top: 8px;
+  }
+
+  .verdict-box {
+    background: var(--warn-bg);
+    border: 2px solid var(--warn-bd);
+    border-radius: 14px;
+    padding: 18px 20px;
+    color: #5c3208;
+  }
+  .verdict-box h3 { font-size: 1.02rem; color: var(--warn-fg); margin: 0 0 8px; }
+  .verdict-box ul { margin-left: 20px; font-size: 0.88rem; }
+  .verdict-box li { margin-bottom: 5px; }
+  footer {
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 24px;
+  }
+  @media (max-width: 640px) {
+    .issued-badge { position: static; display: inline-block; margin-bottom: 10px; }
+    header h1 { padding-right: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="issued-badge">発行日時: 2026-12-09 20:35 JST</div>
+    <div class="doc-tag">CODE &amp; FEATURE AUDIT REPORT（v1.3 復元後ベースライン）</div>
+    <h1>コード・Feature 突合監査レポート（フォールバック差分・再統合基準）</h1>
+    <p>手前味噌 熟成・食べ頃シミュレーター（miso-aging-simulator）｜現状ファイル監査・欠損特定・QFD/SDM境界設計</p>
+  </header>
+
+  <div class="summary-grid">
+    <div class="stat-card">
+      <div class="stat-label">シンボルDB走査結果</div>
+      <div class="stat-value">19 / 19 ファイル</div>
+      <div class="stat-sub">関数 101 / ID 158（重複 0件）</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">自動検証ゲート</div>
+      <div class="stat-value">ALL PASS / E2E 9/9</div>
+      <div class="stat-sub">pageerror 0件（丸型ⓘ ×ボタン済）</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">js/core/ 純粋関数独立性</div>
+      <div class="stat-value">DOM参照 0件（5/5）</div>
+      <div class="stat-sub">単方向依存境界を維持</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">監査判定（現状状態）</div>
+      <div class="stat-value" style="color:var(--warn-fg);">要導線再接続</div>
+      <div class="stat-sub">JS実装残存 / index.html導線欠損</div>
+    </div>
+  </div>
+
+  <section class="card">
+    <h2>1. 監査サマリー（フォールバックの経緯と現在地）</h2>
+    <ul class="finding-list">
+      <li class="finding-item finding-ok">
+        <div class="finding-title">✅ 基盤安定性と E2E 全9シナリオの回復（2026-12-09 20:07 時点）</div>
+        <code>index.html</code> のタグ破損修復のため <code>restore_clean_index.py</code> により <code>index_step1_20261206_010507.html</code> から復元し、<code>fix_tip_close_index.py</code> で丸型 <code>ⓘ</code> 吹き出し右上の <code>×</code> ボタンを追加したことで、静的検証 <code>ALL PASS</code> およびブラウザE2Eテスト全9シナリオ合格・<code>pageerror</code> 0件を達成しています。
+      </li>
+      <li class="finding-item finding-red">
+        <div class="finding-title">❌ フォールバックによる発生欠損：index.html と ES Modules / Seq-3・Seq-4 導線の断絶</div>
+        <code>js/</code>・<code>css/</code> 側には <strong>2026-12-09 17:41 前後までの Seq-3（工程タイムライン・1項目1写真）・Seq-4（音声入力支援・voice-helper.js）の実装コードが残存</strong>している一方、<code>index.html</code> は 12/06 01:05 時点の骨格へ戻っているため、外部 <code>js/main.js</code> 読込および作業ノート・音声入力の画面導線が切り離された状態になっています。
+      </li>
+      <li class="finding-item finding-info">
+        <div class="finding-title">ℹ️ 歴史的マイルストーンとの対比（Step 3 / Step 4 監査基準との差分）</div>
+        2026-12-06 完了時のベースライン（<code>CODE_AUDIT_REPORT_STEP3</code> / <code>STEP4</code>）では <code>index.html</code> から単一の <code>&lt;script type="module" src="js/main.js"&gt;</code> で全モジュールを統合していましたが、現在の <code>index.html</code>（3,182行・137,153 bytes）はインライン <code>&lt;script&gt;</code> 12ブロック構成に巻き戻っています。
+      </li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>2. 現行リポジトリ構成・タイムスタンプ監査（git status / 実ファイル照合）</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>ファイルパス</th>
+          <th>Git状態</th>
+          <th>最終更新日時</th>
+          <th class="num">サイズ</th>
+          <th>実装コード残存・監査所見</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>index.html</code></td><td><span class="pill pill-warn">M</span></td><td>2026-12-09 20:07:26</td><td class="num">137,153 B</td><td>インラインJS 12ブロック稼働・E2E 9/9合格。<code>js/main.js</code> 読込・Seq-3/4 UIフック欠落。</td></tr>
+        <tr><td><code>js/main.js</code></td><td><span class="pill pill-warn">M</span></td><td>2026-12-09 17:41:32</td><td class="num">5,817 B</td><td><code>createVoiceHelperController</code> / <code>window.openVoiceHelper</code> 接続済。</td></tr>
+        <tr><td><code>js/core/storage.js</code></td><td><span class="pill pill-warn">M</span></td><td>2026-12-09 17:02:12</td><td class="num">13,908 B</td><td>DOM参照0件。<code>experienceLevel</code> / <code>voiceSettings</code> / <code>dayTimeline</code> 実装済。</td></tr>
+        <tr><td><code>js/core/aging-engine.js</code> 他4本</td><td>—</td><td>2026-12-06 15:49:56</td><td class="num">計 20,705 B</td><td>DOM参照0件の純粋関数層（<code>weather</code> / <code>koji-presets</code> / <code>threshold</code> / <code>aging-engine</code>）。</td></tr>
+        <tr><td><code>js/features/logbook.js</code></td><td><span class="pill pill-warn">M</span></td><td>2026-12-09 17:03:13</td><td class="num">39,216 B</td><td><code>Seq-3</code> 工程タイムライン描画・追加/編集/削除、<code>Seq-4</code> 音声入力支援コード残存。</td></tr>
+        <tr><td><code>js/features/voice-helper.js</code></td><td><span class="pill pill-info">?? 未追跡</span></td><td>2026-12-09 17:41:32</td><td class="num">11,404 B</td><td>浮動音声入力アシスタントモジュール（文字起こし・確認プレビュー・手入力切替）残存。</td></tr>
+        <tr><td><code>js/features/ui-common.js</code></td><td><span class="pill pill-warn">M</span></td><td>2026-12-09 19:57:35</td><td class="num">19,654 B</td><td><code>#appSettingsModal</code> / <code>#optVoiceEnabled</code> / <code>dataset.expLevel</code> / <code>ensureTipCloseButtons</code> 有。</td></tr>
+        <tr><td><code>js/features/recipe-ui.js</code></td><td><span class="pill pill-warn">M</span></td><td>2026-12-09 19:35:43</td><td class="num">8,892 B</td><td><code>+/-</code> ボタンイベント連動・理論モデル（<code>kineticsModel</code>）同期修正済。</td></tr>
+        <tr><td><code>css/base.css</code> / <code>logbook.css</code></td><td><span class="pill pill-warn">M</span></td><td>2026-12-09 17:21 / 13:11</td><td class="num">20,607 B</td><td><code>.seq3-timeline-box</code> / <code>.seq3-timeline-form</code> / <code>.seq3-timeline-list</code> スタイル残存。</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>3. Feature 決定事項 × 現行コード 突き合わせマトリクス（欠損・未完の切り分け）</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Feature ID</th>
+          <th>最終決定仕様（基準）</th>
+          <th>現行コードの実態</th>
+          <th>状態区分</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>F-SYS-01..05</code></td>
+          <td>3色アコーディオン初期閉鎖・一括開閉・丸型 <code>ⓘ</code> 吹き出し＋<code>×</code> 閉じる・390px収まり</td>
+          <td><code>index.html</code> のインラインスクリプトで稼働・E2E 9/9合格。ただし <code>js/main.js</code> とは未統合。</td>
+          <td><span class="pill pill-ok">稼働中（統合待ち）</span></td>
+        </tr>
+        <tr>
+          <td><code>F-WTH / RCP / HLP / ENG / OUT / LOG-01..05</code></td>
+          <td><code>js/core/</code> DOM非依存5ファイル＋<code>js/features/</code> UI分離・4ステップ統一計算エンジン</td>
+          <td>コア5ファイル・計算・予測・基本仕込みノート永続化は正常稼働（E2E合格）。</td>
+          <td><span class="pill pill-ok">稼働中</span></td>
+        </tr>
+        <tr>
+          <td><code>F-ADD-02 / 04 / 06</code><br>（工程タイムライン・写真・miso+日付）</td>
+          <td>計画〜準備〜当日〜熟成のタイムライン表示・ホバー/タップ展開・1項目1写真（1024px/Q0.78）・<code>misoYYYY-MM-DD</code> 保存</td>
+          <td><code>storage.js</code>・<code>logbook.css</code>・<code>logbook.js</code> にコード残存。<strong><code>index.html</code> 復元により画面導線が断絶。</strong></td>
+          <td><span class="pill pill-red">フォールバック欠損</span></td>
+        </tr>
+        <tr>
+          <td><code>F-ADD-01 / 03</code><br>（音声入力・2段階音声・確認ステート）</td>
+          <td>文字起こし主体・録音非保存・反映前プレビュー確認・確定/取消/手入力切替・各セクションからの浮動呼出し</td>
+          <td><code>voice-helper.js</code>・<code>main.js</code>・<code>logbook.js</code> にコード残存。<strong><code>index.html</code> 側に浮動起動ボタン・接続が欠落。</strong></td>
+          <td><span class="pill pill-red">フォールバック欠損</span></td>
+        </tr>
+        <tr>
+          <td><code>F-SYS-06 / F-ADD-05</code><br>（経験レベル4段階・設定/容量管理）</td>
+          <td>4段階レベル別ガイド露出切替・アプリ利用設定モーダル・ローカル保存使用量表示</td>
+          <td><code>storage.js</code> と <code>ui-common.js</code> に枠組み実装済。<code>index.html</code> ヘッダー導線と表示密度ルールが未完。</td>
+          <td><span class="pill pill-warn">一部実装・未完</span></td>
+        </tr>
+        <tr>
+          <td><code>F-ADD-07</code><br>（オプトインAI音声応答）</td>
+          <td>既定OFF・外部通信明記・画面表示/音声応答切替・通信不可時の無害フォールバック</td>
+          <td><code>ui-common.js</code> に設定項目枠のみ存在。実応答処理は未実装。</td>
+          <td><span class="pill pill-info">未実装</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>4. フルFeature QFD / SDM 分析（スパゲッティ化防止・依存境界）</h2>
+    <h3>4.1 統合QFD相関サマリー（ユーザー要求 U-01〜07 × 全Feature群）</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>ユーザー要求</th>
+          <th>基盤UI<br><code>F-SYS</code></th>
+          <th>気象・配合<br><code>WTH/RCP</code></th>
+          <th>仕込み補助<br><code>F-HLP</code></th>
+          <th>計算・予測<br><code>ENG/OUT</code></th>
+          <th>ノート・基準<br><code>F-LOG</code></th>
+          <th>音声・確認<br><code>ADD-01/03</code></th>
+          <th>TL・写真・保存<br><code>ADD-02/04/06</code></th>
+          <th>設定・容量・AI<br><code>ADD-05/07</code></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>U-01</strong>: 壊れず安定動作</td><td><strong>◎</strong></td><td>○</td><td>○</td><td><strong>◎</strong></td><td>○</td><td>○</td><td><strong>◎</strong></td><td><strong>◎</strong></td></tr>
+        <tr><td><strong>U-02</strong>: 配合・気温から食べ頃予測</td><td>○</td><td><strong>◎</strong></td><td>○</td><td><strong>◎</strong></td><td>○</td><td>─</td><td>─</td><td>─</td></tr>
+        <tr><td><strong>U-03</strong>: 当日計量・段取り支援</td><td>○</td><td>○</td><td><strong>◎</strong></td><td>△</td><td>○</td><td>○</td><td><strong>◎</strong></td><td>○</td></tr>
+        <tr><td><strong>U-04</strong>: 手が汚れても声・写真記録</td><td>△</td><td>─</td><td><strong>◎</strong></td><td>─</td><td><strong>◎</strong></td><td><strong>◎</strong></td><td><strong>◎</strong></td><td>○</td></tr>
+        <tr><td><strong>U-05</strong>: 誤認識・誤上書き防止</td><td>○</td><td>△</td><td><strong>◎</strong></td><td>─</td><td>○</td><td><strong>◎</strong></td><td><strong>◎</strong></td><td><strong>◎</strong></td></tr>
+        <tr><td><strong>U-06</strong>: 過去記録・マイ基準学習</td><td>─</td><td>○</td><td>─</td><td><strong>◎</strong></td><td><strong>◎</strong></td><td>─</td><td><strong>◎</strong></td><td>○</td></tr>
+        <tr><td><strong>U-07</strong>: 初心者〜熟練者まで快適</td><td><strong>◎</strong></td><td>○</td><td><strong>◎</strong></td><td>△</td><td>○</td><td><strong>◎</strong></td><td>○</td><td><strong>◎</strong></td></tr>
+      </tbody>
+    </table>
+
+    <h3>4.2 境界SDM（単方向依存アーキテクチャ・スパゲッティ化防止ルール）</h3>
+    <pre class="arch-box">[index.html（画面骨格・最小IDフックのみ保持：肥大インラインJS禁止）]
+        │
+        ▼
+[js/main.js（単一同期初期化順序・グローバル連携ハブ）]
+        ├──▶ [js/features/ui-common.js]    （設定モーダル・経験レベル属性・丸型ⓘポップアップ）
+        ├──▶ [js/features/recipe-ui.js]    （配合・プリセット・スライダー目盛り/[-][+]）
+        ├──▶ [js/features/prep-helper.js]  （4モード逆算・段取り・誤操作ロック）
+        ├──▶ [js/features/forecast-*.js]   （KPIカード・4タブCanvasグラフ）
+        ├──▶ [js/features/logbook.js]      （仕込みノート・Seq-3工程タイムライン・マイ基準）
+        └──▶ [js/features/voice-helper.js] （Seq-4浮動音声入力・確認プレビュー・確定イベント発行）
+                │
+                ▼  ※確定済みインテント／データのみ伝達（UI相互直接操作を禁止）
+[js/core/*（storage.js / weather.js / aging-engine.js / koji-presets.js / threshold.js）]
+        └── DOM（document / window）参照 0件・純粋関数／永続化基盤層</pre>
+  </section>
+
+  <div class="verdict-box">
+    <h3>📋 監査結論 ＆ 再統合ロードマップ（手戻り削減4ステップ）</h3>
+    <ul>
+      <li><strong>Step 1（導線整合確認）：</strong> 現在の <code>index.html</code>（E2E 9/9合格・<code>pageerror</code> 0件）を基準に、<code>#prepHelperPanel</code> / <code>#misoLogPanel</code> と既存 <code>logbook.js</code>・<code>voice-helper.js</code> のDOMフックを突き合わせます。</li>
+      <li><strong>Step 2（工程タイムライン導線復旧）：</strong> <code>logbook.js</code> と <code>css/logbook.css</code> に残存する <code>Seq-3</code> 機能を、<code>index.html</code> の肥大化を避けつつ接続し、E2E全9シナリオ維持を確認します。</li>
+      <li><strong>Step 3（浮動音声入力・確認フロー接続）：</strong> <code>voice-helper.js</code> を各セクションから呼び出せる浮動UIとして接続し、反映前プレビュー確認を検証します。</li>
+      <li><strong>Step 4（経験レベル4段階・保存容量・残存Issues整理）：</strong> <code>experienceLevel</code> 別のガイド表示密度、<code>miso+日付</code> 保存・容量表示、およびフォーム <code>label</code> 等を段階適用して最終監査（Step 4確定版）へ進みます。</li>
+    </ul>
+  </div>
+
+  <footer>
+    手前味噌 熟成・食べ頃シミュレーター（miso-aging-simulator）— コード・Feature 突合監査レポート｜発行: 2026-12-09 20:35 JST
+  </footer>
+</div>
+</body>
+</html>
