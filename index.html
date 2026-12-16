@@ -784,7 +784,7 @@
       <span id="labelToggleAll">全部開く</span>
     </button>
     <span id="currentExpLevelBadge" class="exp-level-badge" style="display:inline-block; background:#f3e8d8; color:#5c3a21; border:1px solid #d4b895; border-radius:999px; padding:4px 10px; font-size:0.78rem; font-weight:700;">Lv.1 初めて</span>
-    <button type="button" id="openAppSettingsBtn" class="acc-ctrl-btn" onclick="window.openAppSettingsModal && window.openAppSettingsModal()"><span>⚙️ アプリ利用設定</span></button>
+    <button type="button" id="openAppSettingsBtn" class="acc-ctrl-btn"><span>⚙️ アプリ利用設定</span></button>
     <button type="button" id="floatingVoiceTriggerBtn" class="acc-ctrl-btn" onclick="window.openVoiceHelper && window.openVoiceHelper({ scope: 'logbook', logIdx: 0, phase: 'work' })"><span>🎙️ 音声入力</span></button>
   </div>
 </header>
@@ -1969,17 +1969,7 @@ document.addEventListener('DOMContentLoaded', () => {
     d.addEventListener("toggle", syncToggleAllState);
   });
 
-  if (toggleAllBtn) {
-    toggleAllBtn.addEventListener("click", () => {
-      const allOpen = Array.from(panels).every((d) => d.open);
-      const nextState = !allOpen;
-      panels.forEach((d) => (d.open = nextState));
-      if (nextState) {
-        window.dispatchEvent(new Event("resize"));
-      }
-      syncToggleAllState();
-    });
-  }
+  // [FIX] #btnToggleAll のクリック制御は js/main.js (initGlobalHeaderControls) へ一本化
 
   syncToggleAllState();
 

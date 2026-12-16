@@ -244,13 +244,24 @@ function ensureAppSettingsModal(onSettingsSaved) {
     }
   };
 
-  window.openAppSettingsModal = () => {
+  const openModal = (e) => {
+    if (e) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
     closeAllPopups();
     syncFormFromStorage();
     modal.style.display = "block";
     modal.classList.add("is-open");
     syncPopupBackdrop();
   };
+  window.openAppSettingsModal = openModal;
+
+  const openTriggerBtn = document.getElementById("openAppSettingsBtn");
+  if (openTriggerBtn && !openTriggerBtn.dataset.settingsBound) {
+    openTriggerBtn.dataset.settingsBound = "1";
+    openTriggerBtn.addEventListener("click", openModal);
+  }
 
   const closeModal = () => {
     modal.style.display = "none";
@@ -459,7 +470,15 @@ export function initUiCommon(ctx = {}) {
       return;
     }
 
-    if (e.target && typeof e.target.closest === "function" && e.target.closest(".miso-tip-bubble")) return;
+    if (
+      e.target &&
+      typeof e.target.closest === "function" &&
+      (e.target.closest(".miso-tip-bubble") ||
+        e.target.closest("#appSettingsModal") ||
+        e.target.closest("#openAppSettingsBtn"))
+    ) {
+      return;
+    }
     closeAllPopups(false);
     syncPopupBackdrop();
   });
